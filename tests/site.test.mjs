@@ -105,7 +105,7 @@ test("the content pages: routes, sitemap, navigation and content rules", () => {
   const copy = JSON.stringify([cs, pages]);
   const internal = [...copy.matchAll(/"href":"(\/[^"#]*)/g)].map((m) => m[1]);
   for (const href of [...menu, ...internal]) assert.ok(SITEMAP_PAGES.includes(href.split("#")[0]), href);
-  // The founder section on /o-nas names Zapfloor, where Mirek works (at his request); no other copy does
+  // The founder section on /o-nas names Zapfloor (at Mirek's request); no other copy does
   const { about, ...others } = pages;
   assert.doesNotMatch(JSON.stringify([others, { ...about, sections: about.sections.filter((section) => section.kind !== "founder") }]), RULES);
   assert.deepEqual(pricesIn(JSON.stringify(pages)), []);
