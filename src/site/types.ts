@@ -36,7 +36,12 @@ export type Section = { id?: string } & (
   | { kind: "steps"; title: string; lead?: string; from?: number; items: Step[] }
   | { kind: "work"; title: string; lead: string; columns: [string, string, string]; rows: { name: string; text: string; meta: string }[]; facts: string[] }
   | { kind: "questions"; title: string; items: Question[] }
+  /** Who is behind the company: a portrait (4:5, WebP with a JPG fallback, both in public/) next to the text */
+  | { kind: "founder"; label: string; title: string; text: string[]; photo: Photo; link?: Link }
 );
+
+/** A photo served from public/: `src` is the WebP, `fallback` the same picture as a JPG */
+export type Photo = { src: string; fallback: string; width: number; height: number; alt: string; caption: string };
 
 /** A page outside the three services: the industry pages, how we work, results, about. Czech only, except
     how we work (src/site/pages-en.ts). */

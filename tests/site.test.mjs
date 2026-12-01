@@ -227,3 +227,33 @@ for (const [lang, site, word] of [["cs", cs, /ilustrační/iu], ["en", en, /illu
     for (const item of gain.more.items) assert.ok(item.agent && item.person, item.area);
   });
 }
+
+test("about: the founder section with his photo replaces the closing prose", () => {
+  const founder = pages.about.sections.at(-1);
+  assert.equal(founder.kind, "founder");
+  assert.equal(founder.title, "Kdo za tím stojí");
+  assert.equal(founder.label, "Zakladatel");
+  assert.equal(founder.photo.alt, "Mirek Sivák, zakladatel sivak.ai");
+  assert.equal(founder.photo.caption, "Mirek Sivák, zakladatel sivak.ai");
+  assert.deepEqual(founder.link, { href: "https://www.linkedin.com/in/mireksivak/", label: "Mirek Sivák na LinkedInu" });
+  assert.ok(!pages.about.sections.some((section) => section.title === "Kdo to píše"));
+  assert.doesNotMatch(JSON.stringify(founder), /CEO/u);
+  // Both files are in public/, 800 × 1000 (4:5)
+  for (const path of [founder.photo.src, founder.photo.fallback]) assert.ok(readFileSync(`${root}public${path}`).length > 0, path);
+  assert.deepEqual([founder.photo.width, founder.photo.height], [800, 1000]);
+  const jpg = readFileSync(`${root}public${founder.photo.fallback}`);
+  const sof = jpg.findIndex((byte, i) => byte === 0xff && (jpg[i + 1] === 0xc0 || jpg[i + 1] === 0xc2));
+  assert.deepEqual([jpg.readUInt16BE(sof + 7), jpg.readUInt16BE(sof + 5)], [800, 1000]);
+  assert.equal(readFileSync(`${root}public${founder.photo.src}`).subarray(8, 12).toString(), "WEBP");
+});
+
+test("about: the founder's Person node says Founder, never Founder & CEO", async () => {
+  const { founderJsonLd } = await bundle("src/lib/site.ts");
+  const person = founderJsonLd("/o-nas", "/about/mirek-sivak.jpg");
+  assert.equal(person["@type"], "Person");
+  assert.equal(person.name, "Mirek Sivák");
+  assert.equal(person.jobTitle, "Founder");
+  assert.equal(person.worksFor["@id"], "https://www.sivak.ai/#organization");
+  assert.equal(person.image, "https://www.sivak.ai/about/mirek-sivak.jpg");
+  assert.deepEqual(person.sameAs, ["https://www.linkedin.com/in/mireksivak/"]);
+});
