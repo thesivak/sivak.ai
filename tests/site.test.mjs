@@ -105,7 +105,9 @@ test("the content pages: routes, sitemap, navigation and content rules", () => {
   const copy = JSON.stringify([cs, pages]);
   const internal = [...copy.matchAll(/"href":"(\/[^"#]*)/g)].map((m) => m[1]);
   for (const href of [...menu, ...internal]) assert.ok(SITEMAP_PAGES.includes(href.split("#")[0]), href);
-  assert.doesNotMatch(JSON.stringify(pages), RULES);
+  // The founder section on /o-nas names Zapfloor, where Mirek works (at his request); no other copy does
+  const { about, ...others } = pages;
+  assert.doesNotMatch(JSON.stringify([others, { ...about, sections: about.sections.filter((section) => section.kind !== "founder") }]), RULES);
   assert.deepEqual(pricesIn(JSON.stringify(pages)), []);
 });
 
@@ -238,6 +240,11 @@ test("about: the founder section with his photo replaces the closing prose", () 
   assert.deepEqual(founder.link, { href: "https://www.linkedin.com/in/mireksivak/", label: "Mirek Sivák na LinkedInu" });
   assert.ok(!pages.about.sections.some((section) => section.title === "Kdo to píše"));
   assert.doesNotMatch(JSON.stringify(founder), /CEO/u);
+  // The LinkedIn link opens in a new tab
+  assert.match(read("src/components/site/ContentPage.astro"), /href=\{section\.link\.href\} target="_blank" rel="noopener noreferrer"/u);
+  // Zapfloor is the one name the content rules allow, and only here
+  assert.match(founder.text.join(" "), /Zapfloor/u);
+  assert.doesNotMatch(JSON.stringify(founder), new RegExp(RULES.source.replace("Zapfloor|", ""), RULES.flags));
   // Both files are in public/, 800 × 1000 (4:5)
   for (const path of [founder.photo.src, founder.photo.fallback]) assert.ok(readFileSync(`${root}public${path}`).length > 0, path);
   assert.deepEqual([founder.photo.width, founder.photo.height], [800, 1000]);

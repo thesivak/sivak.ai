@@ -175,7 +175,9 @@ if (RELEASE) {
   ok(unfinished.length === 0, `no stand-in text or preview tag on any built page (${unfinished.join(", ") || "none"})`);
 }
 const everyPage = [...new Set(["/", "/en", ...Object.keys(PAGES)])].map((p) => html(p));
-ok(everyPage.every((h) => !/dotac|subsid|Miroslav|Zapfloor|\+420/i.test(h)), "no dotace, Miroslav, client name or phone number in any page's HTML");
+// The founder section of /o-nas (#zakladatel) names Zapfloor, where Mirek works, at his request; no other part of any page does
+const withoutFounder = (h) => h.replace(/<section[^>]*id="zakladatel"[\s\S]*?<\/section>/, "");
+ok(everyPage.every((h) => !/dotac|subsid|Miroslav|\+420/i.test(h) && !/Zapfloor/i.test(withoutFounder(h))), "no dotace, Miroslav, client name or phone number in any page's HTML (Zapfloor: the founder section only)");
 
 console.log(failures ? `\n${failures} FAILED` : "\nALL CHECKS PASSED");
 process.exit(failures ? 1 : 0);

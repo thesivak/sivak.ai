@@ -81,7 +81,7 @@ const jsonLd = [
                 <h2 class="h2" id={`${id}-title`}>{section.title}</h2>
                 <div class="founder-text">
                   {section.text.map((paragraph) => <p>{paragraph}</p>)}
-                  {section.link && <p><a class="link" href={section.link.href}>{section.link.label}</a></p>}
+                  {section.link && <p><a class="link" href={section.link.href} target="_blank" rel="noopener noreferrer">{section.link.label}</a></p>}
                 </div>
               </div>
             </div>
