@@ -7,7 +7,7 @@ import ContactBlock from "./ContactBlock.astro";
 import EnquiryButton from "./EnquiryButton.astro";
 import { localePath, type Locale } from "@/i18n/config";
 import { pageIn } from "@/i18n/pages";
-import { ORGANIZATION_ID, SITE_URL, breadcrumbJsonLd } from "@/lib/site";
+import { ORGANIZATION_ID, SITE_URL, breadcrumbJsonLd, founderJsonLd } from "@/lib/site";
 import { getPage, getSite, type PageKey } from "@/site";
 
 // A page outside the three services (src/site/pages.ts): the industry pages, how we work, results, about.
@@ -27,6 +27,7 @@ const url = `${SITE_URL}${page.path}`;
 const homeUrl = lang === "cs" ? SITE_URL : `${SITE_URL}/en`;
 const [main, ...more] = page.cta;
 const questions = page.sections.flatMap((section) => (section.kind === "questions" ? section.items : []));
+const founder = page.sections.find((section) => section.kind === "founder");
 
 const jsonLd = [
   { "@context": "https://schema.org", "@type": "WebPage", "@id": `${url}#webpage`, url, name: page.metadata.title, description: page.metadata.description, inLanguage: lang, publisher: { "@id": ORGANIZATION_ID } },
@@ -37,6 +38,7 @@ const jsonLd = [
   ...(questions.length
     ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: questions.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) }]
     : []),
+  ...(founder ? [founderJsonLd(page.path, founder.photo.fallback)] : []),
 ];
 ---
 <Shell lang={lang} title={page.metadata.title} description={page.metadata.description} path={page.path} twinPath={twinPath} jsonLd={jsonLd}>
@@ -60,6 +62,31 @@ const jsonLd = [
       const id = section.id ?? `section-${i}`;
       if (section.kind === "steps") return <Steps id={id} title={section.title} lead={section.lead} steps={section.items} from={section.from} />;
       if (section.kind === "questions") return <Questions id={id} title={section.title} items={section.items} />;
+      // The portrait on the left, the text on the right; stacked on a phone, the photo first
+      if (section.kind === "founder")
+        return (
+          <section class="band band-sheet" id={id} aria-labelledby={`${id}-title`}>
+            <div class="wrap founder">
+              <figure class="founder-figure">
+                <div class="founder-photo">
+                  <picture>
+                    <source type="image/webp" srcset={section.photo.src} />
+                    <img src={section.photo.fallback} width={section.photo.width} height={section.photo.height} alt={section.photo.alt} loading="lazy" decoding="async" />
+                  </picture>
+                </div>
+                <figcaption class="founder-caption">{section.photo.caption}</figcaption>
+              </figure>
+              <div class="founder-copy">
+                <p class="founder-label">{section.label}</p>
+                <h2 class="h2" id={`${id}-title`}>{section.title}</h2>
+                <div class="founder-text">
+                  {section.text.map((paragraph) => <p>{paragraph}</p>)}
+                  {section.link && <p><a class="link" href={section.link.href} target="_blank" rel="noopener noreferrer">{section.link.label}</a></p>}
+                </div>
+              </div>
+            </div>
+          </section>
+        );
       return (
         <section class:list={["band", { "band-sheet": section.kind === "index", "band-ink": section.kind === "work" }]} id={id} aria-labelledby={`${id}-title`}>
           <div class="wrap">

@@ -105,7 +105,9 @@ test("the content pages: routes, sitemap, navigation and content rules", () => {
   const copy = JSON.stringify([cs, pages]);
   const internal = [...copy.matchAll(/"href":"(\/[^"#]*)/g)].map((m) => m[1]);
   for (const href of [...menu, ...internal]) assert.ok(SITEMAP_PAGES.includes(href.split("#")[0]), href);
-  assert.doesNotMatch(JSON.stringify(pages), RULES);
+  // The founder section on /o-nas names Zapfloor (at Mirek's request); no other copy does
+  const { about, ...others } = pages;
+  assert.doesNotMatch(JSON.stringify([others, { ...about, sections: about.sections.filter((section) => section.kind !== "founder") }]), RULES);
   assert.deepEqual(pricesIn(JSON.stringify(pages)), []);
 });
 
@@ -227,3 +229,38 @@ for (const [lang, site, word] of [["cs", cs, /ilustrační/iu], ["en", en, /illu
     for (const item of gain.more.items) assert.ok(item.agent && item.person, item.area);
   });
 }
+
+test("about: the founder section with his photo replaces the closing prose", () => {
+  const founder = pages.about.sections.at(-1);
+  assert.equal(founder.kind, "founder");
+  assert.equal(founder.title, "Kdo za tím stojí");
+  assert.equal(founder.label, "Zakladatel");
+  assert.equal(founder.photo.alt, "Mirek Sivák, zakladatel sivak.ai");
+  assert.equal(founder.photo.caption, "Mirek Sivák, zakladatel sivak.ai");
+  assert.deepEqual(founder.link, { href: "https://www.linkedin.com/in/mireksivak/", label: "Mirek Sivák na LinkedInu" });
+  assert.ok(!pages.about.sections.some((section) => section.title === "Kdo to píše"));
+  assert.doesNotMatch(JSON.stringify(founder), /CEO/u);
+  // The LinkedIn link opens in a new tab
+  assert.match(read("src/components/site/ContentPage.astro"), /href=\{section\.link\.href\} target="_blank" rel="noopener noreferrer"/u);
+  // Zapfloor is the one name the content rules allow, and only here
+  assert.match(founder.text.join(" "), /Zapfloor/u);
+  assert.doesNotMatch(JSON.stringify(founder), new RegExp(RULES.source.replace("Zapfloor|", ""), RULES.flags));
+  // Both files are in public/, 800 × 1000 (4:5)
+  for (const path of [founder.photo.src, founder.photo.fallback]) assert.ok(readFileSync(`${root}public${path}`).length > 0, path);
+  assert.deepEqual([founder.photo.width, founder.photo.height], [800, 1000]);
+  const jpg = readFileSync(`${root}public${founder.photo.fallback}`);
+  const sof = jpg.findIndex((byte, i) => byte === 0xff && (jpg[i + 1] === 0xc0 || jpg[i + 1] === 0xc2));
+  assert.deepEqual([jpg.readUInt16BE(sof + 7), jpg.readUInt16BE(sof + 5)], [800, 1000]);
+  assert.equal(readFileSync(`${root}public${founder.photo.src}`).subarray(8, 12).toString(), "WEBP");
+});
+
+test("about: the founder's Person node says Founder, never Founder & CEO", async () => {
+  const { founderJsonLd } = await bundle("src/lib/site.ts");
+  const person = founderJsonLd("/o-nas", "/about/mirek-sivak.jpg");
+  assert.equal(person["@type"], "Person");
+  assert.equal(person.name, "Mirek Sivák");
+  assert.equal(person.jobTitle, "Founder");
+  assert.equal(person.worksFor["@id"], "https://www.sivak.ai/#organization");
+  assert.equal(person.image, "https://www.sivak.ai/about/mirek-sivak.jpg");
+  assert.deepEqual(person.sameAs, ["https://www.linkedin.com/in/mireksivak/"]);
+});

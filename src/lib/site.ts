@@ -141,6 +141,24 @@ export function homeJsonLd(lang: Locale, services: ServiceInfo[]) {
   };
 }
 
+/**
+ * The founder as a Person on the page that introduces him (/o-nas), with his photo. The job title is
+ * "Founder" here, whatever PEOPLE says for the contact cards.
+ */
+export function founderJsonLd(page: string, image: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${SITE_URL}${page}#founder`,
+    name: FOUNDER.name,
+    jobTitle: "Founder",
+    worksFor: { "@type": "Organization", "@id": ORGANIZATION_ID, name: COMPANY.brand, url: `${SITE_URL}/` },
+    image: `${SITE_URL}${image}`,
+    url: `${SITE_URL}${page}`,
+    ...(FOUNDER.linkedin ? { sameAs: [FOUNDER.linkedin] } : {}),
+  };
+}
+
 /** BreadcrumbList for a subpage: home first, the page last; absolute URLs as in the pages' canonicals. */
 export function breadcrumbJsonLd(items: { name: string; url: string }[]) {
   return {

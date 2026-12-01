@@ -542,12 +542,36 @@ export const pages = {
           "Kde data nesmí opustit firmu, běží agent na vašem vlastním hardwaru, klidně úplně bez internetu.",
         ],
       },
+      // Zapfloor is named here at Mirek's request and nowhere else (tests/site.test.mjs).
+      // The page is Czech only (src/i18n/pages.ts → CZECH_ONLY_PAGES). The English copy, ready for a twin:
+      //   Label: Founder. Heading: Who is behind it. Caption and alt: Mirek Sivák, founder of sivak.ai.
+      //   Link: Mirek Sivák on LinkedIn.
+      //   I'm Mirek Sivák. I founded sivak.ai to bring experience from international software projects to Czech
+      //   companies. I have been building software for more than twenty years and have worked on projects such
+      //   as the Phrase localization platform and the Manboxeo e-shop.
+      //   As a Senior AI Engineer, I built Zapfloor, one of the leading office management platforms. I have
+      //   worked with language models since before ChatGPT, and in recent years I have designed and run agentic
+      //   AI systems for multinational companies, for example for technical support and automated testing.
+      //   I lead every project personally, from the first analysis to operations. We build AI agents, custom
+      //   software and security to fit together and be secure from the start.
       {
-        kind: "prose",
-        title: "Kdo to píše",
+        kind: "founder",
+        id: "zakladatel",
+        label: "Zakladatel",
+        title: "Kdo za tím stojí",
         text: [
-          "Mirek Sivák, zakladatel a CEO sivak.ai. Se svým týmem staví AI agenty, kteří běží v provozu.",
+          "Jmenuji se Mirek Sivák a sivak.ai jsem založil, abych zkušenosti z mezinárodních softwarových projektů nabídl českým firmám. Software vyvíjím přes dvacet let a podílel jsem se mimo jiné na lokalizační platformě Phrase nebo e-shopu Manboxeo.",
+          "Jako Senior AI Engineer jsem vytvářel platformu Zapfloor, která patří ke špičce mezi softwary pro office management. S jazykovými modely pracuji od doby před ChatGPT a poslední roky navrhuji a provozuji AI agentní systémy pro nadnárodní firmy, například pro technickou podporu nebo automatizované testování.",
+          "Každý projekt vedu osobně, od první analýzy po provoz. AI agenty, software na míru i bezpečnost stavíme tak, aby do sebe zapadaly a byly bezpečné od začátku.",
         ],
+        photo: {
+          src: "/about/mirek-sivak.webp",
+          fallback: "/about/mirek-sivak.jpg",
+          width: 800,
+          height: 1000,
+          alt: "Mirek Sivák, zakladatel sivak.ai",
+          caption: "Mirek Sivák, zakladatel sivak.ai",
+        },
         link: { href: MIREK_LINKEDIN_URL, label: "Mirek Sivák na LinkedInu" },
       },
     ],
