@@ -6,7 +6,7 @@ import type { Block, Cta, IndexItem, Question, Step } from "./types";
 
 /** Výzvy k akci. Všechny otevírají poptávkový dialog (EnquiryButton.astro) s předvolenou oblastí (`area`);
     text tlačítka se uloží s poptávkou. */
-export const CTA_ENQUIRY: Cta = { label: "Napsat nám", area: "unsure" };
+export const CTA_ENQUIRY: Cta = { label: "Napište nám", area: "unsure" };
 export const CTA_DIAGNOSTICS: Cta = { label: "Objednat AI diagnostiku", area: "ai" };
 export const CTA_ESTIMATE: Cta = { label: "Domluvit odhad návratnosti", area: "ai" };
 export const CTA_SOFTWARE: Cta = { label: "Domluvit schůzku", area: "software" };

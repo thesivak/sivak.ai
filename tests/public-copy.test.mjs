@@ -135,6 +135,15 @@ test("training: no mention anywhere on the public site, the privacy policy in bo
   }
 });
 
+test("the Czech enquiry button says „Napište nám“ (December 2026), never „Napsat nám“; English stays „Contact us“", () => {
+  assert.match(JSON.stringify([cs, pages]), /"label":"Napište nám"/u);
+  assert.doesNotMatch(everything, /Napsat\s+nám/iu);
+  const policy = read("src/pages/ochrana-osobnich-udaju.astro");
+  assert.match(policy, /„Napište\s+nám“/u);
+  assert.doesNotMatch(policy, /Napsat\s+nám/iu);
+  assert.match(JSON.stringify([en, pagesEn]), /"label":"Contact us"/u);
+});
+
 test("the contact cards: Mirek Sivák by name alone and Matouš Čep, no one else", () => {
   assert.deepEqual(PEOPLE.map((person) => person.name), ["Mirek Sivák", "Matouš Čep"]);
   assert.equal(PEOPLE[0].role, undefined);
