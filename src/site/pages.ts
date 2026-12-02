@@ -113,7 +113,7 @@ export const pages = {
         id: "pro-koho",
         title: "Pro koho pracujeme",
         text: [
-          "Pro středně velké výrobní a výrobně-obchodní firmy, kde rozhoduje majitel nebo vedení.",
+          "Pro výrobní a výrobně-obchodní firmy, kde rozhoduje majitel nebo vedení.",
           "Pro firmy, které jedou na ERP jako Helios, K2, ABRA, Money nebo SAP Business One a hodně práce dělají v e-mailu, PDF a Excelu.",
           "Nebavíme se s vámi o modelech a technologiích. Bavíme se o tom, kolik práce a peněz ušetříte a kdy se investice vrátí. Proto s námi obvykle jedná majitel nebo generální, finanční či provozní ředitel.",
         ],
@@ -208,7 +208,7 @@ export const pages = {
         id: "pro-koho",
         title: "Pro koho pracujeme",
         text: [
-          "Pro středně velké softwarové a SaaS firmy, kde rozhoduje majitel nebo vedení.",
+          "Pro softwarové a SaaS firmy, kde rozhoduje majitel nebo vedení.",
           "Pro firmy, které vyvíjejí a provozují vlastní aplikaci, mají zákaznickou podporu a vydávají často. Agenti pracují vedle vašich lidí z podpory, testování a vývoje, ne místo nich.",
           "Nebavíme se s vámi o modelech. Bavíme se o tom, kolik času vašim lidem ušetříme a kdy se investice vrátí.",
         ],
@@ -304,7 +304,7 @@ export const pages = {
         id: "pro-koho",
         title: "Pro koho pracujeme",
         text: [
-          "Pro středně velké obchodní firmy, velkoobchody a e-shopy, kde rozhoduje majitel nebo vedení.",
+          "Pro obchodní firmy, velkoobchody a e-shopy, kde rozhoduje majitel nebo vedení.",
           "Pro firmy, kde objednávky, produkty a dotazy zákazníků procházejí e-mailem, tabulkami a několika systémy, které spolu nemluví.",
           "Nebavíme se s vámi o modelech a technologiích. Bavíme se o tom, kolik práce a peněz ušetříte a kdy se investice vrátí.",
         ],

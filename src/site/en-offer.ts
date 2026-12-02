@@ -190,7 +190,7 @@ export const Q = {
   },
   who: {
     q: "What kinds of companies do you work with?",
-    a: "Mid-sized companies where the owner or management decides and a lot of time is lost to routine work: orders, quotes, invoices, customer support, testing. The industry doesn't decide; how much time routine takes does.",
+    a: "Companies where the owner or management decides and a lot of time is lost to routine work: orders, quotes, invoices, customer support, testing. The industry doesn't decide; how much time routine takes does.",
   },
   people: {
     q: "What happens to the people whose work the agent takes over?",

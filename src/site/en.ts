@@ -20,7 +20,8 @@ import type { Section, Site } from "./types";
 
 // English copy, the twin of cs.ts: since December 2026 the site stands on three equal pillars (AI solutions,
 // custom software, cybersecurity), the home page is a signpost to them by the client's problem and every
-// service page stands on its own. For mid-sized companies, not only manufacturers and not only in Czechia.
+// service page stands on its own. The site never states the size of the companies we work for (Mirek, 2 December
+// 2026); not only manufacturers and not only in Czechia.
 // Content rules as in cs.ts: "we", but nothing we cannot back up; no names outside the contact cards and the founder section of /o-nas (Czech
 // only), no headcounts or client counts, no certificates, prices, guaranteed response times or SLAs, no client
 // names. Sample deliverables are always labelled as illustrations. Roles describe the way we work, not a team.
@@ -112,11 +113,11 @@ export const en: Site = {
     metadata: {
       title: "AI solutions, custom software, cybersecurity | sivak.ai",
       description:
-        "AI agents and automation, custom software development and cybersecurity for mid-sized companies. Start with whatever holds your company back the most.",
+        "AI agents and automation, custom software development and cybersecurity under one roof. Start with whatever holds your company back the most.",
     },
     hero: {
       title: ["AI, software and cybersecurity.", "Under one roof."],
-      lead: "For mid-sized companies. Start with any one area; we agree the scope and deliverables in writing before we begin. What we build, we test ourselves.",
+      lead: "Start with any one area. We agree the scope and deliverables in writing before we begin. What we build, we test ourselves.",
       cta: CTA_ENQUIRY,
       secondary: { href: "#what-we-do", label: "Choose an area" },
     },
@@ -196,7 +197,7 @@ export const en: Site = {
       metadata: {
         title: "AI solutions: agents and automation | sivak.ai",
         description:
-          "AI agents and automation for mid-sized companies: orders, invoices, support, testing. The agent prepares, a person decides. We calculate the payback first.",
+          "AI agents and automation for routine business work: orders, invoices, support, testing. The agent prepares, a person decides. We calculate the payback first.",
       },
       title: "AI agents that do the routine work in your systems. Under your people’s control.",
       lead: "We connect AI agents and automation to your ERP, CRM, email and older applications. The agent prepares the groundwork and flags anything unusual; your person decides. We calculate the payback before we start.",
@@ -308,7 +309,7 @@ export const en: Site = {
       metadata: {
         title: "Custom software development: CRM, portals | sivak.ai",
         description:
-          "Custom software for mid-sized companies: CRM, internal systems, e-shops, portals and ERP integration. From brief to prototype, milestones and operation.",
+          "Custom software built around your process: CRM, internal systems, e-shops, portals and ERP integration. From brief to prototype, milestones and operation.",
       },
       title: "Custom software that fits the way you work. Not the other way round.",
       lead: "We design and build CRM, internal systems, e-shops and portals, and connect them to your ERP. We build in milestones, test every release before it goes live and keep running the software afterwards.",
@@ -444,10 +445,10 @@ export const en: Site = {
       metadata: {
         title: "Cybersecurity: security review and pen testing | sivak.ai",
         description:
-          "Security reviews, penetration tests and protection against AI-driven attacks for mid-sized companies. We show how far an attacker would get and help fix it.",
+          "Security reviews, penetration tests and protection against AI-driven attacks. We show how far an attacker would get in your company and help fix the gaps.",
       },
       title: "We test your company before a real attacker does. AI-driven attacks included.",
-      lead: "Penetration tests, simulated attacks and reviews of AI tools for mid-sized companies. We show how far an attacker would get and what it would mean for your operations and data, then help close the gaps. Systems built by other suppliers included.",
+      lead: "Penetration tests, simulated attacks and reviews of AI tools. We show how far an attacker would get and what it would mean for your operations and data, then help close the gaps. Systems built by other suppliers included.",
       cta: CTA_SECURITY,
       summary: "Security reviews, penetration tests and protection against AI-driven attacks. We show how far an attacker would get and help close the gaps.",
       sheet: {
@@ -513,10 +514,10 @@ export const en: Site = {
         {
           kind: "prose",
           id: "incident",
-          title: "One serious incident can bring a company your size down",
+          title: "One serious incident can bring a company down",
           text: [
             "An attack today is not only lost data. It is operations at a standstill, orders left unprocessed and phone calls to customers whose documents leaked.",
-            "A large company has reserves for a week like that, and a security department of its own. A mid-sized company usually doesn't. That is why it pays to know your weak points before someone else finds them.",
+            "Not every company has reserves for a week like that, or a security department of its own. That is why it pays to know your weak points before someone else finds them.",
           ],
         },
         {
@@ -593,7 +594,7 @@ export const en: Site = {
     phoneLabel: "Phone",
   },
   footer: {
-    tagline: "AI solutions, custom software and cybersecurity for mid-sized companies. We test what we build, and we keep running it.",
+    tagline: "AI solutions, custom software and cybersecurity under one roof. We test what we build, and we keep running it.",
     servicesLabel: "Services",
     companyLabel: "Company",
     contactLabel: "Contact",

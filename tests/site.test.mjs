@@ -241,8 +241,8 @@ test("positioning: by problem, not by industry", () => {
   const { home, footer } = cs;
   // The hero, the page's metadata and the footer speak to every mid-sized company, not to manufacturing only
   assert.doesNotMatch(JSON.stringify([home.hero, home.metadata, footer]), /výrob/iu);
-  assert.match(home.hero.lead, /středně velké firmy/u);
-  assert.match(en.home.hero.lead, /mid-sized companies/u);
+  // The size of the companies we work for is never stated (Mirek, 2 December 2026)
+  assert.doesNotMatch(JSON.stringify([cs, en, pages, pagesEn]), /středně velk|středních firem|mid-sized|medium-sized|vaší velikosti|your size/iu);
   // The AI page lists the three industry pages; the AI menu item stands for them too
   const industries = [pages.manufacturing, pages.software, pages.commerce].map((page) => page.path);
   const ai = cs.services.find((service) => service.key === "ai");
@@ -252,14 +252,14 @@ test("positioning: by problem, not by industry", () => {
   const starters = ai.blocks.find((block) => block.id === "sluzby");
   assert.ok(new Set(starters.items.map((item) => item.href.split("#")[0])).size >= 3);
   for (const item of starters.items) assert.ok(item.points.length >= 3, item.title);
-  // The company size is "mid-sized" and who decides; no headcount range, no turnover anywhere
+  // No company size, no headcount range, no turnover anywhere; who decides is said
   const copy = JSON.stringify([cs, pages]);
   assert.doesNotMatch(copy, /\bobrat|\bmil\.|mld\./iu);
   assert.doesNotMatch(JSON.stringify([cs, en, pages, pagesEn]), /20\s*(?:až|–|-|to)\s*500/u);
   for (const path of industries) {
     const page = Object.values(pages).find((item) => item.path === path);
     assert.equal(page.area, "ai", path);
-    assert.match(JSON.stringify(page), /středně velké [^"]*firmy[^"]*, kde rozhoduje majitel nebo vedení/u, path);
+    assert.match(JSON.stringify(page), /firmy[^"]*, kde rozhoduje majitel nebo vedení/u, path);
     // Each industry page links to the other two, to how we work and to the results
     const links = JSON.stringify(page);
     for (const href of [...industries.filter((other) => other !== path), "/jak-pracujeme", "/vysledky"]) assert.ok(links.includes(`"href":"${href}"`), `${path} → ${href}`);

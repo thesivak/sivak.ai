@@ -242,6 +242,7 @@ const FORBIDDEN = [
   [/Matouš|(?<!\p{L})Čep(?!\p{L})|zf-factory/u, "people named outside the contact cards, zf-factory"],
   [/náš bezpečnostní tým|our security team|v jednom týmu|in one team/iu, "the team's size or make-up"],
   [/20\s*(?:až|–|-|to)\s*500/u, "the 20–500 headcount range"],
+  [/středně velk|středních firem|mid-sized|medium-sized|vaší velikosti|your size/iu, "the size of the companies we work for"],
   [/\d[\d\s\u00a0.,]*(?:Kč|CZK|EUR)\b|€\s*\d/u, "prices"],
 ];
 // Mirek's former projects and his years of experience: the founder section of /o-nas (#zakladatel) only

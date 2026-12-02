@@ -17,8 +17,8 @@ import type { Section, Site } from "./types";
 
 // České texty webu. Od prosince 2026 stojí web na třech rovnocenných pilířích (services): AI řešení, vývoj
 // softwaru na míru a kyberbezpečnost. Úvodní stránka je rozcestník podle problému zákazníka, každá stránka
-// služby obstojí sama (obchodník posílá rovnou její odkaz). Pro středně velké firmy, ne jen pro výrobu
-// a ne jen v Česku.
+// služby obstojí sama (obchodník posílá rovnou její odkaz). Velikost firem, pro které pracujeme, web
+// nezmiňuje (Mirkovo rozhodnutí, 2. 12. 2026); není jen pro výrobu a ne jen pro Česko.
 // Pravidla obsahu (tests/site.test.mjs): mluvíme jako firma („my“), ale nic, co nejde doložit: žádná jména
 // mimo kontaktní karty a sekci zakladatele na /o-nas, žádné počty lidí, klientů ani projektů, žádné certifikace, ceny, garantované
 // reakční doby ani SLA, žádná jména klientů. Ukázky výstupů jsou vždy označené jako ilustrační (shared.sample)
@@ -115,11 +115,11 @@ export const cs: Site = {
     metadata: {
       title: "AI řešení, vývoj softwaru a kyberbezpečnost | sivak.ai",
       description:
-        "AI agenti a automatizace, vývoj softwaru na míru a kybernetická bezpečnost pro středně velké firmy. Začněte tou oblastí, která vás dnes nejvíc brzdí.",
+        "AI agenti a automatizace, vývoj softwaru na míru a kybernetická bezpečnost pod jednou střechou. Začněte tou oblastí, která vaši firmu dnes nejvíc brzdí.",
     },
     hero: {
       title: ["AI, software a kyberbezpečnost.", "Pod jednou střechou."],
-      lead: "Pro středně velké firmy. Začít můžete kteroukoli oblastí; rozsah a výstupy domluvíme předem a písemně. Co postavíme, sami prověříme.",
+      lead: "Začít můžete kteroukoli oblastí. Rozsah a výstupy domluvíme předem a písemně. Co postavíme, sami prověříme.",
       cta: CTA_ENQUIRY,
       secondary: { href: "#co-delame", label: "Vyberte oblast" },
     },
@@ -199,7 +199,7 @@ export const cs: Site = {
       metadata: {
         title: "AI řešení pro firmy: agenti a automatizace | sivak.ai",
         description:
-          "AI agenti a automatizace pro středně velké firmy: objednávky, faktury, podpora, testování. Agent připraví, člověk rozhodne. Návratnost spočítáme předem.",
+          "AI agenti a automatizace pro firemní rutinu: objednávky, faktury, podpora, testování. Agent připraví, člověk rozhodne. Návratnost spočítáme předem.",
       },
       title: "AI agenti, kteří ve vašich systémech odvedou rutinní práci. Pod kontrolou vašich lidí.",
       lead: "Napojíme AI agenty a automatizace na vaše ERP, CRM, e-mail i starší aplikace. Agent připraví podklady a označí odchylky, rozhoduje váš člověk. Návratnost spočítáme dřív, než začneme.",
@@ -312,7 +312,7 @@ export const cs: Site = {
       metadata: {
         title: "Vývoj softwaru na míru: CRM, systémy, portály | sivak.ai",
         description:
-          "Software na míru pro středně velké firmy: CRM, interní systémy, e-shopy, portály a napojení na ERP. Od zadání přes prototyp a milníky po provoz.",
+          "Software na míru vašemu procesu: CRM, interní systémy, e-shopy, portály a napojení na ERP. Od zadání přes prototyp a milníky po provoz.",
       },
       title: "Software na míru, který sedí na váš proces. Ne naopak.",
       lead: "Navrhujeme a vyvíjíme CRM, interní systémy, e-shopy a portály a napojujeme je na vaše ERP. Stavíme po milnících, každou verzi před nasazením otestujeme a software dál provozujeme.",
@@ -448,10 +448,10 @@ export const cs: Site = {
       metadata: {
         title: "Kyberbezpečnost: prověrka a penetrační testy | sivak.ai",
         description:
-          "Bezpečnostní prověrka, penetrační testy a ochrana proti útokům s AI pro středně velké firmy. Ukážeme, kam by se útočník dostal, a pomůžeme to opravit.",
+          "Bezpečnostní prověrka, penetrační testy a ochrana proti útokům s AI. Ukážeme, kam by se útočník ve vaší firmě dostal, a pomůžeme slabá místa opravit.",
       },
       title: "Prověříme vaši firmu dřív než skutečný útočník. Včetně útoků s AI.",
-      lead: "Penetrační testy, simulované útoky a prověrka AI nástrojů pro středně velké firmy. Ukážeme, kam by se útočník dostal a co by to znamenalo pro provoz a data, a pomůžeme slabá místa zavřít. I u systémů od jiných dodavatelů.",
+      lead: "Penetrační testy, simulované útoky a prověrka AI nástrojů. Ukážeme, kam by se útočník dostal a co by to znamenalo pro provoz a data, a pomůžeme slabá místa zavřít. I u systémů od jiných dodavatelů.",
       cta: CTA_SECURITY,
       summary: "Bezpečnostní prověrka, penetrační testy a ochrana proti útokům s AI. Ukážeme, kam by se útočník dostal, a pomůžeme slabá místa zavřít.",
       sheet: {
@@ -517,10 +517,10 @@ export const cs: Site = {
         {
           kind: "prose",
           id: "incident",
-          title: "Jeden vážný incident může firmu vaší velikosti položit",
+          title: "Jeden vážný incident může firmu položit",
           text: [
             "Útok dnes neznamená jen ztracená data. Znamená stojící provoz, nevyřízené objednávky a telefonáty zákazníkům, jejichž dokumentace unikla.",
-            "Velká firma má na takový týden rezervy a vlastní bezpečnostní oddělení. Středně velká firma většinou ne. Proto se vyplatí znát svá slabá místa dřív, než je najde někdo jiný.",
+            "Na takový týden nemá rezervy každá firma a ne každá má vlastní bezpečnostní oddělení. Proto se vyplatí znát svá slabá místa dřív, než je najde někdo jiný.",
           ],
         },
         {
@@ -597,7 +597,7 @@ export const cs: Site = {
     phoneLabel: "Telefon",
   },
   footer: {
-    tagline: "AI řešení, vývoj softwaru na míru a kybernetická bezpečnost pro středně velké firmy. Co postavíme, sami prověříme a dál provozujeme.",
+    tagline: "AI řešení, vývoj softwaru na míru a kybernetická bezpečnost pod jednou střechou. Co postavíme, sami prověříme a dál provozujeme.",
     servicesLabel: "Služby",
     companyLabel: "Firma",
     contactLabel: "Kontakt",

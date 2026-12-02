@@ -225,7 +225,7 @@ export const Q = {
   },
   who: {
     q: "Pro jaké firmy pracujete?",
-    a: "Pro středně velké firmy, kde rozhoduje majitel nebo vedení a kde se hodně času ztrácí v rutinní práci: objednávky, nabídky, faktury, zákaznická podpora, testování. Obor nerozhoduje; rozhoduje, kolik času rutina zabírá.",
+    a: "Pro firmy, kde rozhoduje majitel nebo vedení a kde se hodně času ztrácí v rutinní práci: objednávky, nabídky, faktury, zákaznická podpora, testování. Obor nerozhoduje; rozhoduje, kolik času rutina zabírá.",
   },
   people: {
     q: "Co budou dělat lidé, kterým agent práci vezme?",

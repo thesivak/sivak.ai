@@ -47,6 +47,7 @@ const FORBIDDEN = [
   // Lower case: "F-03 Agent…" is the title of a sample finding
   [/\d+\s*(?:projekt|klient|client|project|lidí|people|agent|zaměstnan|employee)/u, "counts of projects, clients, people or agents"],
   [/20\s*(?:až|–|-|to)\s*500/u, "the 20–500 headcount range as a claim about clients"],
+  [/středně velk|středních firem|mid-sized|medium-sized|vaší velikosti|your size/iu, "the size of the companies we work for (never stated)"],
 ];
 // Every amount of money, e.g. "80 000 Kč" or "€ 500"
 const PRICE = /\b\d[\d\s.,]*\s*(?:Kč|CZK|EUR|USD)|[€$]\s*\d+/iu;

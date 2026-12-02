@@ -111,8 +111,8 @@ service page has Service, FAQPage and BreadcrumbList JSON-LD pointing at the hom
 (`ORGANIZATION_ID` in `src/lib/site.ts`). The language suggestion is not shown on these pages; the
 header's language link is the switch.
 
-The site is positioned by problem, not by industry: mid-sized companies (the copy says "středně velké firmy",
-never a headcount range as a claim about clients). The shared offer (the calls to action with their areas, the
+The site is positioned by problem, not by industry, and never states the size of the companies we work for
+(no "středně velké firmy", "mid-sized" or headcount range; Mirek's decision, 2 December 2026). The shared offer (the calls to action with their areas, the
 four-phase AI ladder, the named starter offers, the three industries, the shared process and the roles; no
 prices) lives once in `src/site/cs-offer.ts` and is reused by `src/site/cs.ts` and by the Czech-only pages in
 `src/site/pages.ts` (the industry pages `/ai-pro-vyrobni-firmy`, `/ai-pro-softwarove-firmy` and
