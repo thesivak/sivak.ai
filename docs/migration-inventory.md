@@ -131,8 +131,8 @@ OG images are screenshots of `design/og/og-{cs,en}.html` (see `design/og/README.
 
 ## Analytics
 
-Google Analytics 4, measurement ID `G-S98V3B32ZL`, on every page:
-`gtag/js?id=G-S98V3B32ZL` plus the inline `gtag('js')` / `gtag('config')`
+Google Analytics 4, measurement ID `G-L7HS0PP0WE`, on every page:
+`gtag/js?id=G-L7HS0PP0WE` plus the inline `gtag('js')` / `gtag('config')`
 snippet, both `next/script` `afterInteractive`. No consent banner, no Google
 Ads tag, no other trackers.
 

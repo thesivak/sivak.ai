@@ -19,7 +19,7 @@ export function privacyPolicyPath(lang: Locale): string {
 }
 
 // Google Analytics 4, on every page as on the Next.js site
-export const GA_MEASUREMENT_ID = "G-S98V3B32ZL";
+export const GA_MEASUREMENT_ID = "G-L7HS0PP0WE";
 
 export const COMPANY = {
   brand: "sivak.ai",
