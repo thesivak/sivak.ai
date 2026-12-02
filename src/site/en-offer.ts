@@ -1,16 +1,16 @@
 import type { Block, Cta, IndexItem, Question, Step } from "./types";
 
 // The English offer, the twin of cs-offer.ts: what repeats on more than one English page (en.ts,
-// pages-en.ts) is here once. No prices anywhere: the client gets them in the proposal.
+// pages-en.ts) is here once. No prices and no price terms (free, fixed price, deductions, fees): the client
+// gets them in the proposal (tests/public-copy.test.mjs).
 // The industry pages, the results page and the founder's manifesto exist in Czech only, so the three
 // industries and the starter offers are plain rows here, without links.
 
 /** The site's calls to action. Each opens the enquiry dialog with its area preset; its label is stored with the enquiry. */
-export const CTA_ENQUIRY: Cta = { label: "Send an enquiry", subject: "Enquiry", area: "unsure" };
-export const CTA_DIAGNOSTICS: Cta = { label: "Order AI diagnostics", subject: "Order: AI diagnostics", area: "ai" };
-export const CTA_ESTIMATE: Cta = { label: "Free payback estimate", subject: "Free payback estimate", area: "ai" };
-export const CTA_SOFTWARE: Cta = { label: "Discuss your software project", subject: "Enquiry: custom software", area: "software" };
-export const CTA_SECURITY: Cta = { label: "Arrange a security review", subject: "Enquiry: security review", area: "security" };
+export const CTA_ENQUIRY: Cta = { label: "Send an enquiry", area: "unsure" };
+export const CTA_ESTIMATE: Cta = { label: "Book a payback estimate", area: "ai" };
+export const CTA_SOFTWARE: Cta = { label: "Discuss your software project", area: "software" };
+export const CTA_SECURITY: Cta = { label: "Arrange a security review", area: "security" };
 
 export const HOW_WE_WORK_PATH = "/en/how-we-work";
 
@@ -21,19 +21,19 @@ export const METHOD = "Payback First";
 export const LADDER: Step[] = [
   {
     title: "Payback estimate",
-    text: "Free. A 45-minute call and a one-page estimate of how much work and money can be saved. Then you decide whether it makes sense to go on.",
+    text: "A 45-minute call and a one-page estimate of how much work and money can be saved. Then you decide whether it makes sense to go on.",
   },
   {
     title: "AI diagnostics",
-    text: "A two-day workshop: a map of the process, opportunities ranked by payback, a clickable prototype and a fixed-price proposal. If a pilot follows, we deduct the price of the diagnostics from its price.",
+    text: "A two-day workshop: a map of the process, opportunities ranked by payback, a clickable prototype and a pilot proposal with an agreed scope.",
   },
   {
     title: "Pilot",
-    text: "One process, 4–8 weeks, fixed price. We measure the result against the baseline and you decide whether the agent goes into operation.",
+    text: "One process, 4–8 weeks. We measure the result against the baseline and you decide whether the agent goes into operation.",
   },
   {
     title: "Operation",
-    text: "A monthly fee for operation, monitoring, adjustments and repeated security tests. What happens when something goes wrong, and whom to call, is set out in the contract.",
+    text: "Operation, monitoring, adjustments and repeated security tests. The scope of operational support, and what happens when something goes wrong, is set out in the contract.",
   },
 ];
 export const LADDER_LEAD = "Four phases. At the end of each one, you decide whether to continue. No payback, no build.";
@@ -52,8 +52,7 @@ export const NOT_DOING = {
   ],
 } satisfies Block;
 
-/** The three industries of the Czech site's "Pro koho" section; their pages are in Czech only. */
-export const AUDIENCE_ID = "who-we-work-for";
+/** The three industries of the AI page's "AI by industry" section; their pages are in Czech only, so no links. */
 export const INDUSTRIES: IndexItem[] = [
   {
     title: "Manufacturing companies",
@@ -96,14 +95,15 @@ export const HOME_STARTERS: IndexItem[] = [
   },
 ];
 
-/** The one case study the site publishes: anonymous, in approved wording only. */
+/** An illustrative scenario: the tasks a team of AI agents can take on at a software company and how it is set
+    up. Not a description of a specific project or a claim about a deployment; the pages say so. No operating figures. */
 export const CASE = {
-  columns: ["Agent", "What it does", "How it runs"] as [string, string, string],
+  columns: ["Agent", "What it does", "How it is set up"] as [string, string, string],
   agents: [
     {
       name: "Customer support",
       text: "Investigates every new request. Reads the customer's history, checks the data in the app and drafts a reply. A person sends it.",
-      meta: "Checks for new requests every 10 minutes",
+      meta: "Continuously, as requests come in",
     },
     {
       name: "Testing",
@@ -132,7 +132,7 @@ export const CONTROL: Block = {
     { title: "A person approves", text: "Important steps, such as confirming an order, posting an invoice or replying to a customer, are always confirmed by a person." },
     { title: "Only the access it needs", text: "An agent gets access only to what its job requires. Usually read-only." },
     { title: "No passwords", text: "Credentials are managed by the system. The agent never gets its hands on them." },
-    { title: "Trials on a copy", text: "It tests and tries things out on a copy of your data. Live operations stay untouched." },
+    { title: "Trials on a copy", text: "It tests and tries things out on a copy of your data, not in live operations." },
     { title: "Every step recorded", text: "Every action is logged, including screenshots and video. You know what the agent did and why." },
     { title: "Measurable results", text: "You see how much work the agent has done and how much time it has saved you." },
   ],
@@ -179,18 +179,6 @@ export const Q = {
   where: {
     q: "Where does the AI run?",
     a: "In the cloud or on your own hardware. If data must not leave the company, we deploy local models on your server. They work without internet access.",
-  },
-  access: {
-    q: "What can an agent access?",
-    a: "Only what its job requires, usually read-only. It never sees passwords, and it tries things out on a copy of your data, not in live operations.",
-  },
-  price: {
-    q: "How much does it cost?",
-    a: "The payback estimate is free. AI diagnostics has a fixed price you know in advance, and if a pilot follows, we deduct it from the pilot's price. You get the fixed price of the pilot and the monthly operating fee in the proposal at the end of the diagnostics.",
-  },
-  who: {
-    q: "What kinds of companies do you work with?",
-    a: "Companies where the owner or management decides and a lot of time is lost to routine work: orders, quotes, invoices, customer support, testing. The industry doesn't decide; how much time routine takes does.",
   },
   people: {
     q: "What happens to the people whose work the agent takes over?",

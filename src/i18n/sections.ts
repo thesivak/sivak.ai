@@ -42,11 +42,17 @@ export const PAGE_SECTION_IDS: readonly Record<Locale, string>[] = [
   { cs: "sluzby", en: "services" },
   { cs: "z-praxe", en: "case-study" },
   { cs: "co-dostanete", en: "what-you-get" },
+  { cs: "mantinely", en: "guardrails" },
+  { cs: "kde-agenti-bezi", en: "where-agents-run" },
+  { cs: "jak-dodavame", en: "how-we-deliver" },
+  { cs: "utoky-s-ai", en: "ai-attacks" },
+  { cs: "duvernost", en: "confidentiality" },
+  { cs: "regulace", en: "regulation" },
 ];
 
 /** Ids that are the same in both languages: the page's main content and the fixed sections of a service
     page (src/components/site/ServicePage.astro). */
-export const SHARED_SECTION_IDS: readonly string[] = ["main", "steps", "questions"];
+export const SHARED_SECTION_IDS: readonly string[] = ["main", "steps", "questions", "incident"];
 
 /** Home page sections that moved to another page with the three-pillar home page (December 2026), in both
     languages: a link in circulation ("/#pro-koho", "/en#case-study") is sent on to the section's new place

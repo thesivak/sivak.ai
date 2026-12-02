@@ -24,7 +24,7 @@ export const pagesEn = {
         ["The agent takes over", "Reading the order, finding the items, a draft in the ERP"],
         ["Stays with people", "Checking and confirming"],
         ["Saving", "Hours per month, calculated from your volumes"],
-        ["Payback", "In months, against the price of the pilot and operation"],
+        ["Payback", "How many months until the work pays back"],
         ["Recommendation", "Continue with AI diagnostics"],
       ],
     },
@@ -42,26 +42,26 @@ export const pagesEn = {
         kind: "index",
         id: "phases",
         title: `For AI agents: the ${METHOD} method`,
-        lead: "That is our name for the way we run every AI project: the number first, the build second. We start free and with a small step. You commit to the next phase only once the previous one has shown that it makes sense.",
+        lead: "That is our name for the way we run every AI project: the number first, the build second. We start with a small step. You commit to the next phase only once the previous one has shown that it makes sense.",
         items: [
           {
             title: "0 · Payback estimate",
-            text: "Free. In a 45-minute call we go through the process that costs you the most work. Then you get a one-page estimate. You decide whether you want the diagnostics.",
-            points: ["45-minute call", "One-page payback estimate", "Free, no commitment"],
+            text: "In a 45-minute call we go through the process that costs you the most work. Then you get a one-page estimate. You decide whether you want the diagnostics.",
+            points: ["45-minute call", "One-page payback estimate", "No commitment"],
           },
           {
             title: "1 · AI diagnostics",
-            text: "A two-day workshop with the people who do the process every day. It has a fixed price you know in advance; if a pilot follows, we deduct it from the pilot's price. You decide whether you want a pilot.",
-            points: ["Map of the process", "Opportunities ranked by payback", "Clickable prototype on made-up data", "Fixed-price proposal"],
+            text: "A two-day workshop with the people who do the process every day. You know the scope and deliverables in advance. You decide whether you want a pilot.",
+            points: ["Map of the process", "Opportunities ranked by payback", "Clickable prototype on made-up data", "Pilot proposal with its scope"],
           },
           {
             title: "2 · Pilot",
-            text: "We build an agent for one process. It takes 4–8 weeks, has a fixed price, and we measure the result against a baseline we measure together before the start. You decide whether the agent goes into operation.",
-            points: ["One process", "4–8 weeks, fixed price", "Measured against the baseline"],
+            text: "We build an agent for one process. It takes 4–8 weeks, has an agreed scope, and we measure the result against a baseline we measure together before the start. You decide whether the agent goes into operation.",
+            points: ["One process", "4–8 weeks, agreed scope", "Measured against the baseline"],
           },
           {
             title: "3 · Operation",
-            text: "We run the agent, watch over it and adjust it when your process changes. You pay a monthly fee; what happens when something goes wrong, and whom to call, is set out in the contract. Once it has proven itself, you decide what work it takes on next.",
+            text: "We run the agent, watch over it and adjust it when your process changes. The scope of operational support, what happens when something goes wrong and whom to call are set out in the contract. Once it has proven itself, you decide what work it takes on next.",
             points: ["Operation and monitoring", "Adjustments", "Repeated security tests"],
           },
         ],
@@ -72,7 +72,7 @@ export const pagesEn = {
         title: "Principles we keep to",
         items: [
           { title: "No payback, no build", text: "We calculate the payback before we start. If it doesn't add up, we tell you and we don't build." },
-          { title: "Fixed price up front", text: "Diagnostics and the pilot have a fixed price and scope. You know what you get and what you pay." },
+          { title: "Scope up front", text: "Each phase has an agreed scope and deliverable. You know what you get before you decide." },
           { title: "The agent prepares, a person decides", text: "Your person approves the important steps. Every action of the agent is recorded." },
           { title: "We build and attack", text: "We test the security of what we build before we let it near your data." },
         ],
@@ -93,7 +93,7 @@ export const pagesEn = {
           {
             title: "Security review",
             href: "/en/security",
-            text: "An initial conversation, a written scope with management's consent, a test that doesn't disrupt operations, a report for management and IT, and a retest after the fix.",
+            text: "An initial conversation, a written scope with management's consent, a test within agreed time windows, a report for management and IT, and a retest after the fix.",
             points: ["Scope and written consent", "Test", "Report by impact on operations", "Retest after the fix"],
           },
         ],
@@ -105,12 +105,8 @@ export const pagesEn = {
         items: [
           Q.noReturn,
           {
-            q: "Why are the diagnostics paid?",
-            a: "We work with your people for two days and you take away a map of the process, ranked opportunities, a prototype and a fixed-price proposal. The outputs are yours even if you go no further with us. If a pilot follows, we deduct the price of the diagnostics from its price.",
-          },
-          {
-            q: "How much do the pilot and operation cost?",
-            a: "It depends on the process. You get the fixed price of the pilot and the monthly operating fee in the proposal at the end of the diagnostics, before you commit to anything.",
+            q: "What do you take away from the diagnostics?",
+            a: "A map of the process, opportunities ranked by payback, a prototype and a pilot proposal with its scope. The outputs are yours even if you go no further with us.",
           },
           {
             q: "What if the pilot doesn't prove itself?",
@@ -126,7 +122,7 @@ export const pagesEn = {
     ],
     contact: {
       title: "Start with a first call",
-      lead: "Tell us what you are dealing with. For AI, you can start straight away with a payback estimate: it is free and commits you to nothing.",
+      lead: "Tell us what you are dealing with. For AI, you can start straight away with a payback estimate: a 45-minute call and a one-page estimate.",
       cta: [CTA_ENQUIRY, CTA_ESTIMATE],
     },
   },
@@ -163,7 +159,7 @@ export const pagesEn = {
         items: [
           { title: "Only the permissions needed", text: "An agent or system gets access only to what its job requires. Usually read-only." },
           { title: "No passwords for agents", text: "Credentials are managed by the system. The agent never gets hold of them." },
-          { title: "Tried on a copy", text: "We try new things on a copy of the data. Live operations stay untouched." },
+          { title: "Tried on a copy", text: "We try new things on a copy of the data, not in live operations." },
           { title: "Every step logged", text: "Every action an agent takes is recorded. You know what it did, when and why." },
           { title: "A person approves", text: "Important steps, such as posting an invoice or replying to a customer, are confirmed by your person." },
           { title: "Tested before launch", text: "Before an agent or system reaches live data, we try to misuse it ourselves." },
@@ -176,7 +172,7 @@ export const pagesEn = {
         title: "Security tests and findings",
         items: [
           { title: "Scope and consent first", text: "We only test what has been agreed in writing, with written consent from management." },
-          { title: "No disruption to operations", text: "Time windows, test boundaries and emergency contacts are agreed in advance." },
+          { title: "Limited impact on operations", text: "Time windows, test boundaries and emergency contacts are agreed in advance. Steps that could affect operations happen only by explicit agreement." },
           { title: "Findings in confidence", text: "We share the results only with the people you name." },
           { title: "People only with explicit consent", text: "Simulated phishing or a deepfake voice call only with explicit written consent from management." },
         ],
@@ -210,7 +206,7 @@ export const pagesEn = {
           { q: "Can the data stay inside our company?", a: "Yes. We deploy agents and AI models on your own server; they work without internet access. The data then never leaves the company." },
           { q: "Can we take an agent's access away at any time?", a: "Yes. The agent gets its access from you, and you can remove it at any time." },
           { q: "Who sees the results of a security test?", a: "Only the people you name. We hand over the report in confidence." },
-          { q: "Do you test systems run by another supplier?", a: "Yes, within the agreed scope and with the consent of whoever owns the system. We hand the findings to your IT team and the supplier." },
+          { q: "Do you test systems run by another supplier?", a: "Yes, within the agreed scope and with the consent of whoever owns the system. We share the findings only with the people you name: your IT team or the supplier if you include them among the recipients." },
         ],
       },
     ],

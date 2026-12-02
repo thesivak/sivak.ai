@@ -4,7 +4,7 @@
 LinkedIn, Slack and other apps show when someone shares www.sivak.ai or
 www.sivak.ai/en. Every page of a language uses that language's image;
 `src/components/site/Shell.astro` points the page metadata at them.
-When an image changes, bump the `?v=` query on its URL there (the homepage images are at `?v=4`), because
+When an image changes, bump the `?v=` query on its URL there (the homepage images are at `?v=5`), because
 LinkedIn and Slack cache share images by URL.
 
 They are screenshots of `og-cs.html` and `og-en.html` in this folder. To change

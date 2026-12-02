@@ -88,11 +88,11 @@ test('service pages in both languages: their sections map to their twin, both wa
       en: [twin.voices.id, twin.offers.id, ...twin.blocks.map(block => block.id)],
     };
     assert.equal(ids.cs.length, ids.en.length, service.path);
+    // Every section has an id, and the language switch keeps the reader's place, both ways
     ids.cs.forEach((id, j) => {
-      if (!id) return assert.equal(ids.en[j], undefined, `${service.path}: section ${j} has an id in English only`);
-      const paired = sectionHashIn(`#${id}`, 'en');
-      // Paired, or a section of that page alone whose fragment is dropped
-      if (paired) assert.equal(paired, `#${ids.en[j]}`, `${service.path}: #${id}`);
+      assert.ok(id && ids.en[j], `${service.path}: section ${j} has an id in both languages`);
+      assert.equal(sectionHashIn(`#${id}`, 'en'), `#${ids.en[j]}`, `${service.path}: #${id} → en`);
+      assert.equal(sectionHashIn(`#${ids.en[j]}`, 'cs'), `#${id}`, `${twin.path}: #${ids.en[j]} → cs`);
     });
   });
 });

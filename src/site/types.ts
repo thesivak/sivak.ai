@@ -18,12 +18,13 @@ export type Sheet = {
   rows: [label: string, value: string][];
 };
 
-export type Question = { q: string; a: string };
+/** `link`: a page with the details, shown after the answer (the FAQPage JSON-LD keeps the answer text only) */
+export type Question = { q: string; a: string; link?: Link };
 export type Step = { title: string; text: string };
 export type Link = { href: string; label: string };
 /** A call to action: a button that opens the enquiry dialog (EnquiryButton.astro). The label is stored with the
-    enquiry as its source; `subject` names the enquiry type; `area` presets the dialog's "Oblast" field. */
-export type Cta = { label: string; subject: string; area?: Area };
+    enquiry as its source and names it in the notification's subject; `area` presets the dialog's "Oblast" field. */
+export type Cta = { label: string; area?: Area };
 /** A row of an index: a named offer, what it is and what the client gets. */
 export type IndexItem = { title: string; href?: string; text: string; points: string[] };
 
@@ -121,7 +122,7 @@ export type Service = {
 export type Site = {
   skipLink: string;
   /** `cta`: the header's button on pages outside the services (on a service page it is the service's own cta) */
-  nav: { label: string; home: string; work: string; process: string; contact: string; cta: Cta; open: string; close: string };
+  nav: { label: string; home: string; cta: Cta; open: string; close: string };
   langSwitch: { label: string; title: string };
   /** The header and footer links. `covers`: pages the link stands for besides its own, so it is marked as
       current on them too (the AI pillar covers the Czech industry pages) */

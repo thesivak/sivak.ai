@@ -80,9 +80,6 @@ export const cs: Site = {
   nav: {
     label: "Hlavní navigace",
     home: "sivak.ai – úvod",
-    work: "Výsledky",
-    process: "Jak pracujeme",
-    contact: "Kontakt",
     cta: CTA_ENQUIRY,
     open: "Otevřít menu",
     close: "Zavřít menu",
@@ -177,10 +174,9 @@ export const cs: Site = {
       title: "Na co se firmy ptají, než začneme",
       items: [
         { q: "Můžeme začít jen jednou oblastí?", a: "Ano. Každá oblast má samostatnou nabídku. Můžete objednat jen AI agenta, jen vývoj softwaru, nebo jen bezpečnostní prověrku." },
-        { q: "Pracujete vedle našeho IT a stávajících dodavatelů?", a: "Ano. Pracujeme vedle vašeho IT a stávajících dodavatelů a podklady i nálezy jim předáváme." },
+        { q: "Pracujete vedle našeho IT a stávajících dodavatelů?", a: "Ano. Pracujeme vedle vašeho IT a stávajících dodavatelů. Podklady a nálezy předáváme lidem, které k tomu určíte." },
         { q: "Kde poběží systémy a data?", a: "V cloudu, nebo na vašich vlastních serverech. AI agenty umíme nasadit i na váš hardware s lokálními modely, které fungují bez přístupu k internetu." },
-        { q: "Kolik to stojí?", a: "Záleží na rozsahu. Cenu i rozsah znáte předem, dřív než se k čemukoli zavážete. Odhad návratnosti AI je zdarma." },
-        { q: "Jak zacházíte s našimi daty a přístupy?", a: "Přístup chceme jen k tomu, co k práci potřebujeme. Hesla a citlivé podklady si předáme domluveným bezpečným způsobem, ne v poptávkovém formuláři. Podrobnosti najdete na stránce Jak chráníme vaše data." },
+        { q: "Jak zacházíte s našimi daty a přístupy?", a: "Přístup chceme jen k tomu, co k práci potřebujeme. Hesla a citlivé podklady si předáme domluveným bezpečným způsobem, ne v poptávkovém formuláři.", link: { href: "/duvera", label: "Jak chráníme vaše data" } },
         { q: "Pracujete i pro firmy mimo Česko?", a: "Ano. Projekty vedeme česky i anglicky a většina spolupráce funguje na dálku." },
       ],
     },
@@ -271,17 +267,17 @@ export const cs: Site = {
           lead: "Obor nerozhoduje; rozhoduje, kolik času vašim lidem bere rutina. Pro tři obory máme podrobnější popis, co agenti dělají a čím začít.",
           items: Object.values(INDUSTRIES),
         },
-        CONTROL,
-        DEPLOYMENT,
+        { ...CONTROL, id: "mantinely" },
+        { ...DEPLOYMENT, id: "kde-agenti-bezi" },
         {
           kind: "work",
           id: "z-praxe",
-          title: "Z praxe: tým AI agentů v softwarové firmě",
-          lead: "Pro softwarovou firmu provozujeme agenty, kteří každý den pracují vedle lidí z podpory, testování a vývoje. Klienta nejmenujeme.",
+          title: "Ilustrační scénář: tým AI agentů v softwarové firmě",
+          lead: "Jaké úlohy mohou agenti v softwarové firmě převzít vedle lidí z podpory, testování a vývoje a jak jsou nastavení. Jde o ilustrační scénář, ne o popis konkrétní zakázky.",
           columns: CASE.columns,
           rows: CASE.agents,
           facts: CASE.facts,
-          link: { href: "/vysledky", label: "Výsledky a případové studie" },
+          link: { href: "/vysledky", label: "Jak měříme výsledek" },
         },
       ],
       steps: {
@@ -293,7 +289,6 @@ export const cs: Site = {
       questions: [
         Q.systems,
         Q.mistake,
-        Q.price,
         Q.noReturn,
         { q: "Jak rychle uvidíme výsledek?", a: "Začínáme procesem, kde se agent zaplatí nejrychleji. Pilot trvá 4–8 týdnů a od prvního dne provozu měříme, kolik práce agent odvedl a kolik času ušetřil." },
         { q: "Jsou naše data v bezpečí?", a: "Agent má přístup jen k tomu, co ke své práci potřebuje, většinou jen ke čtení. Hesla nevidí a zkouší na kopii dat, ne v ostrém provozu. Než se k datům dostane, pokusíme se ho zneužít sami." },
@@ -302,7 +297,7 @@ export const cs: Site = {
       ],
       contact: {
         title: "Ukažte nám práci, která vás zdržuje",
-        lead: "Odhad návratnosti je zdarma: v 45minutovém hovoru projdeme váš proces a pošleme jednostránkový odhad, kde se agent zaplatí nejrychleji.",
+        lead: "Začneme odhadem návratnosti: v 45minutovém hovoru projdeme váš proces a pošleme jednostránkový odhad, kde se agent zaplatí nejrychleji.",
       },
     },
     {
@@ -393,24 +388,24 @@ export const cs: Site = {
         {
           kind: "compare",
           id: "z-praxe",
-          title: "Z praxe",
-          lead: "Dva projekty, na kterých jsme software navrhli a postavili. Klienty nejmenujeme.",
+          title: "Typická zadání",
+          lead: "Ilustrační scénáře zadání, se kterými za námi firmy chodí. Nejde o popis konkrétních zakázek.",
           columns: [
             {
               title: "E-shop s konfigurátorem produktů",
-              text: "Pro výrobce nábytku jsme postavili e-shop, ve kterém si zákazník produkt sestaví sám: vybere rozměry, materiál a provedení a objedná si přesně svou variantu.",
+              text: "E-shop, ve kterém si zákazník produkt sestaví sám: vybere rozměry, materiál a provedení a objedná si přesně svou variantu.",
               rows: [
-                ["Pro koho", "Výrobce nábytku"],
-                ["Co to je", "E-shop s konfigurátorem"],
+                ["Například", "Výrobce nábytku"],
+                ["Typ systému", "E-shop s konfigurátorem"],
               ],
               fit: "Podobné zadání: výrobky na míru, které dnes prodáváte přes e-maily a tabulky.",
             },
             {
               title: "Platforma pro chaty a krátkodobé pronájmy",
-              text: "Pro obor ubytování jsme postavili webovou platformu, na které se nabídka chat a krátkodobých pronájmů, rezervace a jejich správa potkají na jednom místě.",
+              text: "Webová platforma, na které se nabídka chat a krátkodobých pronájmů, rezervace a jejich správa potkají na jednom místě.",
               rows: [
-                ["Pro koho", "Ubytování a krátkodobé pronájmy"],
-                ["Co to je", "Webová platforma"],
+                ["Například", "Ubytování a krátkodobé pronájmy"],
+                ["Typ systému", "Webová platforma"],
               ],
               fit: "Podobné zadání: rezervace a správa, které dnes běží v několika oddělených nástrojích.",
             },
@@ -450,8 +445,8 @@ export const cs: Site = {
         description:
           "Bezpečnostní prověrka, penetrační testy a ochrana proti útokům s AI. Ukážeme, kam by se útočník ve vaší firmě dostal, a pomůžeme slabá místa opravit.",
       },
-      title: "Prověříme vaši firmu dřív než skutečný útočník. Včetně útoků s AI.",
-      lead: "Penetrační testy, simulované útoky a prověrka AI nástrojů. Ukážeme, kam by se útočník dostal a co by to znamenalo pro provoz a data, a pomůžeme slabá místa zavřít. I u systémů od jiných dodavatelů.",
+      title: "Prověříme, kudy by se k vám mohl dostat útočník. Včetně útoků s AI.",
+      lead: "Penetrační testy, simulované útoky a prověrka AI nástrojů. V dohodnutém rozsahu ukážeme, kam by se útočník dostal a co by to znamenalo pro provoz a data, a pomůžeme slabá místa zavřít. I u systémů od jiných dodavatelů.",
       cta: CTA_SECURITY,
       summary: "Bezpečnostní prověrka, penetrační testy a ochrana proti útokům s AI. Ukážeme, kam by se útočník dostal, a pomůžeme slabá místa zavřít.",
       sheet: {
@@ -549,7 +544,7 @@ export const cs: Site = {
           id: "duvernost",
           title: "Jak zacházíme s nálezy a přístupy",
           items: [
-            { title: "Jen v dohodnutém rozsahu", text: "Testujeme jen to, co je písemně dohodnuté, a práci plánujeme tak, aby nenarušila provoz." },
+            { title: "Jen v dohodnutém rozsahu", text: "Testujeme jen to, co je písemně dohodnuté, v dohodnutých časových oknech a tak, abychom dopad na provoz co nejvíc omezili." },
             { title: "Nálezy jen určeným lidem", text: "Výsledky sdílíme důvěrně, jen s lidmi, které určíte." },
             { title: "Mlčenlivost předem", text: "Pokud potřebujete dohodu o mlčenlivosti, podepíšeme ji dřív, než nám pošlete první podklady." },
           ],
@@ -569,18 +564,18 @@ export const cs: Site = {
         items: [
           { title: "Úvodní rozhovor", text: "Co provozujete, jak používáte AI a co by firmu bolelo nejvíc, kdyby to uniklo nebo přestalo fungovat." },
           { title: "Rozsah a souhlas", text: "Dohodneme cíle, hranice a písemný souhlas vedení." },
-          { title: "Test", text: "Testujeme v dohodnutém rozsahu a práci plánujeme tak, aby nenarušila provoz." },
+          { title: "Test", text: "Testujeme v dohodnutém rozsahu a časových oknech. Kroky, které by mohly ovlivnit provoz, děláme jen po výslovné domluvě." },
           { title: "Zpráva a oprava", text: "Nálezy podle dopadu na firmu, prezentace pro vedení a po dohodě pomoc s opravami a opakovaný test." },
         ],
       },
       questions: [
         { q: "Je simulovaný útok bezpečný?", a: "Předem dohodneme cíle, hranice testu a způsob vyhodnocení. Simulace probíhá vždy v dohodnutém rozsahu a s písemným souhlasem vedení. Hlasový deepfake vyžaduje výslovný souhlas; výsledky sdílíme důvěrně." },
-        { q: "Může test narušit provoz?", a: "Test plánujeme tak, aby provoz nenarušil: dohodneme časová okna, hranice a kontaktní osoby pro případ, že by se něco nečekaně změnilo." },
+        { q: "Může test ovlivnit provoz?", a: "Riziko se nedá vyloučit úplně, ale omezujeme ho: dohodneme časová okna, hranice testu a kontaktní osoby pro případ, že by se něco nečekaně změnilo. Kroky, které by mohly provoz ovlivnit, děláme jen po výslovné domluvě." },
         { q: "Testujete AI agenty a chatboty?", a: "Ano: prompt injection, únik dat a příliš široká oprávnění." },
         { q: "Testujete i systémy od jiného dodavatele?", a: "Ano. Testujeme aplikace, sítě i AI systémy bez ohledu na to, kdo je postavil." },
         { q: "Jak dlouho prověrka trvá?", a: "Podle rozsahu. Délku i rozsah znáte předem, než prověrku objednáte." },
         { q: "Pomůžete s NIS2 a AI Actem?", a: "Pomůžeme s podklady pro řízení rizik nástrojů a dodavatelů a s interními pravidly. Konkrétní právní povinnosti doporučujeme posoudit s advokátem." },
-        { q: "Nahradíte naše IT nebo bezpečnostní firmu?", a: "Měnit je nemusíte. Pracujeme vedle vašeho IT a stávajících dodavatelů a nálezy jim předáme." },
+        { q: "Nahradíte naše IT nebo bezpečnostní firmu?", a: "Měnit je nemusíte. Pracujeme vedle vašeho IT a stávajících dodavatelů a nálezy předáme lidem, které k tomu určíte." },
       ],
       contact: {
         title: "Zjistěte, co by u vás našel útočník",
@@ -597,7 +592,7 @@ export const cs: Site = {
     phoneLabel: "Telefon",
   },
   footer: {
-    tagline: "AI řešení, vývoj softwaru na míru a kybernetická bezpečnost pod jednou střechou. Co postavíme, sami prověříme a dál provozujeme.",
+    tagline: "AI řešení, vývoj softwaru na míru a kybernetická bezpečnost pod jednou střechou. Co postavíme, sami prověříme a podle dohody dál provozujeme.",
     servicesLabel: "Služby",
     companyLabel: "Firma",
     contactLabel: "Kontakt",

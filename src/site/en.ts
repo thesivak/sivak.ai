@@ -82,9 +82,6 @@ export const en: Site = {
   nav: {
     label: "Main navigation",
     home: "sivak.ai, home",
-    work: "Our work",
-    process: "How we work",
-    contact: "Contact",
     cta: CTA_ENQUIRY,
     open: "Open menu",
     close: "Close menu",
@@ -175,10 +172,9 @@ export const en: Site = {
       title: "What companies ask before we start",
       items: [
         { q: "Can we start with just one area?", a: "Yes. Each area has an offer of its own. You can order just an AI agent, just custom software or just a security review." },
-        { q: "Do you work alongside our IT team and current suppliers?", a: "Yes. We work alongside your IT team and current suppliers and hand them our documentation and findings." },
+        { q: "Do you work alongside our IT team and current suppliers?", a: "Yes. We work alongside your IT team and current suppliers. Documentation and findings go to the people you name for them." },
         { q: "Where will the systems and data run?", a: "In the cloud or on your own servers. AI agents can also run on your own hardware with local models that work without internet access." },
-        { q: "How much does it cost?", a: "It depends on the scope. You know the price and the scope before you commit to anything. The AI payback estimate is free." },
-        { q: "How do you handle our data and access?", a: "We only ask for access to what the work needs. Passwords and sensitive documents are shared in a secure way we agree on, never through the enquiry form. The details are on our page about how we protect your data." },
+        { q: "How do you handle our data and access?", a: "We only ask for access to what the work needs. Passwords and sensitive documents are shared in a secure way we agree on, never through the enquiry form.", link: { href: "/en/trust", label: "How we protect your data" } },
         { q: "Do you work with companies outside the Czech Republic?", a: "Yes. We run projects in English or Czech, and most of the collaboration works remotely." },
       ],
     },
@@ -269,13 +265,13 @@ export const en: Site = {
           lead: "The industry doesn't decide; how much time routine takes from your people does. These are three industries where agents take over typical routine work.",
           items: INDUSTRIES,
         },
-        CONTROL,
-        DEPLOYMENT,
+        { ...CONTROL, id: "guardrails" },
+        { ...DEPLOYMENT, id: "where-agents-run" },
         {
           kind: "work",
           id: "case-study",
-          title: "In operation: a team of AI agents at a software company",
-          lead: "For a software company, we run agents that work every day alongside the people in support, testing and development. We don't name the client.",
+          title: "An illustrative scenario: a team of AI agents at a software company",
+          lead: "The tasks agents can take on at a software company alongside the people in support, testing and development, and how they are set up. An illustrative scenario, not a description of a specific project.",
           columns: CASE.columns,
           rows: CASE.agents,
           facts: CASE.facts,
@@ -290,7 +286,6 @@ export const en: Site = {
       questions: [
         Q.systems,
         Q.mistake,
-        Q.price,
         Q.noReturn,
         { q: "How soon will we see results?", a: "We start with the process where an agent pays off fastest. A pilot takes 4–8 weeks, and from the first day of operation we measure how much work the agent does and how much time it saves." },
         { q: "Is our data safe?", a: "The agent only gets access to what its job requires, usually read-only. It never sees passwords and tries things out on a copy of your data, not in live operations. Before it reaches your data, we try to misuse it ourselves." },
@@ -299,7 +294,7 @@ export const en: Site = {
       ],
       contact: {
         title: "Show us the work that slows you down",
-        lead: "The payback estimate is free: in a 45-minute call we go through your process and send a one-page estimate of where an agent pays off fastest.",
+        lead: "We start with a payback estimate: in a 45-minute call we go through your process and send a one-page estimate of where an agent pays off fastest.",
       },
     },
     {
@@ -390,24 +385,24 @@ export const en: Site = {
         {
           kind: "compare",
           id: "case-study",
-          title: "From our work",
-          lead: "Two projects where we designed and built the software. We don't name our clients.",
+          title: "Typical briefs",
+          lead: "Illustrative scenarios of the briefs companies come to us with. They do not describe specific projects.",
           columns: [
             {
               title: "An e-shop with a product configurator",
-              text: "For a furniture manufacturer, we built an e-shop where customers put the product together themselves: they choose the dimensions, material and finish, and order exactly their version.",
+              text: "An e-shop where customers put the product together themselves: they choose the dimensions, material and finish, and order exactly their version.",
               rows: [
-                ["For", "A furniture manufacturer"],
-                ["What it is", "E-shop with a configurator"],
+                ["For example", "A furniture manufacturer"],
+                ["Type of system", "E-shop with a configurator"],
               ],
               fit: "Similar brief: made-to-order products you sell through emails and spreadsheets today.",
             },
             {
               title: "A platform for cabins and short-term rentals",
-              text: "In the accommodation sector, we built a web platform that brings cabin and short-term rental listings, bookings and their management together in one place.",
+              text: "A web platform that brings cabin and short-term rental listings, bookings and their management together in one place.",
               rows: [
-                ["For", "Cabins and short-term rentals"],
-                ["What it is", "Web platform"],
+                ["For example", "Cabins and short-term rentals"],
+                ["Type of system", "Web platform"],
               ],
               fit: "Similar brief: bookings and management that run across several separate tools today.",
             },
@@ -447,8 +442,8 @@ export const en: Site = {
         description:
           "Security reviews, penetration tests and protection against AI-driven attacks. We show how far an attacker would get in your company and help fix the gaps.",
       },
-      title: "We test your company before a real attacker does. AI-driven attacks included.",
-      lead: "Penetration tests, simulated attacks and reviews of AI tools. We show how far an attacker would get and what it would mean for your operations and data, then help close the gaps. Systems built by other suppliers included.",
+      title: "We test how an attacker could get into your company. AI-driven attacks included.",
+      lead: "Penetration tests, simulated attacks and reviews of AI tools. Within an agreed scope, we show how far an attacker would get and what it would mean for your operations and data, then help close the gaps. Systems built by other suppliers included.",
       cta: CTA_SECURITY,
       summary: "Security reviews, penetration tests and protection against AI-driven attacks. We show how far an attacker would get and help close the gaps.",
       sheet: {
@@ -506,7 +501,7 @@ export const en: Site = {
           {
             title: "Continuous monitoring",
             text: "Your systems change every week. We keep watch, repeat tests after changes and report new risks.",
-            points: ["Repeated tests", "Watch on changes", "Regular reports"],
+            points: ["Repeated tests", "Change monitoring", "Regular reports"],
           },
         ],
       },
@@ -546,7 +541,7 @@ export const en: Site = {
           id: "confidentiality",
           title: "How we handle findings and access",
           items: [
-            { title: "Within the agreed scope only", text: "We only test what has been agreed in writing and plan the work so as not to disrupt operations." },
+            { title: "Within the agreed scope only", text: "We only test what has been agreed in writing, within agreed time windows, and keep the impact on operations as low as we can." },
             { title: "Findings for named people only", text: "We share the results confidentially, only with the people you name." },
             { title: "Confidentiality first", text: "If you need a non-disclosure agreement, we sign it before you send us anything." },
           ],
@@ -566,18 +561,18 @@ export const en: Site = {
         items: [
           { title: "Initial conversation", text: "What you run, how you use AI and what would hurt the company most if it leaked or stopped working." },
           { title: "Scope and consent", text: "We agree on goals, boundaries and written consent from management." },
-          { title: "Test", text: "We test within the agreed scope and plan the work to avoid disrupting operations." },
+          { title: "Test", text: "We test within the agreed scope and time windows. Steps that could affect operations happen only by explicit agreement." },
           { title: "Report and repair", text: "Findings by impact on the company, a presentation for management and, where agreed, help with the fixes and a retest." },
         ],
       },
       questions: [
         { q: "Is a simulated attack safe?", a: "We agree on goals, test boundaries and evaluation in advance. Simulations always take place within an agreed scope and with written consent from management. Deepfake voice calls require explicit consent; results are shared confidentially." },
-        { q: "Can a test disrupt our operations?", a: "We plan the test so that it doesn't: we agree on time windows, boundaries and contacts in case anything changes unexpectedly." },
+        { q: "Can a test affect our operations?", a: "The risk cannot be ruled out entirely, but we keep it low: we agree on time windows, test boundaries and contacts in case anything changes unexpectedly. Steps that could affect operations happen only by explicit agreement." },
         { q: "Do you test AI agents and chatbots?", a: "Yes: prompt injection, data leakage and overly broad permissions." },
         { q: "Do you test systems that another supplier built?", a: "Yes. We test applications, networks and AI systems, whoever built them." },
         { q: "How long does a review take?", a: "That depends on the scope. You know the length and the scope before you order the review." },
         { q: "Can you help with NIS2 and the AI Act?", a: "We support the documentation on tool and supplier risks and the internal policies. We recommend having a lawyer assess your specific legal obligations." },
-        { q: "Will you replace our IT or security provider?", a: "You do not need to change them. We work alongside your IT team and your current providers and hand them our findings." },
+        { q: "Will you replace our IT or security provider?", a: "You do not need to change them. We work alongside your IT team and your current providers and hand the findings to the people you name." },
       ],
       contact: {
         title: "Find out what an attacker would find",
@@ -594,7 +589,7 @@ export const en: Site = {
     phoneLabel: "Phone",
   },
   footer: {
-    tagline: "AI solutions, custom software and cybersecurity under one roof. We test what we build, and we keep running it.",
+    tagline: "AI solutions, custom software and cybersecurity under one roof. We test what we build, and run it for you if we agree to.",
     servicesLabel: "Services",
     companyLabel: "Company",
     contactLabel: "Contact",

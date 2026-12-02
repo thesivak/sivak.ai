@@ -49,6 +49,11 @@ const FORBIDDEN = [
   [/20\s*(?:až|–|-|to)\s*500/u, "the 20–500 headcount range as a claim about clients"],
   [/středně velk|středních firem|mid-sized|medium-sized|vaší velikosti|your size/iu, "the size of the companies we work for (never stated)"],
 ];
+// Price terms without an amount: free, fixed price, deductions, fees. "ceny" / "price list" of a client's
+// own business (an invoice's prices, a supplier's price list) are not ours and stay allowed.
+FORBIDDEN.push([/zdarma|bezplatn|pevn\p{L}* cen|(?<!\p{L})cen(?:a|u|ou)(?!\p{L})|odečt|odečí|odpoč|poplat|(?<!\p{L})placen|kolik (?:to )?stoj|\bfree\b|fixed[- ]price|\bfees?\b|deduct|how much does|\bpricing\b|\bprice (?:of|you)\b/iu, "price terms (free, fixed price, deductions, fees)"]);
+// Promises the work cannot guarantee
+FORBIDDEN.push([/nenaruš|bez narušení|no disruption|without disrupting|doesn't disrupt|ručíme|stand behind|dřív než (?:skutečný )?útočník|before (?:a real )?attacker does|nikdo nezneuž|no one can (?:misuse|exploit)/iu, "absolute promises (no disruption, we stand behind, before an attacker does)"]);
 // Every amount of money, e.g. "80 000 Kč" or "€ 500"
 const PRICE = /\b\d[\d\s.,]*\s*(?:Kč|CZK|EUR|USD)|[€$]\s*\d+/iu;
 
@@ -97,4 +102,19 @@ test("sample deliverables are labelled as illustrations, never as a client's rea
     if (page.sheet) assert.match(page.sheet.caption, /^(?:Ukázka|Example)/u, page.path);
   }
   assert.match(read("src/components/site/Sheet.astro"), /<figcaption>\{sheet\.caption\}<span>\{note\}<\/span><\/figcaption>/u);
+});
+
+test("metadata names Mirek Sivák exactly so, and the about page's description does", () => {
+  const all = [cs.home, ...cs.services, ...Object.values(pages), en.home, ...en.services, ...Object.values(pagesEn)].map((page) => page.metadata);
+  for (const { title, description } of all) {
+    for (const match of `${title} ${description}`.matchAll(/Mir\p{L}+ Siv\p{L}+/gu)) assert.equal(match[0], "Mirek Sivák", description);
+  }
+  assert.match(pages.about.metadata.description, /Mirek Sivák/u);
+});
+
+test("the vCards: Mirek Sivák and the account manager, exactly as on the contact cards", () => {
+  for (const person of PEOPLE) {
+    const vcard = read(`public${person.vcard}`);
+    assert.match(vcard, new RegExp(`^FN:${person.name}$`, "mu"), person.vcard);
+  }
 });

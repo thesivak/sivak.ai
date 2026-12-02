@@ -1,15 +1,16 @@
 import type { Block, Cta, IndexItem, Question, Step } from "./types";
 
 // Nabídka sivak.ai: to, co se opakuje na více českých stránkách (cs.ts, pages.ts), je tady
-// jednou, aby si web neodporoval. Web neuvádí žádné ceny: klient je dostane v nabídce.
+// jednou, aby si web neodporoval. Web neuvádí žádné ceny ani cenové podmínky (zdarma, pevná cena,
+// odpočet, poplatky): klient je dostane v nabídce (tests/public-copy.test.mjs).
 
 /** Výzvy k akci. Všechny otevírají poptávkový dialog (EnquiryButton.astro) s předvolenou oblastí (`area`);
     text tlačítka se uloží s poptávkou. */
-export const CTA_ENQUIRY: Cta = { label: "Nezávazná poptávka", subject: "Poptávka", area: "unsure" };
-export const CTA_DIAGNOSTICS: Cta = { label: "Objednat AI diagnostiku", subject: "Objednávka: AI diagnostika", area: "ai" };
-export const CTA_ESTIMATE: Cta = { label: "Odhad návratnosti zdarma", subject: "Odhad návratnosti zdarma", area: "ai" };
-export const CTA_SOFTWARE: Cta = { label: "Probrat softwarový projekt", subject: "Poptávka: vývoj softwaru", area: "software" };
-export const CTA_SECURITY: Cta = { label: "Domluvit bezpečnostní prověrku", subject: "Poptávka: bezpečnostní prověrka", area: "security" };
+export const CTA_ENQUIRY: Cta = { label: "Nezávazná poptávka", area: "unsure" };
+export const CTA_DIAGNOSTICS: Cta = { label: "Objednat AI diagnostiku", area: "ai" };
+export const CTA_ESTIMATE: Cta = { label: "Domluvit odhad návratnosti", area: "ai" };
+export const CTA_SOFTWARE: Cta = { label: "Probrat softwarový projekt", area: "software" };
+export const CTA_SECURITY: Cta = { label: "Domluvit bezpečnostní prověrku", area: "security" };
 
 /** Název metody pro fáze 0–3; mění se jen tady. */
 export const METHOD = "Návratnost napřed";
@@ -18,19 +19,19 @@ export const METHOD = "Návratnost napřed";
 export const LADDER: Step[] = [
   {
     title: "Odhad návratnosti",
-    text: "Zdarma. 45minutový hovor a jednostránkový odhad, kolik práce a peněz se dá ušetřit. Pak se rozhodnete, jestli má smysl jít dál.",
+    text: "45minutový hovor a jednostránkový odhad, kolik práce a peněz se dá ušetřit. Pak se rozhodnete, jestli má smysl jít dál.",
   },
   {
     title: "AI diagnostika",
-    text: `Dvoudenní workshop: mapa procesu, příležitosti seřazené podle návratnosti, klikací prototyp a nabídka s pevnou cenou. Cenu diagnostiky při navazujícím pilotu odečteme z jeho ceny.`,
+    text: "Dvoudenní workshop: mapa procesu, příležitosti seřazené podle návratnosti, klikací prototyp a návrh pilotu s dohodnutým rozsahem.",
   },
   {
     title: "Pilot",
-    text: "Jeden proces, 4–8 týdnů, pevná cena. Výsledek měříme proti výchozímu stavu a vy rozhodnete, jestli agent půjde do provozu.",
+    text: "Jeden proces, 4–8 týdnů. Výsledek měříme proti výchozímu stavu a vy rozhodnete, jestli agent půjde do provozu.",
   },
   {
     title: "Provoz",
-    text: "Měsíční poplatek za provoz, monitoring, úpravy a opakované bezpečnostní testy. Postup při chybě a kontakty domluvíme ve smlouvě.",
+    text: "Provoz, monitoring, úpravy a opakované bezpečnostní testy. Rozsah provozní podpory a postup při chybě domluvíme ve smlouvě.",
   },
 ];
 
@@ -48,8 +49,7 @@ export const NOT_DOING = {
   ],
 } satisfies Block;
 
-/** Tři oborové stránky; odkazuje na ně sekce „Pro koho“ na úvodní stránce a stránky mezi sebou. */
-export const AUDIENCE_ID = "pro-koho";
+/** Tři oborové stránky; odkazuje na ně sekce „AI podle oboru“ na /ai-reseni a stránky mezi sebou. */
 export const INDUSTRIES = {
   manufacturing: {
     title: "Výrobní firmy",
@@ -127,14 +127,15 @@ export const HOME_STARTERS: IndexItem[] = [
   { ...OFFERS.invoices, href: at("commerce") },
 ];
 
-/** Jediná případová studie, kterou web zveřejňuje: anonymně a jen ve schválených formulacích. */
+/** Ilustrační scénář: jaké úlohy může tým AI agentů převzít v softwarové firmě a jak je nastavený. Není to popis
+    konkrétní zakázky ani tvrzení o nasazení; stránky to u něj výslovně říkají. Bez provozních čísel. */
 export const CASE = {
-  columns: ["Agent", "Co dělá", "Jak běží"] as [string, string, string],
+  columns: ["Agent", "Co dělá", "Jak je nastavený"] as [string, string, string],
   agents: [
     {
       name: "Zákaznická podpora",
       text: "Prošetří každý nový požadavek. Přečte historii zákazníka, ověří data v aplikaci a připraví odpověď. Odesílá ji člověk.",
-      meta: "Nové požadavky kontroluje každých 10 minut",
+      meta: "Průběžně, jak požadavky přicházejí",
     },
     {
       name: "Testování",
@@ -163,7 +164,7 @@ export const CONTROL: Block = {
     { title: "Schvaluje člověk", text: "Důležité kroky, jako potvrzení objednávky, zaúčtování faktury nebo odpověď zákazníkovi, vždy potvrdí člověk." },
     { title: "Jen nutná oprávnění", text: "Agent dostane přístup jen k tomu, co ke své práci potřebuje. Většinou jen ke čtení." },
     { title: "Hesla nevidí", text: "Přístupové údaje spravuje systém. Agent je nikdy nedostane do rukou." },
-    { title: "Zkouší na kopii", text: "Testuje a zkouší na kopii dat. Ostrý provoz zůstává nedotčený." },
+    { title: "Zkouší na kopii", text: "Testuje a zkouší na kopii dat. Do ostrého provozu se při tom nesahá." },
     { title: "Záznam každého kroku", text: "Každá akce je zaznamenaná, včetně snímků obrazovky a videa. Víte, co agent udělal a proč." },
     { title: "Měřitelný výsledek", text: "Vidíte, kolik práce agent odvedl a kolik času vám ušetřil." },
   ],
@@ -214,18 +215,6 @@ export const Q = {
   where: {
     q: "Kde AI běží?",
     a: "V cloudu, nebo na vašem vlastním hardwaru. Pokud data nesmí opustit firmu, nasadíme lokální modely na váš server. Fungují i bez přístupu k internetu.",
-  },
-  access: {
-    q: "K čemu má agent přístup?",
-    a: "Jen k tomu, co ke své práci potřebuje, většinou jen ke čtení. Hesla nevidí a zkouší na kopii dat, ne v ostrém provozu.",
-  },
-  price: {
-    q: "Kolik to stojí?",
-    a: "Odhad návratnosti je zdarma. AI diagnostika má pevnou cenu, kterou znáte předem, a při navazujícím pilotu ji odečteme z jeho ceny. Pevnou cenu pilotu a měsíční poplatek za provoz dostanete v nabídce na konci diagnostiky.",
-  },
-  who: {
-    q: "Pro jaké firmy pracujete?",
-    a: "Pro firmy, kde rozhoduje majitel nebo vedení a kde se hodně času ztrácí v rutinní práci: objednávky, nabídky, faktury, zákaznická podpora, testování. Obor nerozhoduje; rozhoduje, kolik času rutina zabírá.",
   },
   people: {
     q: "Co budou dělat lidé, kterým agent práci vezme?",

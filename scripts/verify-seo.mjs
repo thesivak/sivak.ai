@@ -137,7 +137,7 @@ for (const [cz, eng] of [...SERVICE_TWINS, ...CONTENT_TWINS]) {
     // How we work is in the main menu; how we protect your data in the footer
     const inMenu = /how-we-work|jak-pracujeme/.test(path);
     if (!isService) ok((inMenu ? new RegExp(`href="${path}"[^>]*aria-current="page"`).test(h) : h.slice(h.indexOf('class="foot"')).includes(`href="${path}"`)) && new RegExp(`<html lang="${lang}"`).test(h), `${path} is ${inMenu ? "marked in the main menu" : "in the footer"}, lang ${lang}`);
-    ok(meta(h, "property", "og:image") === `${SITE}/og/${lang}.png?v=4` && meta(h, "name", "twitter:image") === `${SITE}/og/${lang}.png?v=4`, `${path} share image`);
+    ok(meta(h, "property", "og:image") === `${SITE}/og/${lang}.png?v=5` && meta(h, "name", "twitter:image") === `${SITE}/og/${lang}.png?v=5`, `${path} share image`);
     ok(h.includes("mailto:"), `${path} has the contact`);
   }
 }
@@ -151,7 +151,7 @@ for (const path of CZECH_ONLY) {
   ok([...h.matchAll(/<a [^>]*data-lang-switch="[^"]+"[^>]*>/g)].every((m) => m[0].includes("data-lang-home")), `${path} language switch drops the #section`);
   const loc = urls.find((u) => u.loc === `${SITE}${path}`);
   ok(loc && loc.alternates.length === 0, `sitemap has ${path}, no alternates`);
-  ok(/<html lang="cs"/.test(h) && meta(h, "property", "og:image") === `${SITE}/og/cs.png?v=4`, `${path} lang cs, share image`);
+  ok(/<html lang="cs"/.test(h) && meta(h, "property", "og:image") === `${SITE}/og/cs.png?v=5`, `${path} lang cs, share image`);
   ok(h.includes("mailto:"), `${path} has the contact`);
   if (INDUSTRY.includes(path)) {
     ok(/href="\/ai-reseni"[^>]*aria-current="true"/.test(h), `${path}: "AI řešení" is marked in the main menu`);
@@ -183,9 +183,10 @@ for (const [site, homePath] of [[copy.cs, "/"], [copy.en, "/en"]]) {
   const nav = h.slice(h.indexOf('class="top-links"'), h.indexOf("</ul>", h.indexOf('class="top-links"')));
   const navHrefs = [...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
   ok(JSON.stringify(navHrefs.slice(0, 3)) === JSON.stringify(site.services.map((service) => service.path)), `${homePath}: the main menu starts with the three pillars (${navHrefs.slice(0, 3).join(", ")})`);
-  // One H1: the copy's two sentences
+  // One H1: the approved slogan, word for word
   const heading = h1(h);
-  ok(heading.length === 1 && heading[0].replace(NB, " ") === site.home.hero.title.join(" ").replace(NB, " "), `${homePath}: H1 "${heading[0]}"`);
+  const SLOGAN = homePath === "/" ? "AI, software a kyberbezpečnost. Pod jednou střechou." : "AI, software and cybersecurity. Under one roof.";
+  ok(heading.length === 1 && heading[0].replace(NB, " ") === SLOGAN, `${homePath}: H1 "${heading[0]}"`);
   // Right under the hero, the three entries link to the three pillar pages
   const entries = section(h, site.home.paths.id);
   ok(h.indexOf(`id="${site.home.paths.id}"`) < h.indexOf(`id="${site.home.why.id}"`) && site.services.every((service) => entries.includes(`href="${service.path}"`)), `${homePath}: the three entries under the hero link to the pillar pages`);
@@ -206,12 +207,15 @@ for (const [site, homePath] of [[copy.cs, "/"], [copy.en, "/en"]]) {
   // dialog shows the e-mail address instead of the form)
   const form = h.includes("data-enquiry-form");
   const options = [...(h.match(/<select id="enq-area" name="area"[\s\S]*?<\/select>/)?.[0] ?? "").matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]);
-  ok(!form || JSON.stringify(options) === '["ai","software","security","unsure"]', `${homePath}: the dialog's area field (${form ? options.join(", ") : "form not built: no Turnstile site key"})`);
+  // A release build must have the form (a Turnstile site key); a local build may show the e-mail fallback
+  if (RELEASE && homePath === "/") ok(builtHtml.filter((file) => !["404.html", "ochrana-osobnich-udaju.html"].includes(file)).every((file) => readFileSync(`${dist}/${file}`, "utf8").includes("data-enquiry-form")), "release: every page's dialog has the form (PUBLIC_TURNSTILE_SITE_KEY set)");
+  ok((!RELEASE || form) && (!form || JSON.stringify(options) === '["ai","software","security","unsure"]'), `${homePath}: the dialog's area field (${form ? options.join(", ") : "form not built: no Turnstile site key"})`);
 }
 
 console.log("== the founder on /o-nas");
 {
   const about = html("/o-nas");
+  ok(meta(about, "name", "description")?.includes("Mirek Sivák"), `/o-nas: the meta description names "Mirek Sivák" (${meta(about, "name", "description")})`);
   const founder = section(about, "zakladatel");
   ok(/<source type="image\/webp" srcset="\/about\/mirek-sivak\.webp"/.test(founder) && /<img src="\/about\/mirek-sivak\.jpg" width="800" height="1000" alt="Mirek Sivák, zakladatel sivak\.ai"/.test(founder), "/o-nas: the founder's photo (WebP, JPG fallback, 800 × 1000, alt)");
   ok(/href="https:\/\/www\.linkedin\.com\/in\/mireksivak\/" target="_blank" rel="noopener noreferrer"/.test(founder), "/o-nas: the link to his LinkedIn profile, in a new tab");
@@ -244,7 +248,17 @@ const FORBIDDEN = [
   [/20\s*(?:až|–|-|to)\s*500/u, "the 20–500 headcount range"],
   [/středně velk|středních firem|mid-sized|medium-sized|vaší velikosti|your size/iu, "the size of the companies we work for"],
   [/\d[\d\s\u00a0.,]*(?:Kč|CZK|EUR)\b|€\s*\d/u, "prices"],
+  // Price terms without an amount: free, fixed price, deductions, fees (the client gets them in the proposal)
+  [/zdarma|bezplatn|pevn\p{L}* cen|(?<!\p{L})cen(?:a|u|ou)(?!\p{L})|odečt|odečí|odpoč|poplat|(?<!\p{L})placen|kolik (?:to )?stoj|\bfree\b|fixed[- ]price|\bfees?\b|deduct|how much does|\bpricing\b|\bprice (?:of|you)\b/iu, "price terms"],
+  // Promises the work cannot guarantee: no disruption, "we stand behind", "before an attacker does"
+  [/nenaruš|bez narušení|no disruption|without disrupting|doesn't disrupt|ručíme|stand behind|dřív než (?:skutečný )?útočník|before (?:a real )?attacker does|nikdo nezneuž|no one can (?:misuse|exploit)/iu, "absolute promises"],
 ];
+// The contact cards (ContactBlock.astro) and the organisation's contactPoint may name the account manager, exactly so
+const CONTACT_NAMES = ["Matouš Čep"];
+const exemptContacts = (h) =>
+  h
+    .replace(/<ul class="people">[\s\S]*?<\/section>/g, (block) => CONTACT_NAMES.reduce((text, name) => text.replaceAll(`<h3 class="h3">${name}</h3>`, ""), block))
+    .replace(/"contactPoint":\{[^}]*\}/g, (node) => CONTACT_NAMES.reduce((text, name) => text.replaceAll(`"name":"${name}"`, ""), node));
 // Mirek's former projects and his years of experience: the founder section of /o-nas (#zakladatel) only
 const FOUNDER_ONLY = /Zapfloor|Phrase|Manboxeo|dvacet let|\b20 let|twenty years|\b20 years/iu;
 const founderSection = /<section[^>]*id="zakladatel"[\s\S]*?<\/section>/;
@@ -252,11 +266,14 @@ for (const file of builtHtml) {
   const raw = readFileSync(`${dist}/${file}`, "utf8");
   // The page's text without the scripts that do not render (the inline JSON-LD stays: it is published)
   const text = raw.replace(/<script(?![^>]*application\/ld\+json)\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, "");
-  // The contact cards (ContactBlock.astro, the end of a contact section) and the organisation's contact point
-  // name the people of src/lib/site.ts → PEOPLE; nothing else does
-  const checked = text.replace(/<ul class="people">[\s\S]*?<\/section>/g, "").replace(/"contactPoint":\{[^}]*\}/g, "");
+  // Everything is checked; only the exact contact name in its card and contactPoint is let through
+  const checked = exemptContacts(text);
   const hits = FORBIDDEN.filter(([rule]) => rule.test(checked)).map(([, why]) => why);
-  const rest = file === "o-nas.html" ? checked.replace(founderSection, "") : checked;
+  // Former projects and years: the whole published page, only #zakladatel on /o-nas left out
+  const rest = file === "o-nas.html" ? text.replace(founderSection, "") : text;
+  // Names in the head (title, description, og/twitter) are spelled "Mirek Sivák", never declined
+  const head = raw.slice(0, raw.indexOf("</head>"));
+  if ([...head.matchAll(/Mir\p{L}+ Siv\p{L}+/gu)].some((m) => m[0] !== "Mirek Sivák")) hits.push('a name in the head other than exactly "Mirek Sivák"');
   if (FOUNDER_ONLY.test(rest)) hits.push("Zapfloor / Phrase / Manboxeo / years outside the founder section of /o-nas");
   ok(hits.length === 0, `${file}: nothing forbidden${hits.length ? ` (${hits.join("; ")})` : ""}`);
 }

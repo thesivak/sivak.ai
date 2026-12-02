@@ -79,7 +79,10 @@ test("the home page share images are 1200 × 630 PNGs", () => {
     assert.equal(png.subarray(1, 4).toString(), "PNG");
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
   }
-  assert.match(read("src/components/site/Shell.astro"), /\/og\/\$\{lang\}\.png\?v=4/);
+  assert.match(read("src/components/site/Shell.astro"), /\/og\/\$\{lang\}\.png\?v=5/);
+  // The images are screenshots of design/og (see its README): they carry the approved slogan
+  assert.match(read("design/og/og-cs.html"), /<h1>AI, software a kyberbezpečnost\.<br>Pod jednou střechou\.<\/h1>/u);
+  assert.match(read("design/og/og-en.html"), /<h1>AI, software and cybersecurity\.<br>Under one roof\.<\/h1>/u);
 });
 
 test("the content pages: routes, sitemap, navigation and content rules", () => {
@@ -127,7 +130,8 @@ for (const [lang, site] of [["cs", cs], ["en", en]]) {
     }
     // The heading names all three pillars, not one only, and stays short
     assert.equal(hero.title.length, 2);
-    assert.match(hero.title.join(" "), lang === "cs" ? /^AI, software a kyberbezpečnost\./u : /^AI, software and cybersecurity\./u);
+    // The approved slogan, both sentences word for word
+    assert.deepEqual(hero.title, lang === "cs" ? ["AI, software a kyberbezpečnost.", "Pod jednou střechou."] : ["AI, software and cybersecurity.", "Under one roof."]);
     assert.ok(hero.title.join(" ").length <= 55, hero.title.join(" "));
     // The home page is a signpost: the samples are on the pillar pages, not here
     assert.ok(!("samples" in site.home));

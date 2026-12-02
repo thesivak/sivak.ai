@@ -35,7 +35,7 @@ const otherIndustries = (current: keyof typeof INDUSTRIES): Section => ({
   title: "Pro koho ještě pracujeme",
   lead: "Obor nerozhoduje. Rozhoduje, kolik času vašim lidem bere rutinní práce.",
   items: Object.entries(INDUSTRIES).filter(([key]) => key !== current).map(([, item]) => item),
-  link: { href: "/vysledky", label: "Výsledky a případové studie" },
+  link: { href: "/vysledky", label: "Jak měříme výsledek" },
 });
 /** Čtyři fáze spolupráce, na oborových stránkách stejné. */
 const LADDER_STEPS: Section = {
@@ -104,7 +104,7 @@ export const pages = {
         kind: "index",
         id: "startovni-nabidky",
         title: "Tři nabídky, kterými začínáme",
-        lead: "Každá má jasný výstup a každá začíná odhadem návratnosti zdarma.",
+        lead: "Každá má jasný výstup a každá začíná odhadem návratnosti.",
         items: STARTERS,
         link: HOW_WE_WORK,
       },
@@ -128,7 +128,6 @@ export const pages = {
         items: [
           Q.erp,
           Q.mistake,
-          Q.price,
           Q.noReturn,
           Q.where,
           Q.people,
@@ -138,7 +137,7 @@ export const pages = {
     ],
     contact: {
       title: "Ukažte nám proces, který vás stojí nejvíc",
-      lead: "Odhad návratnosti je zdarma: 45minutový hovor a jednostránkový odhad. Když čísla vyjdou, navážeme AI diagnostikou.",
+      lead: "Začneme odhadem návratnosti: 45minutový hovor a jednostránkový odhad. Když čísla vyjdou, navážeme AI diagnostikou.",
       cta: BOTH,
     },
   },
@@ -190,15 +189,15 @@ export const pages = {
         kind: "index",
         id: "startovni-nabidky",
         title: "Čtyři nabídky, kterými začínáme",
-        lead: "Každá má jasný výstup a každá začíná odhadem návratnosti zdarma.",
+        lead: "Každá má jasný výstup a každá začíná odhadem návratnosti.",
         items: [OFFERS.support, OFFERS.qa, OFFERS.codeReview, OFFERS.securityTests],
         link: HOW_WE_WORK,
       },
       {
         kind: "work",
         id: "z-praxe",
-        title: "Z praxe: tým AI agentů v softwarové firmě",
-        lead: "Pro softwarovou firmu provozujeme agenty, kteří každý den pracují vedle lidí z podpory, testování a vývoje.",
+        title: "Ilustrační scénář: tým AI agentů v softwarové firmě",
+        lead: "Jaké úlohy mohou agenti v softwarové firmě převzít vedle lidí z podpory, testování a vývoje a jak jsou nastavení. Jde o ilustrační scénář, ne o popis konkrétní zakázky.",
         columns: CASE.columns,
         rows: CASE.agents,
         facts: CASE.facts,
@@ -234,7 +233,6 @@ export const pages = {
             a: "Každý test doloží snímky obrazovky a videem. Výsledek je prošlo, neprošlo, nebo nelze ověřit, takže nejasný případ nevydává za úspěch.",
           },
           Q.mistake,
-          Q.price,
           Q.noReturn,
           Q.where,
         ],
@@ -243,7 +241,7 @@ export const pages = {
     ],
     contact: {
       title: "Ukažte nám práci, která vám brzdí vydávání",
-      lead: "Odhad návratnosti je zdarma: 45minutový hovor a jednostránkový odhad. Když čísla vyjdou, navážeme AI diagnostikou.",
+      lead: "Začneme odhadem návratnosti: 45minutový hovor a jednostránkový odhad. Když čísla vyjdou, navážeme AI diagnostikou.",
       cta: BOTH,
     },
   },
@@ -295,7 +293,7 @@ export const pages = {
         kind: "index",
         id: "startovni-nabidky",
         title: "Čtyři nabídky, kterými začínáme",
-        lead: "Každá má jasný výstup a každá začíná odhadem návratnosti zdarma.",
+        lead: "Každá má jasný výstup a každá začíná odhadem návratnosti.",
         items: [OFFERS.orders, OFFERS.productData, OFFERS.support, OFFERS.invoices],
         link: HOW_WE_WORK,
       },
@@ -326,7 +324,6 @@ export const pages = {
             a: "Ne. Agent dotaz prošetří a odpověď připraví. Odesílá ji váš člověk.",
           },
           Q.mistake,
-          Q.price,
           Q.noReturn,
           Q.where,
           Q.people,
@@ -336,7 +333,7 @@ export const pages = {
     ],
     contact: {
       title: "Ukažte nám rutinu, která roste s každou objednávkou",
-      lead: "Odhad návratnosti je zdarma: 45minutový hovor a jednostránkový odhad. Když čísla vyjdou, navážeme AI diagnostikou.",
+      lead: "Začneme odhadem návratnosti: 45minutový hovor a jednostránkový odhad. Když čísla vyjdou, navážeme AI diagnostikou.",
       cta: BOTH,
     },
   },
@@ -359,7 +356,7 @@ export const pages = {
         ["Převezme agent", "Čtení objednávky, dohledání položek, návrh v ERP"],
         ["Zůstane lidem", "Kontrola a potvrzení"],
         ["Úspora", "Hodiny měsíčně, spočítané z vašich objemů"],
-        ["Návratnost", "V měsících, proti ceně pilotu a provozu"],
+        ["Návratnost", "Za kolik měsíců se vložená práce vrátí"],
         ["Doporučení", "Pokračovat AI diagnostikou"],
       ],
     },
@@ -377,26 +374,26 @@ export const pages = {
         kind: "index",
         id: "faze",
         title: `U AI agentů: metoda ${METHOD}`,
-        lead: "Tak říkáme postupu, kterým vedeme každý AI projekt: nejdřív číslo, potom stavba. Začínáme zdarma a malým krokem. K další fázi se zavazujete, až když ta předchozí ukázala, že to dává smysl.",
+        lead: "Tak říkáme postupu, kterým vedeme každý AI projekt: nejdřív číslo, potom stavba. Začínáme malým krokem. K další fázi se zavazujete, až když ta předchozí ukázala, že to dává smysl.",
         items: [
           {
             title: "0 · Odhad návratnosti",
-            text: "Zdarma. V 45minutovém hovoru projdeme proces, který vás stojí nejvíc práce. Potom dostanete jednostránkový odhad. Rozhodnete se, jestli chcete diagnostiku.",
-            points: ["45minutový hovor", "Jednostránkový odhad návratnosti", "Zdarma a nezávazně"],
+            text: "V 45minutovém hovoru projdeme proces, který vás stojí nejvíc práce. Potom dostanete jednostránkový odhad. Rozhodnete se, jestli chcete diagnostiku.",
+            points: ["45minutový hovor", "Jednostránkový odhad návratnosti", "K ničemu vás nezavazuje"],
           },
           {
             title: "1 · AI diagnostika",
-            text: "Dvoudenní workshop s lidmi, kteří proces denně dělají. Má pevnou cenu, kterou znáte předem; pokud navážete pilotem, odečteme ji z jeho ceny. Rozhodnete se, jestli chcete pilot.",
-            points: ["Mapa procesu", "Příležitosti seřazené podle návratnosti", "Klikací prototyp na smyšlených datech", "Nabídka s pevnou cenou"],
+            text: "Dvoudenní workshop s lidmi, kteří proces denně dělají. Rozsah a výstupy znáte předem. Rozhodnete se, jestli chcete pilot.",
+            points: ["Mapa procesu", "Příležitosti seřazené podle návratnosti", "Klikací prototyp na smyšlených datech", "Návrh pilotu s rozsahem"],
           },
           {
             title: "2 · Pilot",
-            text: "Postavíme agenta na jeden proces. Trvá 4–8 týdnů, má pevnou cenu a výsledek měříme proti výchozímu stavu, který spolu změříme před startem. Rozhodnete se, jestli agent půjde do provozu.",
-            points: ["Jeden proces", "4–8 týdnů, pevná cena", "Měřeno proti výchozímu stavu"],
+            text: "Postavíme agenta na jeden proces. Trvá 4–8 týdnů, má dohodnutý rozsah a výsledek měříme proti výchozímu stavu, který spolu změříme před startem. Rozhodnete se, jestli agent půjde do provozu.",
+            points: ["Jeden proces", "4–8 týdnů, dohodnutý rozsah", "Měřeno proti výchozímu stavu"],
           },
           {
             title: "3 · Provoz",
-            text: "Agenta provozujeme, hlídáme a upravujeme, když se váš proces změní. Platíte měsíční poplatek; postup při chybě a kontakty domluvíme ve smlouvě. Když se osvědčí, rozhodnete, jakou práci převezme dál.",
+            text: "Agenta provozujeme, hlídáme a upravujeme, když se váš proces změní. Rozsah provozní podpory, postup při chybě a kontakty domluvíme ve smlouvě. Když se osvědčí, rozhodnete, jakou práci převezme dál.",
             points: ["Provoz a monitoring", "Úpravy", "Opakované bezpečnostní testy"],
           },
         ],
@@ -407,7 +404,7 @@ export const pages = {
         title: "Zásady, kterých se držíme",
         items: [
           { title: "Bez návratnosti nestavíme", text: "Návratnost spočítáme dřív, než začneme. Když nevychází, řekneme vám to a nestavíme." },
-          { title: "Pevná cena předem", text: "Diagnostika i pilot mají pevnou cenu a rozsah. Víte, co dostanete a kolik zaplatíte." },
+          { title: "Rozsah předem", text: "Každá fáze má dohodnutý rozsah a výstup. Víte, co dostanete, dřív než se rozhodnete." },
           { title: "Agent připraví, člověk rozhodne", text: "Důležité kroky schvaluje váš člověk. Každá akce agenta je zaznamenaná." },
           { title: "Stavíme i útočíme", text: "Co postavíme, bezpečnostně prověříme dřív, než to pustíme k vašim datům." },
         ],
@@ -428,7 +425,7 @@ export const pages = {
           {
             title: "Bezpečnostní prověrka",
             href: "/bezpecnost",
-            text: "Úvodní rozhovor, písemný rozsah se souhlasem vedení, test bez narušení provozu, zpráva pro vedení i IT a po opravě opakovaný test.",
+            text: "Úvodní rozhovor, písemný rozsah se souhlasem vedení, test v dohodnutých časových oknech, zpráva pro vedení i IT a po opravě opakovaný test.",
             points: ["Rozsah a písemný souhlas", "Test", "Zpráva podle dopadu na provoz", "Opakovaný test po opravě"],
           },
         ],
@@ -440,12 +437,8 @@ export const pages = {
         items: [
           Q.noReturn,
           {
-            q: "Proč je diagnostika placená?",
-            a: `Dva dny pracujeme s vašimi lidmi a odnesete si mapu procesu, seřazené příležitosti, prototyp a nabídku s pevnou cenou. Výstupy jsou vaše, i když s námi dál nepůjdete. Pokud navážete pilotem, cenu diagnostiky odečteme z jeho ceny.`,
-          },
-          {
-            q: "Kolik stojí pilot a provoz?",
-            a: "Záleží na procesu. Pevnou cenu pilotu i měsíční poplatek za provoz dostanete v nabídce na konci diagnostiky, dřív než se k čemukoli zavážete.",
+            q: "Co si z diagnostiky odnesete?",
+            a: "Mapu procesu, příležitosti seřazené podle návratnosti, prototyp a návrh pilotu s rozsahem. Výstupy jsou vaše, i když s námi dál nepůjdete.",
           },
           {
             q: "Co když se pilot neosvědčí?",
@@ -461,7 +454,7 @@ export const pages = {
     ],
     contact: {
       title: "Začněte úvodním hovorem",
-      lead: "Napište nám, co řešíte. U AI můžete začít rovnou odhadem návratnosti: je zdarma a k ničemu vás nezavazuje.",
+      lead: "Napište nám, co řešíte. U AI můžete začít rovnou odhadem návratnosti: 45minutovým hovorem a jednostránkovým odhadem.",
       cta: [CTA_ENQUIRY, CTA_ESTIMATE],
     },
   },
@@ -471,19 +464,19 @@ export const pages = {
     area: "ai",
     name: "Výsledky",
     metadata: {
-      title: "Výsledky: AI agenti v provozu | sivak.ai",
+      title: "Výsledky: jak měříme práci AI agentů | sivak.ai",
       description:
-        "Případová studie AI agentů, které stavíme a provozujeme: co agenti dělají, jak běží a co u každého projektu měříme proti výchozímu stavu.",
+        "Jak u AI agentů měříme výsledek proti výchozímu stavu: odvedená práce, ušetřený čas a záznam každého kroku. S ilustračním scénářem pro softwarovou firmu.",
     },
     title: "Výsledek měříme proti výchozímu stavu",
-    lead: "Co naši agenti v provozu dělají, jak běží a jak jejich práci měříme. Případové studie zveřejňujeme anonymně.",
+    lead: "Jak u AI agentů měříme odvedenou práci a jak může vypadat tým agentů v softwarové firmě. Scénář je ilustrační, ne popis konkrétní zakázky.",
     cta: [CTA_ESTIMATE, CTA_DIAGNOSTICS],
     sections: [
       {
         kind: "work",
         id: "softwarova-firma",
-        title: "Tým AI agentů v softwarové firmě",
-        lead: "Pro softwarovou firmu provozujeme agenty, kteří každý den pracují vedle lidí z podpory, testování a vývoje.",
+        title: "Ilustrační scénář: tým AI agentů v softwarové firmě",
+        lead: "Jaké úlohy mohou agenti v softwarové firmě převzít vedle lidí z podpory, testování a vývoje a jak jsou nastavení. Jde o ilustrační scénář, ne o popis konkrétní zakázky.",
         columns: CASE.columns,
         rows: CASE.agents,
         facts: CASE.facts,
@@ -510,7 +503,7 @@ export const pages = {
     ],
     contact: {
       title: "Zjistěte, jaký výsledek by vyšel u vás",
-      lead: "V 45minutovém hovoru projdeme váš proces a pošleme jednostránkový odhad návratnosti. Zdarma.",
+      lead: "V 45minutovém hovoru projdeme váš proces a pošleme jednostránkový odhad návratnosti.",
       cta: [CTA_ESTIMATE, CTA_DIAGNOSTICS],
     },
   },
@@ -521,7 +514,7 @@ export const pages = {
     metadata: {
       title: "Proč sivak.ai: manifest zakladatele | sivak.ai",
       description:
-        "Proč sivak.ai prodává výsledek, a ne technologii. Krátký manifest zakladatele Mirka Siváka: návratnost předem, člověk rozhoduje a za provoz ručíme.",
+        "Proč sivak.ai prodává výsledek, a ne technologii. Krátký manifest, který píše zakladatel Mirek Sivák: návratnost předem a rozhoduje člověk.",
     },
     title: "Firmy nepotřebují další systém. Potřebují, aby práce ubylo.",
     lead: "Proč sivak.ai dělá to, co dělá, a čeho se držíme. Krátký manifest zakladatele. Píše Mirek Sivák.",
@@ -561,9 +554,9 @@ export const pages = {
       },
       {
         kind: "prose",
-        title: "Za provoz ručíme my",
+        title: "Provoz po spuštění",
         text: [
-          "Agenta vám nepředám s přáním hodně štěstí. Provozujeme ho, hlídáme a upravujeme, když se váš proces změní.",
+          "Agenta vám nepředám s přáním hodně štěstí. Pokud se dohodneme, provozujeme ho, hlídáme a upravujeme, když se váš proces změní. Rozsah provozní podpory je ve smlouvě.",
           "Kde data nesmí opustit firmu, běží agent na vašem vlastním hardwaru, klidně úplně bez internetu.",
         ],
       },
@@ -602,7 +595,7 @@ export const pages = {
     ],
     contact: {
       title: "Napište mi, co vás ve firmě zdržuje",
-      lead: "Začneme 45minutovým hovorem a jednostránkovým odhadem návratnosti. Zdarma.",
+      lead: "Začneme 45minutovým hovorem a jednostránkovým odhadem návratnosti.",
       cta: [CTA_ESTIMATE, CTA_SECURITY],
     },
   },
@@ -639,7 +632,7 @@ export const pages = {
         items: [
           { title: "Jen nutná oprávnění", text: "Agent i systém dostanou přístup jen k tomu, co ke své práci potřebují. Většinou jen ke čtení." },
           { title: "Hesla nevidí", text: "Přístupové údaje spravuje systém. Agent je nikdy nedostane do rukou." },
-          { title: "Zkouší na kopii", text: "Nové věci zkoušíme na kopii dat. Ostrý provoz zůstává nedotčený." },
+          { title: "Zkouší na kopii", text: "Nové věci zkoušíme na kopii dat. Do ostrého provozu se při tom nesahá." },
           { title: "Záznam každého kroku", text: "Každá akce agenta je zaznamenaná. Víte, co udělal, kdy a proč." },
           { title: "Schvaluje člověk", text: "Důležité kroky, jako zaúčtování faktury nebo odpověď zákazníkovi, potvrzuje váš člověk." },
           { title: "Prověřeno před spuštěním", text: "Než se agent nebo systém dostane k ostrým datům, pokusíme se ho zneužít sami." },
@@ -652,7 +645,7 @@ export const pages = {
         title: "Bezpečnostní testy a nálezy",
         items: [
           { title: "Rozsah a souhlas předem", text: "Testujeme jen to, co je písemně dohodnuté, s písemným souhlasem vedení." },
-          { title: "Bez narušení provozu", text: "Časová okna, hranice testu a kontaktní osoby pro případ nouze dohodneme dopředu." },
+          { title: "Omezený dopad na provoz", text: "Časová okna, hranice testu a kontaktní osoby pro případ nouze dohodneme dopředu. Kroky, které by mohly provoz ovlivnit, děláme jen po výslovné domluvě." },
           { title: "Nálezy důvěrně", text: "Výsledky sdílíme jen s lidmi, které určíte." },
           { title: "Lidé jen s výslovným souhlasem", text: "Simulovaný phishing nebo hlasový deepfake děláme jen s výslovným písemným souhlasem vedení." },
         ],
@@ -686,7 +679,7 @@ export const pages = {
           { q: "Mohou data zůstat jen u nás ve firmě?", a: "Ano. Agenty i AI modely nasadíme na váš server; fungují i bez přístupu k internetu. Data pak firmu neopustí." },
           { q: "Můžeme agentovi přístup kdykoli odebrat?", a: "Ano. Přístupy agent dostává od vás a vy je můžete kdykoli odebrat." },
           { q: "Kdo uvidí výsledky bezpečnostního testu?", a: "Jen lidé, které určíte. Zprávu předáváme důvěrně." },
-          { q: "Testujete i systémy, které provozuje jiný dodavatel?", a: "Ano, v dohodnutém rozsahu a se souhlasem toho, komu systém patří. Nálezy předáme vašemu IT i dodavateli." },
+          { q: "Testujete i systémy, které provozuje jiný dodavatel?", a: "Ano, v dohodnutém rozsahu a se souhlasem toho, komu systém patří. Nálezy předáme jen lidem, které určíte: vašemu IT nebo dodavateli, pokud je do okruhu příjemců zařadíte." },
         ],
       },
     ],
