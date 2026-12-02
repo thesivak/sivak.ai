@@ -388,8 +388,8 @@ export const pages = {
           },
           {
             title: "2 · Pilot",
-            text: "Postavíme agenta na jeden proces. Trvá 4–8 týdnů, má dohodnutý rozsah a výsledek měříme proti výchozímu stavu, který spolu změříme před startem. Rozhodnete se, jestli agent půjde do provozu.",
-            points: ["Jeden proces", "4–8 týdnů, dohodnutý rozsah", "Měřeno proti výchozímu stavu"],
+            text: "Postavíme agenta na jeden proces. Trvá orientačně 4–8 týdnů podle zadání a dostupnosti podkladů, má dohodnutý rozsah a výsledek měříme proti výchozímu stavu, který spolu změříme před startem. Rozhodnete se, jestli agent půjde do provozu.",
+            points: ["Jeden proces", "Orientačně 4–8 týdnů", "Měřeno proti výchozímu stavu"],
           },
           {
             title: "3 · Provoz",
@@ -548,7 +548,7 @@ export const pages = {
         title: "Co postavíme, to sami napadneme",
         text: [
           "Agent má přístup do vašich systémů a k vašim datům. Kdo ho nasadí bez bezpečnostních testů, otevírá do firmy nové dveře.",
-          "Proto každý agent před nasazením projde bezpečnostní prověrkou: zkusíme ho zneužít stejně, jako by to zkusil útočník. Slabá místa hledáme dřív, než je najde někdo jiný.",
+          "Proto každý agent před nasazením projde bezpečnostní prověrkou: zkusíme ho zneužít stejně, jako by to zkusil útočník. Slabá místa hledáme před nasazením, ne až po incidentu.",
         ],
         link: { href: "/bezpecnost", label: "Bezpečnost" },
       },
@@ -557,7 +557,7 @@ export const pages = {
         title: "Provoz po spuštění",
         text: [
           "Agenta vám nepředám s přáním hodně štěstí. Pokud se dohodneme, provozujeme ho, hlídáme a upravujeme, když se váš proces změní. Rozsah provozní podpory je ve smlouvě.",
-          "Kde data nesmí opustit firmu, běží agent na vašem vlastním hardwaru, klidně úplně bez internetu.",
+          "Kde data nemají opouštět firmu, může agent běžet na vašem vlastním hardwaru, i v izolovaném prostředí bez internetu. Nastavení sítě a napojení dohodneme podle zakázky.",
         ],
       },
       // Zapfloor is named here at Mirek's request and nowhere else (tests/site.test.mjs).
@@ -676,7 +676,7 @@ export const pages = {
         id: "otazky",
         title: "Na co se ptá IT, než začneme",
         items: [
-          { q: "Mohou data zůstat jen u nás ve firmě?", a: "Ano. Agenty i AI modely nasadíme na váš server; fungují i bez přístupu k internetu. Data pak firmu neopustí." },
+          { q: "Mohou data zůstat jen u nás ve firmě?", a: "Agenty i AI modely můžeme nasadit na váš server, i v izolovaném prostředí bez přístupu k internetu. Kam smějí data, určí síťová pravidla, napojení a provoz, které dohodneme podle zakázky." },
           { q: "Můžeme agentovi přístup kdykoli odebrat?", a: "Ano. Přístupy agent dostává od vás a vy je můžete kdykoli odebrat." },
           { q: "Kdo uvidí výsledky bezpečnostního testu?", a: "Jen lidé, které určíte. Zprávu předáváme důvěrně." },
           { q: "Testujete i systémy, které provozuje jiný dodavatel?", a: "Ano, v dohodnutém rozsahu a se souhlasem toho, komu systém patří. Nálezy předáme jen lidem, které určíte: vašemu IT nebo dodavateli, pokud je do okruhu příjemců zařadíte." },

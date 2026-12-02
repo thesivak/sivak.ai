@@ -27,7 +27,7 @@ export const LADDER: Step[] = [
   },
   {
     title: "Pilot",
-    text: "Jeden proces, 4–8 týdnů. Výsledek měříme proti výchozímu stavu a vy rozhodnete, jestli agent půjde do provozu.",
+    text: "Jeden proces, orientačně 4–8 týdnů podle zadání a dostupnosti podkladů. Výsledek měříme proti výchozímu stavu a vy rozhodnete, jestli agent půjde do provozu.",
   },
   {
     title: "Provoz",
@@ -173,7 +173,7 @@ export const CONTROL: Block = {
 export const DEPLOYMENT: Block = {
   kind: "compare",
   title: "V cloudu i na vašem hardwaru",
-  lead: "Kde agenti poběží, rozhodnete vy. Pokud data nesmí opustit firmu, nasadíme je na váš server s lokálními AI modely. Fungují i úplně bez přístupu k internetu.",
+  lead: "Kde agenti poběží, rozhodnete vy. Pokud data nemají opouštět firmu, mohou agenti s lokálními AI modely běžet na vašem serveru, i v izolovaném prostředí bez přístupu k internetu. Síťová pravidla, napojení a provoz dohodneme podle zakázky.",
   columns: [
     {
       title: "Cloud",
@@ -187,10 +187,10 @@ export const DEPLOYMENT: Block = {
     },
     {
       title: "Váš vlastní hardware",
-      text: "Agenti i AI modely běží na serveru ve vaší firmě. Data nikdy neopustí vaši síť a vše funguje i bez přístupu k internetu.",
+      text: "Agenti i AI modely běží na serveru ve vaší firmě, podle potřeby i v izolovaném prostředí bez přístupu k internetu. Jaká data a kam smějí, určí dohodnutá síťová pravidla a napojení.",
       rows: [
         ["Model", "Lokální, běží u vás"],
-        ["Data", "Neopustí firmu"],
+        ["Data", "Ve vaší síti, podle dohodnutých pravidel"],
         ["Internet", "Není potřeba"],
       ],
       fit: "Pro citlivá data, výrobu a uzavřené sítě.",
@@ -214,7 +214,7 @@ export const Q = {
   },
   where: {
     q: "Kde AI běží?",
-    a: "V cloudu, nebo na vašem vlastním hardwaru. Pokud data nesmí opustit firmu, nasadíme lokální modely na váš server. Fungují i bez přístupu k internetu.",
+    a: "V cloudu, nebo na vašem vlastním hardwaru. Pokud data nemají opouštět firmu, mohou lokální modely běžet na vašem serveru, i v izolovaném prostředí bez internetu. Konkrétní nastavení sítě a napojení dohodneme podle zakázky.",
   },
   people: {
     q: "Co budou dělat lidé, kterým agent práci vezme?",

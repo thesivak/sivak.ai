@@ -175,7 +175,7 @@ export const cs: Site = {
       items: [
         { q: "Můžeme začít jen jednou oblastí?", a: "Ano. Každá oblast má samostatnou nabídku. Můžete objednat jen AI agenta, jen vývoj softwaru, nebo jen bezpečnostní prověrku." },
         { q: "Pracujete vedle našeho IT a stávajících dodavatelů?", a: "Ano. Pracujeme vedle vašeho IT a stávajících dodavatelů. Podklady a nálezy předáváme lidem, které k tomu určíte." },
-        { q: "Kde poběží systémy a data?", a: "V cloudu, nebo na vašich vlastních serverech. AI agenty umíme nasadit i na váš hardware s lokálními modely, které fungují bez přístupu k internetu." },
+        { q: "Kde poběží systémy a data?", a: "V cloudu, nebo na vašich vlastních serverech. AI agenty umíme nasadit i na váš hardware s lokálními modely, podle potřeby v izolovaném prostředí. Nastavení sítě a napojení dohodneme podle zakázky." },
         { q: "Jak zacházíte s našimi daty a přístupy?", a: "Přístup chceme jen k tomu, co k práci potřebujeme. Hesla a citlivé podklady si předáme domluveným bezpečným způsobem, ne v poptávkovém formuláři.", link: { href: "/duvera", label: "Jak chráníme vaše data" } },
         { q: "Pracujete i pro firmy mimo Česko?", a: "Ano. Projekty vedeme česky i anglicky a většina spolupráce funguje na dálku." },
       ],
@@ -290,9 +290,9 @@ export const cs: Site = {
         Q.systems,
         Q.mistake,
         Q.noReturn,
-        { q: "Jak rychle uvidíme výsledek?", a: "Začínáme procesem, kde se agent zaplatí nejrychleji. Pilot trvá 4–8 týdnů a od prvního dne provozu měříme, kolik práce agent odvedl a kolik času ušetřil." },
+        { q: "Jak rychle uvidíme výsledek?", a: "Začínáme procesem, kde se agent zaplatí nejrychleji. Pilot trvá orientačně 4–8 týdnů; přesný termín závisí na dohodnutém zadání a dostupnosti podkladů. Od prvního dne provozu měříme, kolik práce agent odvedl a kolik času ušetřil." },
         { q: "Jsou naše data v bezpečí?", a: "Agent má přístup jen k tomu, co ke své práci potřebuje, většinou jen ke čtení. Hesla nevidí a zkouší na kopii dat, ne v ostrém provozu. Než se k datům dostane, pokusíme se ho zneužít sami." },
-        { q: "Musí agent běžet v cloudu?", a: "Nemusí. Agenty stavíme v cloudu i na vašem vlastním hardwaru s lokálními modely, které fungují i bez přístupu k internetu. Data pak nikdy neopustí firmu." },
+        { q: "Musí agent běžet v cloudu?", a: "Nemusí. Agenty stavíme v cloudu i na vašem vlastním hardwaru s lokálními modely, které mohou běžet i v izolovaném prostředí bez přístupu k internetu. Kam smějí data, určí síťová pravidla a napojení, která dohodneme podle zakázky." },
         Q.people,
       ],
       contact: {

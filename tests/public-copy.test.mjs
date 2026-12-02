@@ -53,7 +53,7 @@ const FORBIDDEN = [
 // own business (an invoice's prices, a supplier's price list) are not ours and stay allowed.
 FORBIDDEN.push([/zdarma|bezplatn|pevn\p{L}* cen|(?<!\p{L})cen(?:a|u|ou)(?!\p{L})|odečt|odečí|odpoč|poplat|(?<!\p{L})placen|kolik (?:to )?stoj|\bfree\b|fixed[- ]price|\bfees?\b|deduct|how much does|\bpricing\b|\bprice (?:of|you)\b/iu, "price terms (free, fixed price, deductions, fees)"]);
 // Promises the work cannot guarantee
-FORBIDDEN.push([/nenaruš|bez narušení|no disruption|without disrupting|doesn't disrupt|ručíme|stand behind|dřív než (?:skutečný )?útočník|before (?:a real )?attacker does|nikdo nezneuž|no one can (?:misuse|exploit)/iu, "absolute promises (no disruption, we stand behind, before an attacker does)"]);
+FORBIDDEN.push([/nenaruš|bez narušení|no disruption|without disrupting|doesn't disrupt|ručíme|stand behind|dřív než (?:skutečný )?útočník|before (?:a real )?attacker does|nikdo nezneuž|no one can (?:misuse|exploit)|nikdy neopust|neopustí (?:firmu|síť|vaši)|firmu neopustí|never leaves?|hledáme dřív, než je najde/iu, "absolute promises (no disruption, we stand behind, before an attacker does)"]);
 // Every amount of money, e.g. "80 000 Kč" or "€ 500"
 const PRICE = /\b\d[\d\s.,]*\s*(?:Kč|CZK|EUR|USD)|[€$]\s*\d+/iu;
 

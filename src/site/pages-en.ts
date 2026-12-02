@@ -56,8 +56,8 @@ export const pagesEn = {
           },
           {
             title: "2 · Pilot",
-            text: "We build an agent for one process. It takes 4–8 weeks, has an agreed scope, and we measure the result against a baseline we measure together before the start. You decide whether the agent goes into operation.",
-            points: ["One process", "4–8 weeks, agreed scope", "Measured against the baseline"],
+            text: "We build an agent for one process. It takes roughly 4–8 weeks depending on the brief and on access to the data and documents, has an agreed scope, and we measure the result against a baseline we measure together before the start. You decide whether the agent goes into operation.",
+            points: ["One process", "Roughly 4–8 weeks", "Measured against the baseline"],
           },
           {
             title: "3 · Operation",
@@ -136,7 +136,7 @@ export const pagesEn = {
         "How we handle client data, access and documents: minimal permissions, no passwords for agents, cloud or on-premises, tests only with written consent.",
     },
     title: "How we protect your data and access",
-    lead: "We work with your systems and data, and in security reviews with where the weak points are. This is how we handle all of that: answers for your IT team and management before you trust us with anything.",
+    lead: "We work with your systems and data. During security reviews, we also handle information about weaknesses in your systems. This is how we handle all of it: answers for your IT team and management before you trust us with anything.",
     sheet: {
       caption: "Example of an access overview for your IT team",
       title: "Agent: customer questions",
@@ -145,7 +145,7 @@ export const pagesEn = {
         ["Orders and stock", "Read"],
         ["Sent by", "Customer support"],
         ["Passwords", "Managed by the system"],
-        ["Tries things on", "A copy of the data"],
+        ["Test environment", "A copy of the data"],
         ["Log", "Every step"],
       ],
     },
@@ -203,7 +203,7 @@ export const pagesEn = {
         id: "faq",
         title: "What IT teams ask before we start",
         items: [
-          { q: "Can the data stay inside our company?", a: "Yes. We deploy agents and AI models on your own server; they work without internet access. The data then never leaves the company." },
+          { q: "Can the data stay inside our company?", a: "We can deploy agents and AI models on your own server, even in an isolated environment without internet access. Where data may go is decided by the network rules, integrations and operation we agree for the project." },
           { q: "Can we take an agent's access away at any time?", a: "Yes. The agent gets its access from you, and you can remove it at any time." },
           { q: "Who sees the results of a security test?", a: "Only the people you name. We hand over the report in confidence." },
           { q: "Do you test systems run by another supplier?", a: "Yes, within the agreed scope and with the consent of whoever owns the system. We share the findings only with the people you name: your IT team or the supplier if you include them among the recipients." },

@@ -176,7 +176,8 @@ test("how we protect your data: a twin page in the sitemap, with an FAQ and only
     const questions = page.sections.find((section) => section.kind === "questions");
     assert.ok(questions.items.length >= 3, page.path);
     // No certificate, standard or provider is claimed
-    assert.doesNotMatch(JSON.stringify(page), /ISO|27001|SOC ?2|certif|pojištění|insurance/iu);
+    assert.doesNotMatch(JSON.stringify(page), /\bISO\b|27001|SOC ?2/u);
+    assert.doesNotMatch(JSON.stringify(page), /certif|pojištění|insurance/iu);
   }
   assert.ok(read("src/pages/duvera.astro").includes('page="trust"'));
   assert.ok(read("src/pages/en/trust.astro").includes('page="trust" lang="en"'));

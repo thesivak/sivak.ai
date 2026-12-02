@@ -8,7 +8,7 @@ const bundle = async (entry) => {
   const out = await build({ entryPoints: [entry], bundle: true, write: false, format: 'esm', platform: 'neutral' });
   return import(`data:text/javascript,${encodeURIComponent(out.outputFiles[0].text)}`);
 };
-const { SECTION_IDS, PAGE_SECTION_IDS, SHARED_SECTION_IDS, UNPAIRED_SECTION_IDS, MOVED_SECTIONS, sectionHashIn } = await bundle('src/i18n/sections.ts');
+const { SECTION_IDS, PAGE_SECTION_IDS, SHARED_SECTION_IDS, UNPAIRED_SECTION_IDS, MOVED_SECTIONS, LEGACY_SERVICE_ANCHORS, sectionHashIn } = await bundle('src/i18n/sections.ts');
 const contentPages = { cs: (await bundle('src/site/pages.ts')).pages, en: (await bundle('src/site/pages-en.ts')).pagesEn };
 const sites = { cs: (await bundle('src/site/cs.ts')).cs, en: (await bundle('src/site/en.ts')).en };
 // The sections the home page really has (src/components/site/Home.astro renders exactly these ids)
@@ -172,4 +172,23 @@ for (const lang of ['cs', 'en']) test(`${lang}: homepage normalizes on load and 
   location.hash = lang === 'cs' ? '#pro-koho' : '#who-we-work-for';
   events.hashchange();
   assert.deepEqual(replaced, [lang === 'cs' ? '/ai-reseni?ref=test#pro-koho' : '/en/ai-solutions?ref=test#who-we-work-for']);
+});
+
+// The heading ids the service pages had before December 2026: each lands on a section that exists, in both languages
+test('service pages: old heading links (#offers-title, #block-N-title) land on the section that holds them now', () => {
+  for (const lang of ['cs', 'en']) {
+    for (const service of sites[lang].services) {
+      const ids = [service.voices.id, service.offers.id, ...service.blocks.map(block => block.id)];
+      const map = LEGACY_SERVICE_ANCHORS[service.key];
+      assert.ok(map['offers-title'] && map['block-0-title'], service.path);
+      for (const [old, target] of Object.entries(map)) {
+        assert.ok(ids.includes(target[lang]), `${service.path}#${old} → #${target[lang]}`);
+        assert.ok(!ids.includes(old), `${old} is no longer an id on ${service.path}`);
+      }
+    }
+  }
+  // The page runs it
+  const template = readFileSync(new URL('../src/components/site/ServicePage.astro', import.meta.url), 'utf8');
+  assert.match(template, /define:vars=\{\{ legacy \}\}/);
+  assert.match(template, /history\.replaceState\(history\.state, "", location\.pathname \+ location\.search \+ "#" \+ legacy\[id\]\)/);
 });

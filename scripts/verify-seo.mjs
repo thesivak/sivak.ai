@@ -208,6 +208,12 @@ for (const [site, homePath] of [[copy.cs, "/"], [copy.en, "/en"]]) {
   const form = h.includes("data-enquiry-form");
   const options = [...(h.match(/<select id="enq-area" name="area"[\s\S]*?<\/select>/)?.[0] ?? "").matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]);
   // A release build must have the form (a Turnstile site key); a local build may show the e-mail fallback
+  // …and a real site key: Cloudflare's public test keys (1x…AA, 2x…AB, 3x…FF and the like) pass a local build but
+  // the production API refuses their tokens (src/lib/server/enquiry.ts)
+  if (RELEASE && homePath === "/") {
+    const keys = [...new Set(builtHtml.flatMap((file) => [...readFileSync(`${dist}/${file}`, "utf8").matchAll(/data-turnstile-sitekey="([^"]*)"/g)].map((m) => m[1])))];
+    ok(keys.length > 0 && keys.every((key) => !/^[123]x0{20}[A-Z]{2}$/.test(key)), `release: the Turnstile site key is not a public test key (${keys.join(", ") || "none"})`);
+  }
   if (RELEASE && homePath === "/") ok(builtHtml.filter((file) => !["404.html", "ochrana-osobnich-udaju.html"].includes(file)).every((file) => readFileSync(`${dist}/${file}`, "utf8").includes("data-enquiry-form")), "release: every page's dialog has the form (PUBLIC_TURNSTILE_SITE_KEY set)");
   ok((!RELEASE || form) && (!form || JSON.stringify(options) === '["ai","software","security","unsure"]'), `${homePath}: the dialog's area field (${form ? options.join(", ") : "form not built: no Turnstile site key"})`);
 }
@@ -251,7 +257,7 @@ const FORBIDDEN = [
   // Price terms without an amount: free, fixed price, deductions, fees (the client gets them in the proposal)
   [/zdarma|bezplatn|pevn\p{L}* cen|(?<!\p{L})cen(?:a|u|ou)(?!\p{L})|odečt|odečí|odpoč|poplat|(?<!\p{L})placen|kolik (?:to )?stoj|\bfree\b|fixed[- ]price|\bfees?\b|deduct|how much does|\bpricing\b|\bprice (?:of|you)\b/iu, "price terms"],
   // Promises the work cannot guarantee: no disruption, "we stand behind", "before an attacker does"
-  [/nenaruš|bez narušení|no disruption|without disrupting|doesn't disrupt|ručíme|stand behind|dřív než (?:skutečný )?útočník|before (?:a real )?attacker does|nikdo nezneuž|no one can (?:misuse|exploit)/iu, "absolute promises"],
+  [/nenaruš|bez narušení|no disruption|without disrupting|doesn't disrupt|ručíme|stand behind|dřív než (?:skutečný )?útočník|before (?:a real )?attacker does|nikdo nezneuž|no one can (?:misuse|exploit)|nikdy neopust|neopustí (?:firmu|síť|vaši)|firmu neopustí|never leaves?|hledáme dřív, než je najde/iu, "absolute promises"],
 ];
 // The contact cards (ContactBlock.astro) and the organisation's contactPoint may name the account manager, exactly so
 const CONTACT_NAMES = ["Matouš Čep"];

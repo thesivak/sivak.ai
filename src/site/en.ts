@@ -158,7 +158,7 @@ export const en: Site = {
     },
     process: {
       id: "process",
-      title: "How working with us goes",
+      title: "How we work with you",
       lead: "The same framework for AI, software and security. At the end of each step, you decide whether to go on.",
       steps: PROCESS,
       link: { href: HOW_WE_WORK_PATH, label: "How we work in each area" },
@@ -173,7 +173,7 @@ export const en: Site = {
       items: [
         { q: "Can we start with just one area?", a: "Yes. Each area has an offer of its own. You can order just an AI agent, just custom software or just a security review." },
         { q: "Do you work alongside our IT team and current suppliers?", a: "Yes. We work alongside your IT team and current suppliers. Documentation and findings go to the people you name for them." },
-        { q: "Where will the systems and data run?", a: "In the cloud or on your own servers. AI agents can also run on your own hardware with local models that work without internet access." },
+        { q: "Where will the systems and data run?", a: "In the cloud or on your own servers. AI agents can also run on your own hardware with local models, in an isolated environment if needed. We agree the network setup and integrations for each project." },
         { q: "How do you handle our data and access?", a: "We only ask for access to what the work needs. Passwords and sensitive documents are shared in a secure way we agree on, never through the enquiry form.", link: { href: "/en/trust", label: "How we protect your data" } },
         { q: "Do you work with companies outside the Czech Republic?", a: "Yes. We run projects in English or Czech, and most of the collaboration works remotely." },
       ],
@@ -287,9 +287,9 @@ export const en: Site = {
         Q.systems,
         Q.mistake,
         Q.noReturn,
-        { q: "How soon will we see results?", a: "We start with the process where an agent pays off fastest. A pilot takes 4–8 weeks, and from the first day of operation we measure how much work the agent does and how much time it saves." },
+        { q: "How soon will we see results?", a: "We start with the process where an agent pays off fastest. A pilot takes roughly 4–8 weeks; the exact timing depends on the agreed brief and on access to the data and documents. From the first day of operation we measure how much work the agent does and how much time it saves." },
         { q: "Is our data safe?", a: "The agent only gets access to what its job requires, usually read-only. It never sees passwords and tries things out on a copy of your data, not in live operations. Before it reaches your data, we try to misuse it ourselves." },
-        { q: "Does the agent have to run in the cloud?", a: "No. We build agents in the cloud and on your own hardware with local models that work without internet access. Your data then never leaves the company." },
+        { q: "Does the agent have to run in the cloud?", a: "No. We build agents in the cloud and on your own hardware with local models, which can also run in an isolated environment without internet access. The network rules and integrations we agree for the project decide where data may go." },
         Q.people,
       ],
       contact: {
@@ -378,7 +378,7 @@ export const en: Site = {
           items: [
             { title: "A written brief", text: "What the system must do, who will use it and what it has to connect to. It is how we both know when the work is done." },
             { title: "A prototype and milestone plan", text: "A clickable prototype of the main screens, so your people can check the system fits their work." },
-            { title: "A report for every release", text: "What changed, what was tested and who approved the deployment. The template is at the top of this page." },
+            { title: "A report for every release", text: "What changed, what was tested and who approved the deployment. An example is at the top of this page." },
             { title: "Documentation and handover", text: "The agreed documentation, access and a maintenance plan, whether we run the software or your team does." },
           ],
         },
@@ -528,7 +528,7 @@ export const en: Site = {
           kind: "points",
           id: "what-you-get",
           title: "What you get from us",
-          lead: "A report both management and IT can work with. The template of a finding is at the top of this page.",
+          lead: "A report both management and IT can work with. An example finding is at the top of this page.",
           items: [
             { title: "A written scope", text: "Goals, boundaries, time windows and contacts, agreed in advance and confirmed by written consent from management." },
             { title: "A summary for management", text: "What an attack would mean for operations, data and customers. In plain language, without jargon." },

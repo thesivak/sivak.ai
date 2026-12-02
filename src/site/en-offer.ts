@@ -29,7 +29,7 @@ export const LADDER: Step[] = [
   },
   {
     title: "Pilot",
-    text: "One process, 4–8 weeks. We measure the result against the baseline and you decide whether the agent goes into operation.",
+    text: "One process, roughly 4–8 weeks depending on the brief and on access to the data and documents it needs. We measure the result against the baseline and you decide whether the agent goes into operation.",
   },
   {
     title: "Operation",
@@ -141,7 +141,7 @@ export const CONTROL: Block = {
 export const DEPLOYMENT: Block = {
   kind: "compare",
   title: "In the cloud or on your own hardware",
-  lead: "You decide where your agents run. If data must not leave the company, we deploy them on your own server with local AI models, which work with no internet access at all.",
+  lead: "You decide where your agents run. If data should stay inside the company, agents with local AI models can run on your own server, even in an isolated environment without internet access. We agree the network rules, integrations and operation for each project.",
   columns: [
     {
       title: "Cloud",
@@ -155,10 +155,10 @@ export const DEPLOYMENT: Block = {
     },
     {
       title: "Your own hardware",
-      text: "Agents and AI models run on a server in your company. Data never leaves your network, and everything works without internet access.",
+      text: "Agents and AI models run on a server in your company, in an isolated environment without internet access if needed. The agreed network rules and integrations decide which data may go where.",
       rows: [
         ["Model", "Local, runs on site"],
-        ["Data", "Never leaves the company"],
+        ["Data", "In your network, under agreed rules"],
         ["Internet", "Not needed"],
       ],
       fit: "For sensitive data, manufacturing and closed networks.",
@@ -178,7 +178,7 @@ export const Q = {
   },
   where: {
     q: "Where does the AI run?",
-    a: "In the cloud or on your own hardware. If data must not leave the company, we deploy local models on your server. They work without internet access.",
+    a: "In the cloud or on your own hardware. If data should stay inside the company, local models can run on your server, even in an isolated environment without internet access. We agree the network setup and integrations for each project.",
   },
   people: {
     q: "What happens to the people whose work the agent takes over?",

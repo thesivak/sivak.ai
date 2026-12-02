@@ -70,6 +70,32 @@ export const MOVED_SECTIONS: Record<Locale, Record<string, string>> = {
   en: Object.fromEntries(MOVED.flatMap(({ ids, page }) => [ids.cs, ids.en].map((id) => [id, `${page.en}#${ids.en}`]))),
 };
 
+/** The heading ids the service pages had before December 2026 (#offers-title, #block-N-title, the same in both
+    languages), each → the section that holds that content now, by service and language. A link in circulation
+    lands on the right section (the inline script in src/components/site/ServicePage.astro). The software page's
+    "AI inside the software" block became an item of its offer. */
+type Pair = Record<Locale, string>;
+const OFFER: Pair = { cs: "nabidka", en: "offer" };
+export const LEGACY_SERVICE_ANCHORS: Record<"ai" | "software" | "security", Record<string, Pair>> = {
+  ai: {
+    "offers-title": OFFER,
+    "block-0-title": { cs: "kde-agenti-bezi", en: "where-agents-run" },
+    "block-1-title": { cs: "mantinely", en: "guardrails" },
+  },
+  software: {
+    "offers-title": OFFER,
+    "block-0-title": OFFER,
+    "block-1-title": { cs: "z-praxe", en: "case-study" },
+    "block-2-title": { cs: "jak-dodavame", en: "how-we-deliver" },
+  },
+  security: {
+    "offers-title": OFFER,
+    "block-0-title": { cs: "incident", en: "incident" },
+    "block-1-title": { cs: "utoky-s-ai", en: "ai-attacks" },
+    "block-2-title": { cs: "regulace", en: "regulation" },
+  },
+};
+
 /** The fragment to carry to the page's version in `lang`: the section's id in that language, an id both
     languages share as it is, and nothing for anything else (a section only the other language has, an
     unknown or malformed fragment): better the top of the page than an anchor that does not exist there. */
