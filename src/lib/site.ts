@@ -10,14 +10,21 @@ export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const MIREK_LINKEDIN_URL = "https://www.linkedin.com/in/mireksivak/";
 export const MIREK_LINKEDIN: string | null = MIREK_LINKEDIN_URL.includes("/in/TODO") ? null : MIREK_LINKEDIN_URL;
 
-// Draft privacy policy, waiting for the legal check (see the comment in the page)
+// Draft privacy policy, waiting for the legal check (see the comment in the page); the English twin is a translation
 export const PRIVACY_POLICY_URL = "/ochrana-osobnich-udaju";
+export const PRIVACY_POLICY_URL_EN = "/en/privacy";
+/** The privacy policy in the page's language */
+export function privacyPolicyPath(lang: Locale): string {
+  return lang === "cs" ? PRIVACY_POLICY_URL : PRIVACY_POLICY_URL_EN;
+}
 
 // Google Analytics 4, on every page as on the Next.js site
 export const GA_MEASUREMENT_ID = "G-S98V3B32ZL";
 
 export const COMPANY = {
   brand: "sivak.ai",
+  // The brand as people write it in words (search queries, speech); the JSON-LD's alternateName
+  alternateName: "Sivak AI",
   // Name and seat (sídlo) as recorded in the commercial register on 20 November 2026. Register entry:
   // Krajský soud v Ostravě, oddíl C, vložka 98925 (the footer copy in src/site/{cs,en}.ts and the privacy
   // policy). Name and seat are shown in the footer's legal line, the privacy policy (controller), the
@@ -46,28 +53,38 @@ export function seatAddress(lang: Locale): string {
 
 export type Person = {
   name: string;
-  role: string;
+  /** Shown under the name on the contact card, in the page's language; none = the name alone */
+  role?: Record<Locale, string>;
   email: string;
   phone?: string;
   linkedin?: string;
   vcard: string;
 };
 
-// Contact details shared by both language versions.
+// The contact cards shared by both language versions: the only people the website names besides the founder
+// section of /o-nas (tests/public-copy.test.mjs). Mirek's card shows his name alone, never a title the company
+// cannot back up; Matouš Čep's card stays at Mirek's request (2 December 2026), "obchodní kontakt" in Czech.
 export const PEOPLE: Person[] = [
-  { name: "Mirek Sivák", role: "Founder & CEO", email: "mirek@sivak.ai", linkedin: MIREK_LINKEDIN ?? undefined, vcard: "/mirek-sivak.vcf" },
-  {
-    name: "Matouš Čep",
-    role: "Key account manager",
-    email: "matous@sivak.ai",
-    vcard: "/matous-cep.vcf",
-  },
+  { name: "Mirek Sivák", email: "mirek@sivak.ai", linkedin: MIREK_LINKEDIN ?? undefined, vcard: "/mirek-sivak.vcf" },
+  { name: "Matouš Čep", role: { cs: "obchodní kontakt", en: "Key account manager" }, email: "matous@sivak.ai", vcard: "/matous-cep.vcf" },
 ];
+
+/** The founder's job title in the structured data (Organization.founder, the Person node on /o-nas) */
+const FOUNDER_JOB_TITLE = "Founder";
+/** The page that introduces him, and his node there: Organization.founder points at the same @id */
+const ABOUT_PATH = "/o-nas";
+const FOUNDER_ID = `${SITE_URL}${ABOUT_PATH}#founder`;
 
 const [FOUNDER, ACCOUNT_MANAGER] = PEOPLE;
 
+// The sales inbox (the account manager's): the enquiry dialog's fallback, the JSON-LD contact point and the
+// controller contact in the privacy policy. Enquiries are also e-mailed there (ENQUIRY_NOTIFY_TO).
+export const SALES_EMAIL = ACCOUNT_MANAGER.email;
+/** The addresses in the footer's contact column */
+export const CONTACT_EMAILS = PEOPLE.map((person) => person.email);
+
 // The controller contact in the privacy policy.
-export const PRIVACY_CONTACT_EMAIL = ACCOUNT_MANAGER.email;
+export const PRIVACY_CONTACT_EMAIL = SALES_EMAIL;
 
 export function telHref(phone: string): string {
   return `tel:${phone.replaceAll(" ", "")}`;
@@ -80,13 +97,14 @@ export function initials(name: string): string {
     .join("");
 }
 
-// The organisation (plain Organization: schema.org deprecates ProfessionalService), with only what the site shows: the contact section lists both
-// e-mail addresses, the footer the legal name, seat and company ID.
+// The organisation (plain Organization: schema.org deprecates ProfessionalService), with only what the site shows: the footer lists both
+// e-mail addresses, the legal name, seat and company ID.
 function organization() {
   return {
     "@type": "Organization",
     "@id": ORGANIZATION_ID,
     name: COMPANY.brand,
+    alternateName: COMPANY.alternateName,
     legalName: COMPANY.legalName,
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/brand/logo.svg`,
@@ -99,11 +117,15 @@ function organization() {
       postalCode: COMPANY.seat.postalCode,
       addressCountry: "CZ",
     },
+    // The same person as the Person node on /o-nas (FOUNDER_ID). No sameAs on the organisation itself: it has no
+    // profile of its own yet, and his personal LinkedIn belongs to him
     founder: {
       "@type": "Person",
+      "@id": FOUNDER_ID,
       name: FOUNDER.name,
-      jobTitle: FOUNDER.role,
+      jobTitle: FOUNDER_JOB_TITLE,
       email: FOUNDER.email,
+      url: `${SITE_URL}${ABOUT_PATH}`,
       ...(FOUNDER.linkedin ? { sameAs: [FOUNDER.linkedin] } : {}),
     },
     contactPoint: {
@@ -127,7 +149,7 @@ export function homeJsonLd(lang: Locale, services: ServiceInfo[]) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "WebSite", "@id": `${home}#website`, url: home, name: COMPANY.brand, inLanguage: lang, publisher: { "@id": ORGANIZATION_ID } },
+      { "@type": "WebSite", "@id": `${home}#website`, url: home, name: COMPANY.brand, alternateName: COMPANY.alternateName, inLanguage: lang, publisher: { "@id": ORGANIZATION_ID } },
       organization(),
       ...services.map((service) => ({
         "@type": "Service",
@@ -143,15 +165,16 @@ export function homeJsonLd(lang: Locale, services: ServiceInfo[]) {
 
 /**
  * The founder as a Person on the page that introduces him (/o-nas), with his photo. The job title is
- * "Founder" here, whatever PEOPLE says for the contact cards.
+ * "Founder" (the contact card shows his name alone).
  */
 export function founderJsonLd(page: string, image: string) {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
-    "@id": `${SITE_URL}${page}#founder`,
+    // One node for him wherever he is introduced (/o-nas, /en/about), the same one Organization.founder points at
+    "@id": FOUNDER_ID,
     name: FOUNDER.name,
-    jobTitle: "Founder",
+    jobTitle: FOUNDER_JOB_TITLE,
     worksFor: { "@type": "Organization", "@id": ORGANIZATION_ID, name: COMPANY.brand, url: `${SITE_URL}/` },
     image: `${SITE_URL}${image}`,
     url: `${SITE_URL}${page}`,

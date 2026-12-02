@@ -12,7 +12,7 @@ const bundle = async (entry) => {
   const out = await build({ entryPoints: [`${root}${entry}`], bundle: true, write: false, format: "esm", platform: "neutral", alias: { "@": `${root}src` } });
   return import(`data:text/javascript,${encodeURIComponent(out.outputFiles[0].text)}`);
 };
-const { TWIN_PAGES, SITEMAP_PAGES, MOVED_PAGES, CZECH_ONLY_PAGES, pageIn } = await bundle("src/i18n/pages.ts");
+const { TWIN_PAGES, SITEMAP_PAGES, MOVED_PAGES, CZECH_ONLY_PAGES, NOINDEX_PAGES, pageIn } = await bundle("src/i18n/pages.ts");
 const { pages } = await bundle("src/site/pages.ts");
 const { pagesEn } = await bundle("src/site/pages-en.ts");
 const { canonicalRedirect } = await bundle("src/lib/routing.ts");
@@ -79,7 +79,10 @@ test("the home page share images are 1200 × 630 PNGs", () => {
     assert.equal(png.subarray(1, 4).toString(), "PNG");
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
   }
-  assert.match(read("src/components/site/Shell.astro"), /\/og\/\$\{lang\}\.png\?v=4/);
+  assert.match(read("src/components/site/Shell.astro"), /\/og\/\$\{lang\}\.png\?v=5/);
+  // The images are screenshots of design/og (see its README): they carry the approved slogan
+  assert.match(read("design/og/og-cs.html"), /<h1>AI, software a kyberbezpečnost\.<br>Pod jednou střechou\.<\/h1>/u);
+  assert.match(read("design/og/og-en.html"), /<h1>AI, software and cybersecurity\.<br>Under one roof\.<\/h1>/u);
 });
 
 test("the content pages: routes, sitemap, navigation and content rules", () => {
@@ -88,41 +91,99 @@ test("the content pages: routes, sitemap, navigation and content rules", () => {
   const twinned = Object.keys(pagesEn).map((key) => pages[key].path);
   assert.deepEqual(list.map(([, page]) => page.path).sort(), [...CZECH_ONLY_PAGES, ...twinned].sort());
   const menu = [...cs.menu.main, ...cs.menu.footerServices, ...cs.menu.footerCompany].map((link) => link.href);
+  const ai = cs.services.find((service) => service.key === "ai");
   for (const [key, page] of list) {
     assert.ok(SITEMAP_PAGES.includes(page.path), page.path);
     assert.equal(pageIn(page.path, "en"), pagesEn[key]?.path, `${page.path}: its English twin, or none`);
     assert.ok(read(`src/pages${page.path}.astro`).includes(`page="${key}"`), page.path);
-    // The industry pages stand behind one menu item, "Pro koho", which leads to the home page's section
+    // Each page is in the menu or the footer; the industry pages stand behind the AI pillar, whose page lists them
+    assert.ok(menu.includes(page.path), `${page.path} is in the menu or the footer`);
     const item = cs.menu.main.find((link) => link.href === page.path || link.covers?.includes(page.path));
-    assert.ok(item, `${page.path} is in the main menu`);
-    if (item.href !== page.path) assert.ok(cs.home.audience.items.some((row) => row.href === page.path), `${page.path} is in "Pro koho"`);
+    if (item && item.href !== page.path) assert.ok(ai.blocks.find((block) => block.id === "pro-koho").items.some((row) => row.href === page.path), `${page.path} is on the AI page`);
     assert.ok(page.metadata.title.length <= 60, `${page.metadata.title} (${page.metadata.title.length})`);
     const length = page.metadata.description.length;
     assert.ok(length >= 120 && length <= 160, `${page.metadata.description} (${length})`);
     assert.ok(page.cta.length >= 1 && page.contact.cta.length >= 1, page.path);
   }
-  // Every internal link of the Czech site leads to a page that exists
+  // Every internal link of the Czech site leads to a page that exists (the privacy policy is a draft outside the sitemap)
   const copy = JSON.stringify([cs, pages]);
   const internal = [...copy.matchAll(/"href":"(\/[^"#]*)/g)].map((m) => m[1]);
-  for (const href of [...menu, ...internal]) assert.ok(SITEMAP_PAGES.includes(href.split("#")[0]), href);
+  for (const href of [...menu, ...internal]) assert.ok(SITEMAP_PAGES.includes(href.split("#")[0]) || href === "/ochrana-osobnich-udaju", href);
   // The founder section on /o-nas names Zapfloor (at Mirek's request); no other copy does
   const { about, ...others } = pages;
   assert.doesNotMatch(JSON.stringify([others, { ...about, sections: about.sections.filter((section) => section.kind !== "founder") }]), RULES);
   assert.deepEqual(pricesIn(JSON.stringify(pages)), []);
 });
 
-test("positioning: the hero sells a result, software development is out of the main menu", () => {
-  // Both home pages: the hero heading sells the result; only the subtitle names custom software
-  // as the second service. The page /vyvoj-softwaru itself keeps the word in its own heading
-  assert.doesNotMatch(JSON.stringify(cs.home.hero.title), /software|vývoj/iu);
-  assert.doesNotMatch(JSON.stringify([en.home.hero.title, en.home.metadata]), /software|develop/iu);
-  assert.ok(!cs.menu.main.some((link) => /vývoj|software/iu.test(link.label) || link.href === "/vyvoj-softwaru"));
-  assert.ok(cs.menu.footerServices.some((link) => link.href === "/vyvoj-softwaru"));
-  // The two calls to action of the home page, each an enquiry type of its own
-  assert.deepEqual(cs.home.hero.cta.map((cta) => cta.label), ["Objednat AI diagnostiku", "Odhad návratnosti zdarma"]);
-  assert.equal(new Set(cs.home.contact.cta.map((cta) => cta.subject)).size, 2);
-  assert.equal(cs.home.services.items.length, 4);
-  assert.equal(cs.home.process.steps.length, 4);
+// December 2026: three equal pillars instead of an AI site with two more services attached
+for (const [lang, site] of [["cs", cs], ["en", en]]) {
+  test(`${lang}: three equal pillars in the main menu and on the home page`, () => {
+    const keys = ["ai", "software", "security"];
+    // The main menu starts with the three pillars, in order
+    assert.deepEqual(site.menu.main.slice(0, 3).map((link) => link.href), site.services.map((service) => service.path));
+    // The home page: right under the hero, one entry per pillar with the client's problem and three points
+    const { paths, hero } = site.home;
+    assert.deepEqual(Object.keys(paths.items), keys);
+    for (const key of keys) {
+      assert.ok(paths.items[key].text.length > 80, key);
+      assert.equal(paths.items[key].points.length, 3, key);
+    }
+    // The heading names all three pillars, not one only, and stays short
+    assert.equal(hero.title.length, 2);
+    // The approved slogan, both sentences word for word
+    assert.deepEqual(hero.title, lang === "cs" ? ["AI, software a kyberbezpečnost.", "Pod jednou střechou."] : ["AI, software and cybersecurity.", "Under one roof."]);
+    assert.ok(hero.title.join(" ").length <= 55, hero.title.join(" "));
+    // The home page is a signpost: the samples are on the pillar pages, not here
+    assert.ok(!("samples" in site.home));
+    assert.equal(site.shared.sample, lang === "cs" ? "Ilustrační ukázka" : "Illustrative example");
+    // The roles say what a role does, never how many people there are
+    assert.match(site.home.roles.lead, lang === "cs" ? /ne kolik nás je/u : /not how many of us there are/u);
+    assert.equal(site.home.roles.items.length, 4);
+    assert.equal(site.home.process.steps.length, 4);
+    assert.ok(site.home.questions.items.length >= 5);
+  });
+
+  test(`${lang}: each pillar page stands on its own, with its area preset in the enquiry`, () => {
+    for (const service of site.services) {
+      // Its own heading, call to action and sample, typical situations right under the hero, an FAQ
+      assert.ok(service.title.length >= 30 && service.lead.length >= 100, service.path);
+      assert.equal(service.cta.area, service.key, service.path);
+      assert.ok(service.sheet.caption && service.sheet.rows.length >= 4, service.path);
+      assert.ok(service.voices.items.length >= 3);
+      for (const item of service.voices.items) assert.match(item, lang === "cs" ? /^„.+“$/u : /^“.+”$/u);
+      assert.match(service.voices.lead, lang === "cs" ? /Nejsou to citace konkrétních klientů/u : /not quotes from specific clients/u);
+      assert.ok(service.questions.length >= 5, service.path);
+      // The page's route renders this service
+      assert.ok(read(`src/pages${service.path}.astro`).includes(`service="${service.key}"`));
+    }
+    const [ai, software, security] = site.services;
+    // AI: what an agent does (moved from the home page), the starter offers, the industries, the case
+    assert.ok(ai.blocks.some((block) => block.kind === "gain"));
+    assert.ok(ai.blocks.some((block) => block.kind === "work"));
+    // Software: AI is optional, not the heading
+    assert.doesNotMatch(software.title, /\bAI\b/u);
+    assert.ok(software.questions.some((item) => (lang === "cs" ? /Musí software obsahovat AI/u : /Does the software need AI/u).test(item.q)));
+    // Security: what the client gets, how findings are handled, a link to how we protect your data
+    assert.ok(security.blocks.some((block) => block.kind === "points" && block.link?.href === (lang === "cs" ? "/duvera" : "/en/trust")));
+    assert.doesNotMatch(JSON.stringify(security), /Druhé vstupní dveře|Another way to start/u);
+  });
+}
+
+test("how we protect your data: a twin page in the sitemap, with an FAQ and only what the site already backs", () => {
+  assert.ok(TWIN_PAGES.some((pair) => pair.cs === "/duvera" && pair.en === "/en/trust"));
+  for (const page of [pages.trust, pagesEn.trust]) {
+    assert.ok(SITEMAP_PAGES.includes(page.path));
+    const questions = page.sections.find((section) => section.kind === "questions");
+    assert.ok(questions.items.length >= 3, page.path);
+    // No certificate, standard or provider is claimed
+    assert.doesNotMatch(JSON.stringify(page), /\bISO\b|27001|SOC ?2/u);
+    assert.doesNotMatch(JSON.stringify(page), /certif|pojištění|insurance/iu);
+  }
+  assert.ok(read("src/pages/duvera.astro").includes('page="trust"'));
+  assert.ok(read("src/pages/en/trust.astro").includes('page="trust" lang="en"'));
+  // Linked from the footer of both languages
+  assert.ok(cs.menu.footerCompany.some((link) => link.href === "/duvera"));
+  assert.ok(en.menu.footerCompany.some((link) => link.href === "/en/trust"));
 });
 
 test("the English content pages: route, twin, metadata, links and content rules", () => {
@@ -141,7 +202,9 @@ test("the English content pages: route, twin, metadata, links and content rules"
   const internal = [...copy.matchAll(/"href":"(\/[^"#]*)/g)].map((m) => m[1]);
   assert.ok(internal.length > 0);
   for (const href of internal) assert.ok(TWIN_PAGES.some((pair) => pair.en === href), href);
-  assert.doesNotMatch(JSON.stringify(pagesEn), RULES);
+  // Zapfloor is named in the founder section of /en/about only, as on /o-nas
+  const { about, ...others } = pagesEn;
+  assert.doesNotMatch(JSON.stringify([others, { ...about, sections: about.sections.filter((section) => section.kind !== "founder") }]), RULES);
   assert.deepEqual(pricesIn(JSON.stringify(pagesEn)), []);
   assert.doesNotMatch(JSON.stringify(pagesEn), /\btrainings?\b/iu);
 });
@@ -162,13 +225,15 @@ test("no placeholders and no unconfirmed values in the copy", () => {
 });
 
 test("what we do not do, the named method and the typical situations are in the copy", () => {
-  // What we do not do, on the home page and on how we work, in both languages
+  // What we do not do, on how we work, in both languages; the ladder of the AI page has four phases from zero
   for (const [site, page] of [[cs, pages.process], [en, pagesEn.process]]) {
-    assert.equal(site.home.notDoing.items.length, 4);
-    assert.ok(page.sections.some((section) => section.id === site.home.notDoing.id && section.items.length === 4));
-    // The ladder has four phases, numbered from zero
-    assert.equal(site.home.process.steps.length, 4);
-    assert.equal(site.home.process.from, 0);
+    assert.ok(page.sections.some((section) => section.id === (site === cs ? "co-nedelame" : "what-we-dont-do") && section.items.length === 4));
+    const ai = site.services.find((service) => service.key === "ai");
+    assert.equal(ai.steps.items.length, 4);
+    assert.equal(ai.steps.from, 0);
+    // How we work starts with the process shared by the three areas
+    assert.equal(page.sections[0].kind, "steps");
+    assert.deepEqual(page.sections[0].items, site.home.process.steps);
   }
   // Typical situations in a client's words on the three industry pages, in quotes and with no names
   for (const page of [pages.manufacturing, pages.software, pages.commerce]) {
@@ -180,53 +245,53 @@ test("what we do not do, the named method and the typical situations are in the 
 });
 
 test("positioning: by problem, not by industry", () => {
-  const { home, menu, footer } = cs;
+  const { home, footer } = cs;
   // The hero, the page's metadata and the footer speak to every mid-sized company, not to manufacturing only
-  assert.doesNotMatch(JSON.stringify([home.hero, home.gain, home.metadata, footer]), /výrob/iu);
-  assert.match(home.hero.lead, /středně velké firmy/u);
-  // "Pro koho": the menu item leads to the home page's section, the section to the three industry pages
+  assert.doesNotMatch(JSON.stringify([home.hero, home.metadata, footer]), /výrob/iu);
+  // The size of the companies we work for is never stated (Mirek, 2 December 2026)
+  assert.doesNotMatch(JSON.stringify([cs, en, pages, pagesEn]), /středně velk|středních firem|mid-sized|medium-sized|vaší velikosti|your size/iu);
+  // The AI page lists the three industry pages; the AI menu item stands for them too
   const industries = [pages.manufacturing, pages.software, pages.commerce].map((page) => page.path);
-  assert.deepEqual(home.audience.items.map((item) => item.href), industries);
-  assert.deepEqual(menu.main[0], { href: `/#${home.audience.id}`, label: "Pro koho", covers: industries });
-  // The offers of the home page lead to more than one industry
-  assert.ok(new Set(home.services.items.map((item) => item.href.split("#")[0])).size >= 3);
-  for (const item of home.services.items) assert.ok(item.points.length >= 3, item.title);
-  // The company size is headcount and who decides; no turnover anywhere
+  const ai = cs.services.find((service) => service.key === "ai");
+  assert.deepEqual(ai.blocks.find((block) => block.id === "pro-koho").items.map((item) => item.href), industries);
+  assert.deepEqual(cs.menu.main[0], { href: "/ai-reseni", label: "AI řešení", covers: industries });
+  // The starter offers on the AI page lead to more than one industry
+  const starters = ai.blocks.find((block) => block.id === "sluzby");
+  assert.ok(new Set(starters.items.map((item) => item.href.split("#")[0])).size >= 3);
+  for (const item of starters.items) assert.ok(item.points.length >= 3, item.title);
+  // No company size, no headcount range, no turnover anywhere; who decides is said
   const copy = JSON.stringify([cs, pages]);
-  assert.doesNotMatch(copy, /obrat|\bmil\.|mld\./iu);
+  assert.doesNotMatch(copy, /\bobrat|\bmil\.|mld\./iu);
+  assert.doesNotMatch(JSON.stringify([cs, en, pages, pagesEn]), /20\s*(?:až|–|-|to)\s*500/u);
   for (const path of industries) {
     const page = Object.values(pages).find((item) => item.path === path);
-    assert.match(JSON.stringify(page), /20 až 500 lidmi, kde rozhoduje majitel nebo vedení/u, path);
+    assert.equal(page.area, "ai", path);
+    assert.match(JSON.stringify(page), /firmy[^"]*, kde rozhoduje majitel nebo vedení/u, path);
     // Each industry page links to the other two, to how we work and to the results
     const links = JSON.stringify(page);
     for (const href of [...industries.filter((other) => other !== path), "/jak-pracujeme", "/vysledky"]) assert.ok(links.includes(`"href":"${href}"`), `${path} → ${href}`);
   }
 });
 
-// The first section under the hero: the benefit of an agent on one routine, with no security talk in it
+// What an agent does instead of people, on one routine (moved from the home page to the AI page), with no security talk in it
 for (const [lang, site, word] of [["cs", cs, /ilustrační/iu], ["en", en, /illustrative/iu]]) {
-  test(`${lang}: the section under the hero shows what an agent does instead of people, with illustrative numbers`, () => {
-    const { gain } = site.home;
-    assert.ok(!("system" in site.home), "the system diagram is gone");
+  test(`${lang}: the AI page shows what an agent does instead of people, without invented figures`, () => {
+    const gain = site.services.find((service) => service.key === "ai").blocks.find((block) => block.kind === "gain");
+    assert.ok(!("gain" in site.home) && !("system" in site.home), "the home page is a signpost now");
     assert.doesNotMatch(JSON.stringify(gain), /bezpečn|útok|zaútoč|security|attack/iu);
-    // Every number in it is labelled: the figure, the note under it and the daily total
-    for (const text of [gain.tag, gain.note, gain.scale]) assert.match(text, word, text);
+    // No figures at all (December 2026): who does which step, the scale in words, the real numbers from the client
+    assert.doesNotMatch(JSON.stringify(gain), /\d/u);
+    assert.match(gain.tag, word);
+    assert.match(gain.note, word);
+    assert.match(gain.scale, lang === "cs" ? /Konkrétní čísla spočítáme z vašich objemů/u : /We calculate the real figures from your volumes/u);
     // The agent takes over steps, a person still confirms: the last step stays with a person
     assert.ok(gain.steps.length >= 4);
-    assert.ok(gain.steps.filter((step) => !step.after).length >= 3);
-    assert.ok(gain.steps.at(-1).after > 0);
-    // The routine: half an hour of a person's work today, two minutes with an agent
-    const before = gain.steps.reduce((sum, step) => sum + step.before, 0);
-    const person = gain.steps.reduce((sum, step) => sum + (step.after ?? 0), 0);
-    assert.equal(before, 30);
-    assert.equal(person, 2);
-    // The daily total matches the steps: orders a day times a person's minutes saved per order, roughly
-    const orders = Number(gain.scale.match(/\d+/)[0]);
-    const hours = (orders * (before - person)) / 60;
-    const stated = Number(gain.scale.match(/(\d+(?:[.,]\d+)?) (?:hodin|hours)/u)[1].replace(",", "."));
-    assert.ok(Math.abs(stated - hours) <= 0.5, `${gain.scale} (${hours} h)`);
+    assert.ok(gain.steps.filter((step) => step.withAgent === "agent").length >= 3);
+    assert.equal(gain.steps.at(-1).withAgent, "person");
     assert.equal(gain.more.items.length, 4);
     for (const item of gain.more.items) assert.ok(item.agent && item.person, item.area);
+    // The template draws no minutes and no totals any more
+    assert.doesNotMatch(read("src/components/site/AgentGain.astro"), /gain-min|gain-total|minutes\(/u);
   });
 }
 
@@ -241,7 +306,12 @@ test("about: the founder section with his photo replaces the closing prose", () 
   assert.ok(!pages.about.sections.some((section) => section.title === "Kdo to píše"));
   assert.doesNotMatch(JSON.stringify(founder), /CEO/u);
   // The LinkedIn link opens in a new tab
-  assert.match(read("src/components/site/ContentPage.astro"), /href=\{section\.link\.href\} target="_blank" rel="noopener noreferrer"/u);
+  assert.match(read("src/components/site/Section.astro"), /href=\{section\.link\.href\} target="_blank" rel="noopener noreferrer"/u);
+  // The text is his own, under his exact name, and the photo is lazy-loaded with its size
+  assert.match(founder.text[0], /^Jmenuji se Mirek Sivák /u);
+  assert.match(read("src/components/site/Section.astro"), /<img src=\{section\.photo\.fallback\} width=\{section\.photo\.width\} height=\{section\.photo\.height\} alt=\{section\.photo\.alt\} loading="lazy"/u);
+  // ContentPage adds his Person node when the page has the section
+  assert.match(read("src/components/site/ContentPage.astro"), /founder \? \[founderJsonLd\(page\.path, founder\.photo\.fallback\)\]/u);
   // Zapfloor is the one name the content rules allow, and only here
   assert.match(founder.text.join(" "), /Zapfloor/u);
   assert.doesNotMatch(JSON.stringify(founder), new RegExp(RULES.source.replace("Zapfloor|", ""), RULES.flags));
@@ -263,4 +333,62 @@ test("about: the founder's Person node says Founder, never Founder & CEO", async
   assert.equal(person.worksFor["@id"], "https://www.sivak.ai/#organization");
   assert.equal(person.image, "https://www.sivak.ai/about/mirek-sivak.jpg");
   assert.deepEqual(person.sameAs, ["https://www.linkedin.com/in/mireksivak/"]);
+});
+
+test("English twins of about us, how we measure results and the privacy policy", () => {
+  // Pairs, the language switch and the sitemap; the draft privacy policy stays out of the sitemap (noindex)
+  for (const [cs, en] of [["/o-nas", "/en/about"], ["/vysledky", "/en/results"], ["/ochrana-osobnich-udaju", "/en/privacy"]]) {
+    assert.equal(pageIn(cs, "en"), en);
+    assert.equal(pageIn(en, "cs"), cs);
+    assert.ok(!CZECH_ONLY_PAGES.includes(cs), cs);
+  }
+  assert.deepEqual(NOINDEX_PAGES, ["/ochrana-osobnich-udaju", "/en/privacy"]);
+  for (const path of ["/en/about", "/en/results", "/o-nas", "/vysledky"]) assert.ok(SITEMAP_PAGES.includes(path), path);
+  for (const path of NOINDEX_PAGES) assert.ok(!SITEMAP_PAGES.includes(path), path);
+  assert.deepEqual(CZECH_ONLY_PAGES, ["/ai-pro-vyrobni-firmy", "/ai-pro-softwarove-firmy", "/ai-pro-obchod-a-eshopy"]);
+  // Routes
+  assert.ok(read("src/pages/en/about.astro").includes('page="about" lang="en"'));
+  assert.ok(read("src/pages/en/results.astro").includes('page="results" lang="en"'));
+  const privacy = read("src/pages/en/privacy.astro");
+  assert.match(privacy, /lang="en"[\s\S]*robots="noindex"/u);
+  assert.match(privacy, /<h1 class="h2">Privacy policy<\/h1>/u);
+  assert.match(read("src/pages/ochrana-osobnich-udaju.astro"), /hreflang: "en", href: `\$\{SITE_URL\}\$\{PRIVACY_POLICY_URL_EN\}`/u);
+  // Headings
+  assert.equal(pagesEn.about.title, "Companies don't need another system. They need less work.");
+  assert.equal(pagesEn.results.title, "We measure the result against the baseline");
+  // The same sections as the Czech pages, in the same order
+  assert.equal(pagesEn.about.sections.length, pages.about.sections.length);
+  assert.equal(pagesEn.results.sections.length, pages.results.sections.length);
+  // English navigation and footer
+  assert.ok(en.menu.main.some((link) => link.href === "/en/about" && link.label === "About us"));
+  assert.ok(!en.menu.main.some((link) => link.href === "/en#contact"));
+  for (const href of ["/en/results", "/en/about", "/en/trust"]) assert.ok(en.menu.footerCompany.some((link) => link.href === href), href);
+  assert.equal(en.footer.privacy, "Privacy policy");
+  assert.match(read("src/components/site/Footer.astro"), /href=\{privacyPolicyPath\(lang\)\}/u);
+  assert.match(read("src/components/site/EnquiryDialog.astro"), /href=\{privacyPolicyPath\(lang\)\}/u);
+  assert.match(read("src/components/CookieConsent.astro"), /href=\{privacyPolicyPath\(lang\)\}/u);
+});
+
+test("en/about: the founder section, as on /o-nas", () => {
+  const founder = pagesEn.about.sections.at(-1);
+  const czech = pages.about.sections.at(-1);
+  assert.equal(founder.kind, "founder");
+  assert.equal(founder.id, "founder");
+  assert.equal(founder.label, "Founder");
+  assert.equal(founder.title, "Who is behind it");
+  assert.equal(founder.photo.alt, "Mirek Sivák, founder of sivak.ai");
+  assert.deepEqual({ ...founder.photo, alt: "", caption: "" }, { ...czech.photo, alt: "", caption: "" });
+  assert.deepEqual(founder.link, { href: "https://www.linkedin.com/in/mireksivak/", label: "Mirek Sivák on LinkedIn" });
+  assert.equal(founder.text.length, czech.text.length);
+  assert.match(founder.text[0], /^I'm Mirek Sivák, /u);
+  assert.doesNotMatch(JSON.stringify(founder), /CEO/u);
+});
+
+test("the founder is one Person node: /o-nas, /en/about and the organisation point at the same @id", async () => {
+  const { founderJsonLd } = await bundle("src/lib/site.ts");
+  assert.equal(founderJsonLd("/o-nas", "/about/mirek-sivak.jpg")["@id"], "https://www.sivak.ai/o-nas#founder");
+  const en = founderJsonLd("/en/about", "/about/mirek-sivak.jpg");
+  assert.equal(en["@id"], "https://www.sivak.ai/o-nas#founder");
+  assert.equal(en.url, "https://www.sivak.ai/en/about");
+  assert.equal(en.jobTitle, "Founder");
 });

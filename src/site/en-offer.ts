@@ -1,14 +1,17 @@
 import type { Block, Cta, IndexItem, Question, Step } from "./types";
 
 // The English offer, the twin of cs-offer.ts: what repeats on more than one English page (en.ts,
-// pages-en.ts) is here once. No prices anywhere: the client gets them in the proposal.
-// The industry pages, the results page and the founder's manifesto exist in Czech only, so the three
-// industries and the starter offers are plain rows here, without links.
+// pages-en.ts) is here once. No prices and no price terms (free, fixed price, deductions, fees): the client
+// gets them in the proposal (tests/public-copy.test.mjs).
+// The industry pages exist in Czech only, so the three industries and the starter offers are plain rows here,
+// without links.
 
-/** The site's calls to action. Each opens the enquiry dialog; its label is stored with the enquiry. */
-export const CTA_DIAGNOSTICS: Cta = { label: "Order AI diagnostics", subject: "Order: AI diagnostics" };
-export const CTA_ESTIMATE: Cta = { label: "Free payback estimate", subject: "Free payback estimate" };
-export const CTA_SECURITY: Cta = { label: "Arrange a security review", subject: "Enquiry: security review" };
+/** The site's calls to action. Each opens the enquiry dialog with its area preset; its label is stored with the enquiry. */
+export const CTA_ENQUIRY: Cta = { label: "Contact us", area: "unsure" };
+export const CTA_DIAGNOSTICS: Cta = { label: "Order AI diagnostics", area: "ai" };
+export const CTA_ESTIMATE: Cta = { label: "Book a payback estimate", area: "ai" };
+export const CTA_SOFTWARE: Cta = { label: "Book a meeting", area: "software" };
+export const CTA_SECURITY: Cta = { label: "Arrange a security review", area: "security" };
 
 export const HOW_WE_WORK_PATH = "/en/how-we-work";
 
@@ -19,19 +22,19 @@ export const METHOD = "Payback First";
 export const LADDER: Step[] = [
   {
     title: "Payback estimate",
-    text: "Free. A 45-minute call and a one-page estimate of how much work and money can be saved. Then you decide whether it makes sense to go on.",
+    text: "A 45-minute introductory call and a one-page estimate of how much work can be saved. Then you decide whether it makes sense to go on.",
   },
   {
     title: "AI diagnostics",
-    text: "A two-day workshop: a map of the process, opportunities ranked by payback, a clickable prototype and a fixed-price proposal. If a pilot follows, we deduct the price of the diagnostics from its price.",
+    text: "Two days of working together: a map of the process, opportunities ranked by payback, a clickable prototype and a written proposal for the next step.",
   },
   {
     title: "Pilot",
-    text: "One process, 4–8 weeks, fixed price. We measure the result against the baseline and you decide whether the agent goes into operation.",
+    text: "One process, usually a few weeks, depending on the brief and on access to the data and documents it needs. We measure the result against the baseline and you decide whether the agent goes into operation.",
   },
   {
     title: "Operation",
-    text: "A monthly fee for operation, monitoring, adjustments and repeated security tests. With guaranteed response times.",
+    text: "Operation, monitoring, adjustments and repeated security tests. You have the scope and terms of operation in writing.",
   },
 ];
 export const LADDER_LEAD = "Four phases. At the end of each one, you decide whether to continue. No payback, no build.";
@@ -45,13 +48,12 @@ export const NOT_DOING = {
   items: [
     { title: "We don't build without payback", text: "If the estimate doesn't add up, we tell you and the project doesn't start. Better to learn it from one page than after months of work." },
     { title: "We don't leave you with a prototype", text: "A demo that only works in a presentation saves no work. We take the agent into operation and keep looking after it." },
-    { title: "We don't skip security", text: "An agent doesn't reach your data until our security team has tried to misuse it. Not even when you're in a hurry." },
+    { title: "We don't skip security", text: "An agent doesn't reach your data until we have tried to misuse it ourselves. Not even when you're in a hurry." },
     { title: "We don't sell tools instead of results", text: "You don't get a licence or a platform to roll out yourself. You get finished work that can be measured." },
   ],
 } satisfies Block;
 
-/** The three industries of the Czech site's "Pro koho" section; their pages are in Czech only. */
-export const AUDIENCE_ID = "who-we-work-for";
+/** The three industries of the AI page's "AI by industry" section; their pages are in Czech only, so no links. */
 export const INDUSTRIES: IndexItem[] = [
   {
     title: "Manufacturing companies",
@@ -94,14 +96,15 @@ export const HOME_STARTERS: IndexItem[] = [
   },
 ];
 
-/** The one case study the site publishes: anonymous, in approved wording only. */
+/** An illustrative scenario: the tasks a team of AI agents can take on at a software company and how it is set
+    up. Not a description of a specific project or a claim about a deployment; the pages say so. No operating figures. */
 export const CASE = {
-  columns: ["Agent", "What it does", "How it runs"] as [string, string, string],
+  columns: ["Agent", "What it does", "How it is set up"] as [string, string, string],
   agents: [
     {
       name: "Customer support",
       text: "Investigates every new request. Reads the customer's history, checks the data in the app and drafts a reply. A person sends it.",
-      meta: "Checks for new requests every 10 minutes",
+      meta: "Continuously, as requests come in",
     },
     {
       name: "Testing",
@@ -130,7 +133,7 @@ export const CONTROL: Block = {
     { title: "A person approves", text: "Important steps, such as confirming an order, posting an invoice or replying to a customer, are always confirmed by a person." },
     { title: "Only the access it needs", text: "An agent gets access only to what its job requires. Usually read-only." },
     { title: "No passwords", text: "Credentials are managed by the system. The agent never gets its hands on them." },
-    { title: "Trials on a copy", text: "It tests and tries things out on a copy of your data. Live operations stay untouched." },
+    { title: "Trials on a copy", text: "It tests and tries things out on a copy of your data, not in live operations." },
     { title: "Every step recorded", text: "Every action is logged, including screenshots and video. You know what the agent did and why." },
     { title: "Measurable results", text: "You see how much work the agent has done and how much time it has saved you." },
   ],
@@ -139,24 +142,24 @@ export const CONTROL: Block = {
 export const DEPLOYMENT: Block = {
   kind: "compare",
   title: "In the cloud or on your own hardware",
-  lead: "You decide where your agents run. If data must not leave the company, we deploy them on your own server with local AI models, which work with no internet access at all.",
+  lead: "You decide where your agents run. If data should stay inside the company, agents with local AI models can run on your own server, even in an isolated environment without internet access. We agree the network rules, integrations and operation for each project.",
   columns: [
     {
       title: "Cloud",
-      text: "Agents use the most capable AI models in the cloud. You need no hardware of your own, so you start sooner.",
+      text: "Agents use capable AI models in the cloud. You need no hardware of your own, so you start sooner.",
       rows: [
-        ["Model", "Most capable cloud models"],
+        ["Model", "Cloud models"],
         ["Hardware", "None needed"],
         ["Start", "Fastest"],
       ],
-      fit: "For a fast start and top performance.",
+      fit: "For a fast start and strong performance.",
     },
     {
       title: "Your own hardware",
-      text: "Agents and AI models run on a server in your company. Data never leaves your network, and everything works without internet access.",
+      text: "Agents and AI models run on a server in your company, in an isolated environment without internet access if needed. The agreed network rules and integrations decide which data may go where.",
       rows: [
         ["Model", "Local, runs on site"],
-        ["Data", "Never leaves the company"],
+        ["Data", "In your network, under agreed rules"],
         ["Internet", "Not needed"],
       ],
       fit: "For sensitive data, manufacturing and closed networks.",
@@ -176,22 +179,39 @@ export const Q = {
   },
   where: {
     q: "Where does the AI run?",
-    a: "In the cloud or on your own hardware. If data must not leave the company, we deploy local models on your server. They work without internet access.",
+    a: "In the cloud or on your own hardware. If data should stay inside the company, local models can run on your server, even in an isolated environment without internet access. We agree the network setup and integrations for each project.",
   },
-  access: {
-    q: "What can an agent access?",
-    a: "Only what its job requires, usually read-only. It never sees passwords, and it tries things out on a copy of your data, not in live operations.",
+  people: {
+    q: "What happens to the people whose work the agent takes over?",
+    a: "They get to do what they have no time for today. The agent takes over the retyping and comparing; people keep the decisions, the customers and the exceptions. The aim is more work done by the same team.",
   },
   price: {
     q: "How much does it cost?",
-    a: "The payback estimate is free. AI diagnostics has a fixed price you know in advance, and if a pilot follows, we deduct it from the pilot's price. You get the fixed price of the pilot and the monthly operating fee in the proposal at the end of the diagnostics.",
-  },
-  who: {
-    q: "What kinds of companies do you work with?",
-    a: "Companies of roughly 20 to 500 people, where the owner or management decides and a lot of time is lost to routine work: orders, quotes, invoices, customer support, testing. The industry doesn't decide; how much time routine takes does.",
+    a: "First we go through the process together and estimate whether the work will pay back. If it makes sense to continue, you get a written proposal for the next step before you commit to it.",
   },
   noReturn: {
     q: "What if the payback doesn't add up?",
     a: "We tell you and we don't build. No payback, no build: it is better to learn that from a one-page estimate than after six months of work.",
   },
 } satisfies Record<string, Question>;
+
+/** The shared process for all three areas: the home page and /en/how-we-work. */
+export const PROCESS: Step[] = [
+  { title: "First call", text: "We go through what you are dealing with and what costs you the most time, money or risk. We tell you straight away whether and how we can help." },
+  { title: "Scope and deliverables", text: "We agree in writing what the work includes, how we will both know it is done and when you decide on the next step." },
+  { title: "Delivery", text: "For AI and software, in milestones you see as we go. For cybersecurity, a test within the agreed scope. Before anything goes live, we test it and review its security." },
+  { title: "Handover and operation", text: "We hand over the deliverables and the agreed documentation. If we agree, we keep running and developing the system, or retest after the fixes." },
+];
+
+/** Who is responsible for what on a project: the way we work, not a headcount or a team. The home page and /en/how-we-work. */
+export const ROLES = {
+  id: "who-does-what",
+  title: "Who is responsible for what",
+  lead: "This is how the work on a project is divided, not how many of us there are. Who takes each role on your project, we agree at the start.",
+  items: [
+    { title: "Project lead", text: "Your contact throughout. Keeps track of scope, deadlines and changes, and prepares the decision at the end of each phase." },
+    { title: "Design and development", text: "Designs the solution and its connections to your systems, and builds it. Every code change is reviewed, and a person deploys it." },
+    { title: "Security review", text: "Tests what we have built before it reaches live data. On a standalone review, agrees the scope and explains the findings to management and IT." },
+    { title: "Operation", text: "After launch, monitors, updates and adjusts what we run. What happens when something goes wrong, and whom to call, is agreed up front in the contract." },
+  ],
+};

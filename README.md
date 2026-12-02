@@ -1,8 +1,8 @@
 # sivak.ai
 
 Company website of sivak.ai (sivak.ai s.r.o.): Czech at `/`, English at `/en`, with three service
-pages (AI solutions, software development, security) and, in Czech, the industry pages, how we work,
-results and about us. AI training is not offered: its pages `/ai-skoleni` and `/en/ai-training` were
+pages (AI solutions, software development, security), how we work, how we protect your data, how we measure
+results, about us and the privacy policy in both languages, and in Czech the three industry pages. AI training is not offered: its pages `/ai-skoleni` and `/en/ai-training` were
 removed in November 2026 and redirect to the home page (see "Removed pages").
 
 Built with [Astro](https://astro.build) and deployed to **Cloudflare Workers with static assets**.
@@ -37,8 +37,9 @@ Content pages are prerendered at build time (`output: "static"`); only `src/page
 
 Czech lives at `/`, English at `/en`. Pages that exist in both languages are listed in
 `src/i18n/pages.ts`: `/` ↔ `/en`, `/ai-reseni` ↔ `/en/ai-solutions`, `/vyvoj-softwaru` ↔
-`/en/software-development`, `/bezpecnost` ↔ `/en/security`, `/jak-pracujeme` ↔ `/en/how-we-work`. That list
-drives the sitemap and the `?lang=` compatibility redirect. The service pages of the earlier site
+`/en/software-development`, `/bezpecnost` ↔ `/en/security`, `/jak-pracujeme` ↔ `/en/how-we-work`, `/duvera` ↔
+`/en/trust`, `/vysledky` ↔ `/en/results`, `/o-nas` ↔ `/en/about`, `/ochrana-osobnich-udaju` ↔ `/en/privacy`. That
+list drives the sitemap (without `NOINDEX_PAGES`: the draft privacy policy) and the `?lang=` compatibility redirect. The service pages of the earlier site
 (`/ai-agenti`, `/ai-automatizace`, `/pilotni-projekt`, `/ai-bezpecnost` and their English twins) answer
 with a 308 to the page that replaced them (`MOVED_PAGES` in the same file); pages removed without a
 replacement answer with a 301 to the home page (`REMOVED_PAGES`).
@@ -85,6 +86,22 @@ hourly retention cron (see "The enquiry API"). Since late November 2026 the enqu
 
 ### Home and service pages (the 2026 redesign)
 
+**Three pillars (December 2026).** The site stands on three equal services: AI solutions (`/ai-reseni`),
+custom software (`/vyvoj-softwaru`) and cybersecurity (`/bezpecnost`), the first three items of the main menu
+in both languages. The home page is a signpost by the client's problem: the three entries right under the hero,
+why one company for all three, the shared process, who is
+responsible for what (roles, never a headcount), questions and the enquiry. Each service page stands on its own,
+so a salesperson can send its link directly: its heading, a sample, typical situations, what we do, its own
+sections (`blocks`, rendered by `Section.astro` like the content pages), steps, questions and the enquiry. What
+used to be on the AI-first home page (what an agent does, the starter offers, the industries, the case study)
+is on `/ai-reseni`; old links to those sections (`/#pro-koho`, …) are sent on by the home page's inline script
+(`MOVED_SECTIONS` in `src/i18n/sections.ts`). How we protect your data is `/duvera` ↔ `/en/trust` (`trust` in
+`src/site/pages.ts`, `pages-en.ts`), in the footer. Every call to action presets the enquiry dialog's "Oblast"
+field (`Cta.area`; see "The enquiry API"). The content rules for every public page (no names outside the contact cards and the founder section of
+`/o-nas`, no headcounts, certificates, prices, guaranteed response times or SLAs, no stand-in text, samples always
+labelled as illustrations; Zapfloor, Phrase and Manboxeo only in the founder section of `/o-nas`) are tested on
+the copy in `tests/public-copy.test.mjs` and on the built HTML in `npm run verify:seo`.
+
 `/`, `/en` and the three service pages (`/ai-reseni`, `/vyvoj-softwaru`, `/bezpecnost` and their English
 twins) are built from `src/components/site/` (`Home.astro`, `ServicePage.astro`, the shared `Shell.astro`
 with header and footer) with the stylesheet `src/styles/site.css` and the typeface Archivo
@@ -94,21 +111,21 @@ service page has Service, FAQPage and BreadcrumbList JSON-LD pointing at the hom
 (`ORGANIZATION_ID` in `src/lib/site.ts`). The language suggestion is not shown on these pages; the
 header's language link is the switch.
 
-The Czech site is positioned by problem, not by industry (November 2026): mid-sized companies, roughly
-20–500 people, that lose a lot of time to routine work. Its offer (the two calls to action, the
-four-phase ladder, the named starter offers, the three industries; no prices) lives once in
-`src/site/cs-offer.ts` and is reused by `src/site/cs.ts` and by the Czech-only pages in
+The site is positioned by problem, not by industry, and never states the size of the companies we work for
+(no "středně velké firmy", "mid-sized" or headcount range; Mirek's decision, 2 December 2026). The shared offer (the calls to action with their areas, the
+four-phase AI ladder, the named starter offers, the three industries, the shared process and the roles; no
+prices) lives once in `src/site/cs-offer.ts` and is reused by `src/site/cs.ts` and by the Czech-only pages in
 `src/site/pages.ts` (the industry pages `/ai-pro-vyrobni-firmy`, `/ai-pro-softwarove-firmy` and
-`/ai-pro-obchod-a-eshopy`, then `/jak-pracujeme`, `/vysledky`, `/o-nas`; template
-`ContentPage.astro`, listed in `CZECH_ONLY_PAGES`: no hreflang, the language link leads to `/en`;
-`/jak-pracujeme` is the exception, with its English twin `/en/how-we-work` in `src/site/pages-en.ts`). The
-header and footer links are `menu` in `cs.ts` and `en.ts`; the menu item "Pro koho" leads to the home page's
-section of that name (`home.audience`), which links to the three industry pages. The English site follows
-the same positioning (`src/site/en-offer.ts`, `en.ts`); its "Who we work for" rows have no links, because
-the industry pages exist in Czech only.
+`/ai-pro-obchod-a-eshopy`, listed in `CZECH_ONLY_PAGES`: no hreflang, the language link leads to `/en`), then
+`/jak-pracujeme`, `/duvera`, `/vysledky` and `/o-nas` (template `ContentPage.astro`), whose English twins are in
+`src/site/pages-en.ts`. The privacy policy is `src/pages/ochrana-osobnich-udaju.astro` with its translation
+`src/pages/en/privacy.astro`. The header and footer links are `menu` in
+`cs.ts` and `en.ts`; the menu item "AI řešení" is marked on the industry pages too (`covers`), and `/ai-reseni`
+links to them. The English site follows the same structure (`src/site/en-offer.ts`, `en.ts`); its industry
+rows have no links, because the industry pages exist in Czech only.
 
 `npm run verify:release` is `verify:seo` plus a search of every built page (the privacy policy included)
-for stand-in text; run it before a deploy. Calls to action open an e-mail with the enquiry type as its subject (`meetingHref`).
+for stand-in text; run it before a deploy. Calls to action open the enquiry dialog (see "The enquiry API").
 The copy holds no placeholder text: what is not documented is left out (`tests/site.test.mjs`).
 
 The privacy policy and the 404 page are standalone pages with the same stylesheet. Every page uses
@@ -139,7 +156,7 @@ the build warns and that URL gets no `<lastmod>`: never the build date.
 
 | Path | What |
 | --- | --- |
-| `src/lib/site.ts` | Company facts, people, `MIREK_LINKEDIN_URL` (TODO, hidden while a placeholder), `PRIVACY_POLICY_URL`, GA ID |
+| `src/lib/site.ts` | Company facts, the contact card (Mirek Sivák, Zakladatel / Founder), the sales inbox, `MIREK_LINKEDIN_URL`, `PRIVACY_POLICY_URL`, GA ID |
 | `src/components/` | Shared pieces: logo, icons, cookie banner, language suggestion |
 | `src/lib/enquiry/fields.ts` | Fields of the enquiry API, limits, the checkbox text and its version, validation |
 | `src/pages/ochrana-osobnich-udaju.astro` | Privacy policy, **draft** until the legal check |
@@ -260,10 +277,13 @@ Consent Mode v2**:
 **Every call to action opens the enquiry dialog** (`src/components/site/EnquiryButton.astro` →
 `EnquiryDialog.astro`, one per page in `Shell.astro`; script `src/components/enquiry-dialog.ts`, Turnstile
 loaded on first opening by `src/components/turnstile.ts`). Fields: name, e-mail, message (required),
-company (optional), the acknowledgement checkbox; hidden: `lang`, `consent_version`, the honeypot
-`website`, and `cta` / `cta_place` / `page` (the button's label, where it is, the page path). The server
-stores them as `source` = `lang:page#place:label`, e.g. `cs:/#hero:Objednat AI diagnostiku`
-(`enquirySource` in `src/lib/enquiry/fields.ts`; query with `LIKE`). No migration: `note` holds the
+company (optional), the area ("Oblast": AI řešení / Software na míru / Bezpečnost / Zatím nevím, preset by the
+button's `data-enquiry-area`, optional), the acknowledgement checkbox; hidden: `lang`, `consent_version`, the
+honeypot `website`, and `cta` / `cta_place` / `page` (the button's label, where it is, the page path). The server
+stores them as `source` = `lang:page?area=…#place:label`, e.g. `cs:/bezpecnost?area=security#hero:Domluvit
+bezpečnostní prověrku` (`enquirySource` in `src/lib/enquiry/fields.ts`; query with `LIKE`, e.g.
+`source LIKE '%?area=software#%'`). A page without the field (an old cached one) stores `cs:/#hero:…` as before,
+so the area needs no migration; the notification e-mail names it. No migration: `note` holds the
 message, `company` is `''` when not given (NOT NULL since 0001), `phone` / `participants` are NULL.
 The dialog is a native modal `<dialog>` with an explicit Tab trap, Escape and backdrop close, focus
 returned to the opener. Genuine contact links (people, footer, vCards, privacy contact) stay `mailto:`.

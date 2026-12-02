@@ -8,9 +8,17 @@ export const TWIN_PAGES: Record<Locale, string>[] = [
   { cs: "/ai-reseni", en: "/en/ai-solutions" },
   { cs: "/vyvoj-softwaru", en: "/en/software-development" },
   { cs: "/bezpecnost", en: "/en/security" },
-  // How we work (src/site/pages.ts, pages-en.ts)
+  // How we work, how we protect your data, how we measure results, about us (src/site/pages.ts, pages-en.ts)
   { cs: "/jak-pracujeme", en: "/en/how-we-work" },
+  { cs: "/duvera", en: "/en/trust" },
+  { cs: "/vysledky", en: "/en/results" },
+  { cs: "/o-nas", en: "/en/about" },
+  // The privacy policy (src/pages/ochrana-osobnich-udaju.astro, en/privacy.astro): a draft, noindex, so out of the sitemap
+  { cs: "/ochrana-osobnich-udaju", en: "/en/privacy" },
 ];
+
+/** Twins kept out of search engines (noindex) and so out of the sitemap: the draft privacy policy */
+export const NOINDEX_PAGES: string[] = ["/ochrana-osobnich-udaju", "/en/privacy"];
 
 // Service pages of the earlier site, each answered with a 308 to the page that replaced it
 // (src/lib/routing.ts). Keep these paths in wrangler.jsonc → run_worker_first, or the Worker never sees them.
@@ -45,11 +53,11 @@ export function removedPageTarget(path: string): string | undefined {
 // Pages in Czech only (src/site/pages.ts): no hreflang alternates and no English URL in the sitemap. Their
 // language link leads to the English home page. The trailing-slash and .html redirects reach them through
 // the wildcards in wrangler.jsonc → run_worker_first; they need no entry of their own, having no ?lang= twin.
-// The first three are the industry pages, reached from the home page's "Pro koho" section.
-export const CZECH_ONLY_PAGES: string[] = ["/ai-pro-vyrobni-firmy", "/ai-pro-softwarove-firmy", "/ai-pro-obchod-a-eshopy", "/vysledky", "/o-nas"];
+// The industry pages, reached from /ai-reseni (its section "AI podle oboru").
+export const CZECH_ONLY_PAGES: string[] = ["/ai-pro-vyrobni-firmy", "/ai-pro-softwarove-firmy", "/ai-pro-obchod-a-eshopy"];
 
 /** Every indexable page, in sitemap order: the twins (Czech, then English), then the Czech-only pages. */
-export const SITEMAP_PAGES: string[] = [...TWIN_PAGES.flatMap((pair) => [pair.cs, pair.en]), ...CZECH_ONLY_PAGES];
+export const SITEMAP_PAGES: string[] = [...TWIN_PAGES.flatMap((pair) => [pair.cs, pair.en]).filter((path) => !NOINDEX_PAGES.includes(path)), ...CZECH_ONLY_PAGES];
 
 /** The pair `path` belongs to, if it has a twin. */
 export function twinPair(path: string): Record<Locale, string> | undefined {

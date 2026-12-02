@@ -6,7 +6,7 @@ import Header from "./Header.astro";
 import Footer from "./Footer.astro";
 import EnquiryDialog from "./EnquiryDialog.astro";
 import { localePath, type Locale } from "@/i18n/config";
-import { getSite } from "@/site";
+import { getSite, type Area } from "@/site";
 import { SITE_URL } from "@/lib/site";
 
 // The page shell of the 2026 redesign: document head, header, main and footer.
@@ -19,11 +19,14 @@ interface Props {
   /** Missing on a page in one language only: no hreflang, and the language link leads to the other home page */
   twinPath?: string;
   jsonLd?: object[];
+  /** The page's service (a service page, an industry page): the header's button presets it in the dialog */
+  area?: Area;
 }
-const { lang, title, description, path, twinPath, jsonLd = [] } = Astro.props;
+const { lang, title, description, path, twinPath, jsonLd = [], area } = Astro.props;
 const t = getSite(lang);
 const other: Locale = lang === "cs" ? "en" : "cs";
-const absolute = (p: string) => (p === "/" ? SITE_URL : `${SITE_URL}${p}`);
+// Absolute URLs as in the sitemap: the Czech home page with its slash ("https://www.sivak.ai/"), every other page without one
+const absolute = (p: string) => `${SITE_URL}${p}`;
 const paths: Record<Locale, string> | null = twinPath ? (lang === "cs" ? { cs: path, en: twinPath } : { cs: twinPath, en: path }) : null;
 const homeHref = localePath(lang);
 const switchHref = twinPath ?? localePath(other);
@@ -42,14 +45,14 @@ const switchHref = twinPath ?? localePath(other);
         ]
       : []
   }
-  // ?v=4: the share image changed with the redesign; LinkedIn and Slack cache by URL
-  ogImage={{ path: `/og/${lang}.png?v=4`, alt: title }}
+  // ?v=5: the share image changed with the three-pillar slogan (December 2026); LinkedIn and Slack cache by URL
+  ogImage={{ path: `/og/${lang}.png?v=5`, alt: title }}
   jsonLd={jsonLd}
   preloadFonts={["archivo-latin-wdth-normal", "archivo-latin-ext-wdth-normal"]}
   themeColor="#F4F5F2"
 >
   <a class="skip-link" href="#main">{t.skipLink}</a>
-  <Header lang={lang} homeHref={homeHref} switchHref={switchHref} switchLang={other} switchToHome={!twinPath} />
+  <Header lang={lang} homeHref={homeHref} switchHref={switchHref} switchLang={other} switchToHome={!twinPath} area={area} />
   <main id="main"><slot /></main>
   <Footer lang={lang} homeHref={homeHref} switchHref={switchHref} switchLang={other} switchToHome={!twinPath} />
   <EnquiryDialog lang={lang} />

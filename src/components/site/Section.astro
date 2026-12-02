@@ -1,0 +1,121 @@
+---
+import Questions from "./Questions.astro";
+import Steps from "./Steps.astro";
+import AgentGain from "./AgentGain.astro";
+import type { Section } from "@/site";
+
+// One section of a content page (src/site/pages.ts) or of a service page's own blocks (src/site/{cs,en}.ts):
+// the same markup wherever it is used; nothing here is a new design.
+interface Props {
+  section: Section;
+  /** The section's id when the copy gives it none */
+  fallbackId: string;
+}
+const { section, fallbackId } = Astro.props;
+const id = section.id ?? fallbackId;
+---
+{section.kind === "steps" && <Steps id={id} title={section.title} lead={section.lead} steps={section.items} from={section.from} />}
+{section.kind === "questions" && <Questions id={id} title={section.title} items={section.items} />}
+{section.kind === "gain" && <AgentGain t={{ ...section, id }} />}
+{
+  /* The portrait on the left, the text on the right; stacked on a phone, the photo first */
+  section.kind === "founder" && (
+    <section class="band band-sheet" id={id} aria-labelledby={`${id}-title`}>
+      <div class="wrap founder">
+        <figure class="founder-figure">
+          <div class="founder-photo">
+            <picture>
+              <source type="image/webp" srcset={section.photo.src} />
+              <img src={section.photo.fallback} width={section.photo.width} height={section.photo.height} alt={section.photo.alt} loading="lazy" decoding="async" />
+            </picture>
+          </div>
+          <figcaption class="founder-caption">{section.photo.caption}</figcaption>
+        </figure>
+        <div class="founder-copy">
+          <p class="founder-label">{section.label}</p>
+          <h2 class="h2" id={`${id}-title`}>{section.title}</h2>
+          <div class="founder-text">
+            {section.text.map((paragraph) => <p>{paragraph}</p>)}
+            {section.link && <p><a class="link" href={section.link.href} target="_blank" rel="noopener noreferrer">{section.link.label}</a></p>}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+{
+  !["steps", "questions", "gain", "founder"].includes(section.kind) && (
+    <section class:list={["band", { "band-sheet": section.kind === "index", "band-ink": section.kind === "work" }]} id={id} aria-labelledby={`${id}-title`}>
+      <div class="wrap">
+        {section.kind === "prose" ? (
+          <div class="prose">
+            <h2 class="h2" id={`${id}-title`}>{section.title}</h2>
+            <div>
+              {section.text.map((paragraph) => <p>{paragraph}</p>)}
+              {section.link && <p><a class="link" href={section.link.href}>{section.link.label}</a></p>}
+            </div>
+          </div>
+        ) : (
+          <div class="head">
+            <h2 class="h2" id={`${id}-title`}>{"title" in section && section.title}</h2>
+            {"lead" in section && section.lead && <p class="lead">{section.lead}</p>}
+          </div>
+        )}
+        {section.kind === "index" && (
+          <>
+            <ul class="index index-offers">
+              {section.items.map((item) => (
+                <li class="index-row">
+                  <h3 class="index-name">{item.href ? <a href={item.href}>{item.title}</a> : item.title}</h3>
+                  <p class="index-text">{item.text}</p>
+                  <ul class="index-items">{item.points.map((point) => <li>{point}</li>)}</ul>
+                </li>
+              ))}
+            </ul>
+            {section.link && <p class="actions"><a class="link" href={section.link.href}>{section.link.label}</a></p>}
+          </>
+        )}
+        {section.kind === "compare" && (
+          <div class="compare">
+            {section.columns.map((column) => (
+              <div>
+                <h3 class="h3">{column.title}</h3>
+                <p>{column.text}</p>
+                <dl>{column.rows.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+                <p class="compare-fit">{column.fit}</p>
+              </div>
+            ))}
+          </div>
+        )}
+        {section.kind === "points" && (
+          <>
+            <ul class:list={["points", section.items.length % 3 === 0 ? "points-3" : "points-4"]}>
+              {section.items.map((item) => <li><h3 class="h3">{item.title}</h3><p>{item.text}</p></li>)}
+            </ul>
+            {section.link && <p class="actions"><a class="link" href={section.link.href}>{section.link.label}</a></p>}
+          </>
+        )}
+        {/* Typical situations in a client's words, set like the points: illustrations, not quotes of anyone */}
+        {section.kind === "voices" && (
+          <ul class:list={["points", section.items.length % 3 === 0 ? "points-3" : "points-4"]}>
+            {section.items.map((item) => <li><p class="h3">{item}</p></li>)}
+          </ul>
+        )}
+        {section.kind === "work" && (
+          <>
+            <table class="work">
+              <thead>
+                <tr>{section.columns.map((column) => <th scope="col">{column}</th>)}</tr>
+              </thead>
+              <tbody>
+                {section.rows.map((row) => <tr><th scope="row">{row.name}</th><td>{row.text}</td><td>{row.meta}</td></tr>)}
+              </tbody>
+            </table>
+            <ul class="work-facts">{section.facts.map((fact) => <li>{fact}</li>)}</ul>
+            {section.link && <p class="actions"><a class="link" href={section.link.href}>{section.link.label}</a></p>}
+          </>
+        )}
+      </div>
+    </section>
+  )
+}

@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { CZECH_ONLY_PAGES, TWIN_PAGES } from "@/i18n/pages";
+import { CZECH_ONLY_PAGES, NOINDEX_PAGES, TWIN_PAGES } from "@/i18n/pages";
 import { SITE_URL } from "@/lib/site";
 import LASTMOD from "@/data/lastmod.json";
 
@@ -15,7 +15,7 @@ const lastmod: Record<string, string | undefined> = LASTMOD;
 const PRIORITY: Record<string, [number, number]> = { "/": [1, 0.8] };
 
 // Every page that exists in both languages, each language with its alternates (cs, en, x-default = cs)
-const twins: Entry[] = TWIN_PAGES.flatMap((pair) => {
+const twins: Entry[] = TWIN_PAGES.filter((pair) => !NOINDEX_PAGES.includes(pair.cs)).flatMap((pair) => {
   const alternates = { cs: absolute(pair.cs), en: absolute(pair.en), "x-default": absolute(pair.cs) };
   const [cs, en] = PRIORITY[pair.cs] ?? [0.8, 0.6];
   return [

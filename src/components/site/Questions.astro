@@ -13,7 +13,7 @@ const { id, title, items } = Astro.props;
   <div class="wrap">
     <h2 class="h2" id={`${id}-title`}>{title}</h2>
     <dl class="qa">
-      {items.map((item) => <div><dt>{item.q}</dt><dd>{item.a}</dd></div>)}
+      {items.map((item) => <div><dt>{item.q}</dt><dd>{item.a}{item.link && <> <a class="link" href={item.link.href}>{item.link.label}</a></>}</dd></div>)}
     </dl>
   </div>
 </section>

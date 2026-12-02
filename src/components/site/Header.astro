@@ -3,7 +3,7 @@ import BrandLogo from "../BrandLogo.astro";
 import Icon from "../Icon.astro";
 import EnquiryButton from "./EnquiryButton.astro";
 import type { Locale } from "@/i18n/config";
-import { getSite } from "@/site";
+import { getSite, type Area } from "@/site";
 
 interface Props {
   lang: Locale;
@@ -12,31 +12,32 @@ interface Props {
   switchLang: Locale;
   /** The page has no version in the other language: the link leads to that language's home page, without this page's #section */
   switchToHome?: boolean;
+  /** The area the header's button presets in the dialog: the page's service; none = "not sure yet" */
+  area?: Area;
 }
 const { lang, homeHref, switchHref, switchLang, switchToHome = false } = Astro.props;
 const t = getSite(lang);
+// The same short label everywhere (the menu has to fit); the page's service is preset in the dialog
+const cta = { ...t.nav.cta, area: Astro.props.area ?? t.nav.cta.area };
 const here = Astro.url.pathname.replace(/(\.html|\/)$/, "") || "/";
-const links: { href: string; label: string; covers?: string[] }[] = t.menu?.main ?? [
-  ...t.services.map((service) => ({ href: service.path, label: service.name })),
-  { href: `${homeHref}#${t.home.process.id}`, label: t.nav.process },
-  { href: `${homeHref}#${t.home.contact.id}`, label: t.nav.contact },
-];
+const links: { href: string; label: string; covers?: string[] }[] = t.menu.main;
 ---
 <header class="top" data-site-header>
   <div class="wrap top-inner">
     <a class="top-logo" href={homeHref} aria-label={t.nav.home}><BrandLogo /></a>
+    {/* The toggle comes before the menu it opens, so Tab goes from it straight into the links */}
+    <button class="top-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={t.nav.open} data-label-open={t.nav.open} data-label-close={t.nav.close}>
+      <Icon name="menu" />
+    </button>
     <nav class="top-nav" id="site-nav" aria-label={t.nav.label}>
       <ul class="top-links">
         {links.map((link) => <li><a href={link.href} aria-current={link.href === here ? "page" : link.covers?.includes(here) ? "true" : undefined} data-close-menu>{link.label}</a></li>)}
       </ul>
       <div class="top-actions">
         <a class="top-lang" href={switchHref} hreflang={switchLang} lang={switchLang} title={t.langSwitch.title} data-lang-switch={switchLang} data-lang-home={switchToHome ? "" : undefined}>{t.langSwitch.label}</a>
-        <EnquiryButton label={t.nav.cta} place="header" class="btn btn-small" data-close-menu />
+        <EnquiryButton label={cta.label} area={cta.area} place="header" class="btn btn-small" data-close-menu />
       </div>
     </nav>
-    <button class="top-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={t.nav.open} data-label-open={t.nav.open} data-label-close={t.nav.close}>
-      <Icon name="menu" />
-    </button>
   </div>
 </header>
 
@@ -55,10 +56,13 @@ const links: { href: string; label: string; covers?: string[] }[] = t.menu?.main
     link.addEventListener("click", update);
   });
 
-  // The mobile menu closes on Escape, on a link click and when the window grows back to the desktop layout
+  // The mobile menu: opening it moves focus to its first link; Escape closes it and returns focus to the
+  // toggle; it also closes on a link click, when focus leaves the header and when the window grows back to the
+  // desktop layout. The toggle precedes the menu in the source, so Tab and Shift+Tab follow the visual order.
   const header = document.querySelector<HTMLElement>("[data-site-header]");
   const toggle = header?.querySelector<HTMLButtonElement>(".top-toggle");
-  if (header && toggle) {
+  const nav = header?.querySelector<HTMLElement>(".top-nav");
+  if (header && toggle && nav) {
     const desktop = window.matchMedia("(min-width: 1080px)");
     const setOpen = (open: boolean) => {
       header.classList.toggle("is-open", open);
@@ -67,10 +71,20 @@ const links: { href: string; label: string; covers?: string[] }[] = t.menu?.main
       toggle.querySelector("path")?.setAttribute("d", open ? PATHS.close : PATHS.menu);
     };
     const isOpen = () => header.classList.contains("is-open");
-    toggle.addEventListener("click", () => setOpen(!isOpen()));
+    toggle.addEventListener("click", () => {
+      const open = !isOpen();
+      setOpen(open);
+      if (open) nav.querySelector<HTMLElement>("a, button")?.focus();
+    });
     header.querySelectorAll("[data-close-menu]").forEach((link) => link.addEventListener("click", () => setOpen(false)));
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && isOpen()) setOpen(false);
+      if (e.key !== "Escape" || !isOpen()) return;
+      setOpen(false);
+      toggle.focus();
+    });
+    header.addEventListener("focusout", (e) => {
+      const next = e.relatedTarget as Node | null;
+      if (isOpen() && next && !header.contains(next)) setOpen(false);
     });
     desktop.addEventListener("change", () => {
       if (desktop.matches) setOpen(false);
