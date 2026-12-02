@@ -8,13 +8,14 @@ const bundle = async (entry) => {
   const out = await build({ entryPoints: [entry], bundle: true, write: false, format: 'esm', platform: 'neutral' });
   return import(`data:text/javascript,${encodeURIComponent(out.outputFiles[0].text)}`);
 };
-const { SECTION_IDS, PAGE_SECTION_IDS, SHARED_SECTION_IDS, UNPAIRED_SECTION_IDS, sectionHashIn } = await bundle('src/i18n/sections.ts');
+const { SECTION_IDS, PAGE_SECTION_IDS, SHARED_SECTION_IDS, UNPAIRED_SECTION_IDS, MOVED_SECTIONS, sectionHashIn } = await bundle('src/i18n/sections.ts');
 const contentPages = { cs: (await bundle('src/site/pages.ts')).pages, en: (await bundle('src/site/pages-en.ts')).pagesEn };
 const sites = { cs: (await bundle('src/site/cs.ts')).cs, en: (await bundle('src/site/en.ts')).en };
 // The sections the home page really has (src/components/site/Home.astro renders exactly these ids)
+const HOME_KEYS = ['paths', 'samples', 'why', 'process', 'roles', 'questions', 'contact'];
 const homeSections = (lang) => {
   const h = sites[lang].home;
-  return [h.gain, h.audience, h.pillars, h.services, h.notDoing, h.work, h.questions, h.process, h.contact].filter(Boolean).map(section => section.id);
+  return HOME_KEYS.map(key => h[key].id);
 };
 
 for (const lang of ['cs', 'en']) {
@@ -26,10 +27,9 @@ for (const lang of ['cs', 'en']) {
     assert.deepEqual([...paired, ...unpaired].toSorted(), homeSections(lang).toSorted());
     // Home.astro gives each of them an element
     const template = readFileSync(new URL('../src/components/site/Home.astro', import.meta.url), 'utf8');
-    for (const key of ['audience', 'pillars', 'services', 'notDoing', 'work', 'questions', 'process', 'contact']) assert.match(template, new RegExp(`id=\\{h\\.${key}\\.id\\}`), key);
-    // The section under the hero is a component of its own, given the home page's copy
-    assert.match(template, /<AgentGain t=\{h\.gain\} \/>/);
-    assert.match(readFileSync(new URL('../src/components/site/AgentGain.astro', import.meta.url), 'utf8'), /id=\{t\.id\}/);
+    for (const key of HOME_KEYS) assert.match(template, new RegExp(`id=\\{h\\.${key}\\.id\\}`), key);
+    // The hero's second link leads down to the three entries
+    assert.equal(sites[lang].home.hero.secondary.href, `#${sites[lang].home.paths.id}`);
   });
   test(`${lang}: maps every section from either language, including encoded fragments`, () => {
     for (const pair of SECTION_IDS) for (const source of ['cs', 'en']) {
@@ -54,14 +54,47 @@ for (const lang of ['cs', 'en']) {
     for (const id of UNPAIRED_SECTION_IDS[lang]) assert.equal(sectionHashIn(`#${id}`, lang), `#${id}`);
   });
 }
-// The English page has the section too since it follows the Czech positioning: the fragment is translated
-test('"Pro koho" then "English" leads to the English section, not to /en#pro-koho', () => {
-  const hash = new URL(sites.cs.menu.main[0].href, 'https://www.sivak.ai').hash;
-  assert.equal(hash, '#pro-koho');
-  assert.equal('/en' + sectionHashIn(hash, 'en'), `/en#${sites.en.home.audience.id}`);
-  assert.equal(new URL(sites.en.menu.main[0].href, 'https://www.sivak.ai').hash, `#${sites.en.home.audience.id}`);
-  // The header builds the link exactly this way
+// The home page sections that moved to the AI page and to how we work (December 2026): an old link is sent on
+test('sections that left the home page: an old link in either language goes on to their new place', () => {
+  const ai = sites.cs.services.find(service => service.key === 'ai');
+  const aiEn = sites.en.services.find(service => service.key === 'ai');
+  assert.equal(MOVED_SECTIONS.cs['pro-koho'], '/ai-reseni#pro-koho');
+  assert.equal(MOVED_SECTIONS.cs['who-we-work-for'], '/ai-reseni#pro-koho');
+  assert.equal(MOVED_SECTIONS.en['pro-koho'], '/en/ai-solutions#who-we-work-for');
+  assert.equal(MOVED_SECTIONS.cs['co-nedelame'], '/jak-pracujeme#co-nedelame');
+  for (const lang of ['cs', 'en']) {
+    for (const target of Object.values(MOVED_SECTIONS[lang])) {
+      const [path, id] = target.split('#');
+      // The target section exists on that page
+      const service = sites[lang].services.find(item => item.path === path);
+      const page = Object.values(contentPages[lang]).find(item => item.path === path);
+      const ids = service ? service.blocks.map(block => block.id) : page.sections.map(section => section.id);
+      assert.ok(ids.includes(id), target);
+      // …and is no longer on the home page
+      assert.ok(!homeSections(lang).includes(id), id);
+    }
+  }
+  assert.ok(ai.blocks.some(block => block.id === 'co-agent-udela') && aiEn.blocks.some(block => block.id === 'what-an-agent-does'));
+  // The header builds the language link with sectionHashIn
   assert.match(readFileSync(new URL('../src/components/site/Header.astro', import.meta.url), 'utf8'), /link\.href = base \+ sectionHashIn\(window\.location\.hash, lang\)/);
+});
+
+// The service pages: every section with an id has its twin's id in the other language, in the same place
+test('service pages in both languages: their sections map to their twin, both ways', () => {
+  sites.cs.services.forEach((service, i) => {
+    const twin = sites.en.services[i];
+    const ids = {
+      cs: [service.voices.id, service.offers.id, ...service.blocks.map(block => block.id)],
+      en: [twin.voices.id, twin.offers.id, ...twin.blocks.map(block => block.id)],
+    };
+    assert.equal(ids.cs.length, ids.en.length, service.path);
+    ids.cs.forEach((id, j) => {
+      if (!id) return assert.equal(ids.en[j], undefined, `${service.path}: section ${j} has an id in English only`);
+      const paired = sectionHashIn(`#${id}`, 'en');
+      // Paired, or a section of that page alone whose fragment is dropped
+      if (paired) assert.equal(paired, `#${ids.en[j]}`, `${service.path}: #${id}`);
+    });
+  });
 });
 
 // Regression: /jak-pracujeme#faze then "English" led to /en/how-we-work#faze, an anchor that page does not have
@@ -94,6 +127,9 @@ test('content pages in both languages: every section maps to its twin, both ways
   assert.ok(SHARED_SECTION_IDS.every(id => !all.includes(id)));
   // The sections of a Czech-only page have no twin: the fragment is dropped
   for (const id of ['co-slychame', 'startovni-nabidky', 'kde-mizi-penize', 'softwarova-firma']) assert.equal(sectionHashIn(`#${id}`, 'en'), '');
+  // How we protect your data
+  assert.equal(sectionHashIn('#pristupy', 'en'), '#access');
+  assert.equal(sectionHashIn('#where-data-lives', 'cs'), '#kde-bezi-data');
 });
 
 // Exercise the actual inline homepage script without a browser or network.
@@ -111,7 +147,7 @@ for (const lang of ['cs', 'en']) test(`${lang}: homepage normalizes on load and 
     location.hash = url.slice(url.indexOf('#'));
   } };
   runInNewContext(inline, {
-    sectionIds: SECTION_IDS, lang, location, history,
+    sectionIds: SECTION_IDS, movedSections: MOVED_SECTIONS[lang], lang, location, history,
     document: { getElementById: id => SECTION_IDS.some(pair => pair[lang] === id) || id === 'main' ? { scrollIntoView: () => scrolled.push(id) } : null },
     window: { addEventListener: (event, callback) => { events[event] = callback; } },
   });
@@ -130,4 +166,10 @@ for (const lang of ['cs', 'en']) test(`${lang}: homepage normalizes on load and 
     assert.equal(location.hash, hash);
   }
   assert.equal(replacements.length, SECTION_IDS.length);
+  // A section that moved to another page: the page is replaced (no history entry), the query string kept
+  const replaced = [];
+  location.replace = (url) => replaced.push(url);
+  location.hash = lang === 'cs' ? '#pro-koho' : '#who-we-work-for';
+  events.hashchange();
+  assert.deepEqual(replaced, [lang === 'cs' ? '/ai-reseni?ref=test#pro-koho' : '/en/ai-solutions?ref=test#who-we-work-for']);
 });

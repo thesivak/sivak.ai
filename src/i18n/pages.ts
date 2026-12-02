@@ -8,8 +8,9 @@ export const TWIN_PAGES: Record<Locale, string>[] = [
   { cs: "/ai-reseni", en: "/en/ai-solutions" },
   { cs: "/vyvoj-softwaru", en: "/en/software-development" },
   { cs: "/bezpecnost", en: "/en/security" },
-  // How we work (src/site/pages.ts, pages-en.ts)
+  // How we work and how we protect your data (src/site/pages.ts, pages-en.ts)
   { cs: "/jak-pracujeme", en: "/en/how-we-work" },
+  { cs: "/duvera", en: "/en/trust" },
 ];
 
 // Service pages of the earlier site, each answered with a 308 to the page that replaced it

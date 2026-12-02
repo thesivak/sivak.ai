@@ -5,10 +5,12 @@ import type { Block, Cta, IndexItem, Question, Step } from "./types";
 // The industry pages, the results page and the founder's manifesto exist in Czech only, so the three
 // industries and the starter offers are plain rows here, without links.
 
-/** The site's calls to action. Each opens the enquiry dialog; its label is stored with the enquiry. */
-export const CTA_DIAGNOSTICS: Cta = { label: "Order AI diagnostics", subject: "Order: AI diagnostics" };
-export const CTA_ESTIMATE: Cta = { label: "Free payback estimate", subject: "Free payback estimate" };
-export const CTA_SECURITY: Cta = { label: "Arrange a security review", subject: "Enquiry: security review" };
+/** The site's calls to action. Each opens the enquiry dialog with its area preset; its label is stored with the enquiry. */
+export const CTA_ENQUIRY: Cta = { label: "Send an enquiry", subject: "Enquiry", area: "unsure" };
+export const CTA_DIAGNOSTICS: Cta = { label: "Order AI diagnostics", subject: "Order: AI diagnostics", area: "ai" };
+export const CTA_ESTIMATE: Cta = { label: "Free payback estimate", subject: "Free payback estimate", area: "ai" };
+export const CTA_SOFTWARE: Cta = { label: "Discuss your software project", subject: "Enquiry: custom software", area: "software" };
+export const CTA_SECURITY: Cta = { label: "Arrange a security review", subject: "Enquiry: security review", area: "security" };
 
 export const HOW_WE_WORK_PATH = "/en/how-we-work";
 
@@ -31,7 +33,7 @@ export const LADDER: Step[] = [
   },
   {
     title: "Operation",
-    text: "A monthly fee for operation, monitoring, adjustments and repeated security tests. With guaranteed response times.",
+    text: "A monthly fee for operation, monitoring, adjustments and repeated security tests. What happens when something goes wrong, and whom to call, is set out in the contract.",
   },
 ];
 export const LADDER_LEAD = "Four phases. At the end of each one, you decide whether to continue. No payback, no build.";
@@ -45,7 +47,7 @@ export const NOT_DOING = {
   items: [
     { title: "We don't build without payback", text: "If the estimate doesn't add up, we tell you and the project doesn't start. Better to learn it from one page than after months of work." },
     { title: "We don't leave you with a prototype", text: "A demo that only works in a presentation saves no work. We take the agent into operation and keep looking after it." },
-    { title: "We don't skip security", text: "An agent doesn't reach your data until our security team has tried to misuse it. Not even when you're in a hurry." },
+    { title: "We don't skip security", text: "An agent doesn't reach your data until we have tried to misuse it ourselves. Not even when you're in a hurry." },
     { title: "We don't sell tools instead of results", text: "You don't get a licence or a platform to roll out yourself. You get finished work that can be measured." },
   ],
 } satisfies Block;
@@ -188,10 +190,35 @@ export const Q = {
   },
   who: {
     q: "What kinds of companies do you work with?",
-    a: "Companies of roughly 20 to 500 people, where the owner or management decides and a lot of time is lost to routine work: orders, quotes, invoices, customer support, testing. The industry doesn't decide; how much time routine takes does.",
+    a: "Mid-sized companies where the owner or management decides and a lot of time is lost to routine work: orders, quotes, invoices, customer support, testing. The industry doesn't decide; how much time routine takes does.",
+  },
+  people: {
+    q: "What happens to the people whose work the agent takes over?",
+    a: "They get to do what they have no time for today. The agent takes over the retyping and comparing; people keep the decisions, the customers and the exceptions. The aim is more work done by the same team.",
   },
   noReturn: {
     q: "What if the payback doesn't add up?",
     a: "We tell you and we don't build. No payback, no build: it is better to learn that from a one-page estimate than after six months of work.",
   },
 } satisfies Record<string, Question>;
+
+/** The shared process for all three areas: the home page and /en/how-we-work. */
+export const PROCESS: Step[] = [
+  { title: "First call", text: "We go through what you are dealing with and what costs you the most time, money or risk. We tell you straight away whether and how we can help." },
+  { title: "Scope and deliverables", text: "We agree in writing what the work includes, how we will both know it is done and when you decide on the next step." },
+  { title: "Delivery", text: "For AI and software, in milestones you see as we go. For security, a test within the agreed scope. Before anything goes live, we test it and review its security." },
+  { title: "Handover and operation", text: "We hand over the deliverables and the agreed documentation. If we agree, we keep running and developing the system, or retest after the fixes." },
+];
+
+/** Who is responsible for what on a project: the way we work, not a headcount or a team. The home page and /en/how-we-work. */
+export const ROLES = {
+  id: "who-does-what",
+  title: "Who is responsible for what",
+  lead: "This is how the work on a project is divided, not how many of us there are. Who takes each role on your project, we agree at the start.",
+  items: [
+    { title: "Project lead", text: "Your contact throughout. Keeps track of scope, deadlines and changes, and prepares the decision at the end of each phase." },
+    { title: "Design and development", text: "Designs the solution and its connections to your systems, and builds it. Every code change is reviewed, and a person deploys it." },
+    { title: "Security review", text: "Tests what we have built before it reaches live data. On a standalone review, agrees the scope and explains the findings to management and IT." },
+    { title: "Operation", text: "After launch, monitors, updates and adjusts what we run. What happens when something goes wrong, and whom to call, is agreed up front in the contract." },
+  ],
+};

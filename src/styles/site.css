@@ -411,7 +411,7 @@ html:has(.enq[open]) { overflow: hidden; }
 .enq-field-wide, .enq-field:nth-child(3) { grid-column: 1 / -1; }
 .enq-field label { font-size: 15.5px; font-weight: 600; font-stretch: 92%; }
 .enq-optional { font-weight: 400; color: var(--ink-3); }
-.enq-field input, .enq-field textarea {
+.enq-field input, .enq-field textarea, .enq-field select {
   width: 100%;
   min-height: 48px;
   padding: 11px 12px;
@@ -423,7 +423,8 @@ html:has(.enq[open]) { overflow: hidden; }
   font-size: 17px;
 }
 .enq-field textarea { min-height: 128px; resize: vertical; line-height: 1.5; }
-.enq-field input:focus-visible, .enq-field textarea:focus-visible, .enq-consent input:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.enq-field select { appearance: auto; }
+.enq-field input:focus-visible, .enq-field textarea:focus-visible, .enq-field select:focus-visible, .enq-consent input:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
 .enq [aria-invalid="true"] { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
 .enq-hint { font-size: 14.5px; line-height: 1.45; color: var(--ink-3); }
 .enq-error { font-size: 14.5px; font-weight: 500; line-height: 1.4; color: var(--red); }
@@ -473,6 +474,12 @@ html:has(.enq[open]) { overflow: hidden; }
 .sheet dd { font-weight: 500; }
 /* A finding is the reviewer's page: its frame is drawn in the redline colour */
 .is-security .sheet-body { border-color: var(--red); border-top-width: 4px; }
+/* The home page's three samples (#ukazky) sit in the points grid: the sheet keeps its own type and colours */
+.points .sheet { margin-top: 24px; }
+.points .sheet p { color: inherit; }
+.points .sheet .sheet-title { margin-top: 0; }
+.points .sheet .sheet-severity { color: #fff; }
+.points .sheet + p { margin-top: 18px; }
 
 .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(32px, 4vw, 56px); border-top: 2px solid var(--ink); }
 .compare > div { padding: 24px clamp(20px, 3vw, 40px) 8px 0; }

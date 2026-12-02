@@ -1,8 +1,9 @@
-import { MIREK_LINKEDIN_URL } from "../lib/site";
+import { MIREK_LINKEDIN_URL, PRIVACY_POLICY_URL } from "../lib/site";
 import {
   CASE,
   CONTROL,
   CTA_DIAGNOSTICS,
+  CTA_ENQUIRY,
   CTA_ESTIMATE,
   CTA_SECURITY,
   DEPLOYMENT,
@@ -12,15 +13,17 @@ import {
   NOT_DOING,
   NOT_DOING_ID,
   OFFERS,
+  PROCESS,
   Q,
+  ROLES,
   STARTERS,
 } from "./cs-offer";
 import type { Page, Section } from "./types";
 
-// České stránky mimo tři služby: tři oborové stránky (výroba, softwarové firmy, obchod), jak pracujeme,
-// výsledky a manifest zakladatele. Pozicování je podle problému (rutinní práce), obory jsou jen vstupy.
-// Jen česky (src/i18n/pages.ts → CZECH_ONLY_PAGES), kromě /jak-pracujeme, které má anglickou verzi
-// v pages-en.ts. Pravidla obsahu jako v cs.ts: žádná jména klientů, žádná vymyšlená čísla ani certifikace
+// České stránky mimo tři služby: tři oborové stránky (výroba, softwarové firmy, obchod; patří k AI řešením),
+// jak pracujeme, výsledky, manifest zakladatele a jak chráníme vaše data. Pozicování je podle problému,
+// obory jsou jen vstupy. Jen česky (src/i18n/pages.ts → CZECH_ONLY_PAGES), kromě /jak-pracujeme a /duvera,
+// které mají anglickou verzi v pages-en.ts. Pravidla obsahu jako v cs.ts: žádná jména klientů, žádná vymyšlená čísla ani certifikace
 // a žádný zástupný text: co nemáme doložené, na stránce není (tests/site.test.mjs).
 // Pevné mezery za jednopísmennými předložkami doplní web sám (src/lib/czech.ts).
 const BOTH = [CTA_DIAGNOSTICS, CTA_ESTIMATE];
@@ -56,6 +59,7 @@ const voices = (who: string, items: string[]): Section => ({
 export const pages = {
   manufacturing: {
     path: "/ai-pro-vyrobni-firmy",
+    area: "ai",
     name: "AI pro výrobní firmy",
     metadata: {
       title: "AI pro výrobní firmy: agenti přímo ve vašem ERP | sivak.ai",
@@ -109,7 +113,7 @@ export const pages = {
         id: "pro-koho",
         title: "Pro koho pracujeme",
         text: [
-          "Pro výrobní a výrobně-obchodní firmy zhruba s 20 až 500 lidmi, kde rozhoduje majitel nebo vedení.",
+          "Pro středně velké výrobní a výrobně-obchodní firmy, kde rozhoduje majitel nebo vedení.",
           "Pro firmy, které jedou na ERP jako Helios, K2, ABRA, Money nebo SAP Business One a hodně práce dělají v e-mailu, PDF a Excelu.",
           "Nebavíme se s vámi o modelech a technologiích. Bavíme se o tom, kolik práce a peněz ušetříte a kdy se investice vrátí. Proto s námi obvykle jedná majitel nebo generální, finanční či provozní ředitel.",
         ],
@@ -141,6 +145,7 @@ export const pages = {
 
   software: {
     path: "/ai-pro-softwarove-firmy",
+    area: "ai",
     name: "AI pro softwarové firmy",
     metadata: {
       title: "AI agenti pro softwarové a SaaS firmy | sivak.ai",
@@ -203,7 +208,7 @@ export const pages = {
         id: "pro-koho",
         title: "Pro koho pracujeme",
         text: [
-          "Pro softwarové a SaaS firmy zhruba s 20 až 500 lidmi, kde rozhoduje majitel nebo vedení.",
+          "Pro středně velké softwarové a SaaS firmy, kde rozhoduje majitel nebo vedení.",
           "Pro firmy, které vyvíjejí a provozují vlastní aplikaci, mají zákaznickou podporu a vydávají často. Agenti pracují vedle vašich lidí z podpory, testování a vývoje, ne místo nich.",
           "Nebavíme se s vámi o modelech. Bavíme se o tom, kolik času vašim lidem ušetříme a kdy se investice vrátí.",
         ],
@@ -245,6 +250,7 @@ export const pages = {
 
   commerce: {
     path: "/ai-pro-obchod-a-eshopy",
+    area: "ai",
     name: "AI pro obchod a e-shopy",
     metadata: {
       title: "AI agenti pro obchodní firmy a e-shopy | sivak.ai",
@@ -298,7 +304,7 @@ export const pages = {
         id: "pro-koho",
         title: "Pro koho pracujeme",
         text: [
-          "Pro obchodní firmy, velkoobchody a e-shopy zhruba s 20 až 500 lidmi, kde rozhoduje majitel nebo vedení.",
+          "Pro středně velké obchodní firmy, velkoobchody a e-shopy, kde rozhoduje majitel nebo vedení.",
           "Pro firmy, kde objednávky, produkty a dotazy zákazníků procházejí e-mailem, tabulkami a několika systémy, které spolu nemluví.",
           "Nebavíme se s vámi o modelech a technologiích. Bavíme se o tom, kolik práce a peněz ušetříte a kdy se investice vrátí.",
         ],
@@ -339,12 +345,12 @@ export const pages = {
     path: "/jak-pracujeme",
     name: "Jak pracujeme",
     metadata: {
-      title: "Jak pracujeme: od odhadu návratnosti k provozu | sivak.ai",
+      title: "Jak pracujeme: AI, vývoj softwaru i bezpečnost | sivak.ai",
       description:
-        "Odhad návratnosti zdarma, AI diagnostika za pevnou cenu, pilot na jednom procesu a provoz s garantovanými reakčními dobami. Bez návratnosti nestavíme.",
+        "Jak u nás probíhá zakázka: úvodní hovor, písemný rozsah, dodávka po milnících a předání. U AI navíc metoda Návratnost napřed: bez návratnosti nestavíme.",
     },
-    title: "Bez návratnosti nestavíme",
-    lead: `Naše metoda se jmenuje ${METHOD}. Má čtyři fáze, každá má pevný rozsah a jasný výstup a na konci každé se rozhodujete vy, jestli pokračovat.`,
+    title: "Postup, který znáte předem",
+    lead: `Ať jde o AI agenta, software na míru, nebo bezpečnostní prověrku: rozsah a výstupy dohodneme písemně a na konci každé fáze rozhodujete vy. U AI agentů postupujeme podle metody ${METHOD}.`,
     sheet: {
       caption: "Ukázka jednostránkového odhadu návratnosti",
       title: "Proces: příjem objednávek z e-mailu",
@@ -357,13 +363,21 @@ export const pages = {
         ["Doporučení", "Pokračovat AI diagnostikou"],
       ],
     },
-    cta: [CTA_ESTIMATE, CTA_DIAGNOSTICS],
+    cta: [CTA_ENQUIRY, CTA_ESTIMATE],
     sections: [
+      {
+        kind: "steps",
+        id: "spolecny-postup",
+        title: "Společný postup pro všechny tři oblasti",
+        lead: "Stejný rámec pro AI, vývoj softwaru i bezpečnost. Na konci každého kroku rozhodujete vy, jestli pokračovat.",
+        items: PROCESS,
+      },
+      { kind: "points", ...ROLES },
       {
         kind: "index",
         id: "faze",
-        title: `Metoda ${METHOD}: čtyři fáze, po každé rozhodujete vy`,
-        lead: "Tak říkáme postupu, kterým vedeme každý projekt: nejdřív číslo, potom stavba. Začínáme zdarma a malým krokem. K další fázi se zavazujete, až když ta předchozí ukázala, že to dává smysl.",
+        title: `U AI agentů: metoda ${METHOD}`,
+        lead: "Tak říkáme postupu, kterým vedeme každý AI projekt: nejdřív číslo, potom stavba. Začínáme zdarma a malým krokem. K další fázi se zavazujete, až když ta předchozí ukázala, že to dává smysl.",
         items: [
           {
             title: "0 · Odhad návratnosti",
@@ -382,8 +396,8 @@ export const pages = {
           },
           {
             title: "3 · Provoz",
-            text: "Agenta provozujeme, hlídáme a upravujeme, když se váš proces změní. Platíte měsíční poplatek a reakční doby máte garantované ve smlouvě. Když se osvědčí, rozhodnete, jakou práci převezme dál.",
-            points: ["Provoz a monitoring", "Úpravy", "Opakované bezpečnostní testy", "Garantované reakční doby"],
+            text: "Agenta provozujeme, hlídáme a upravujeme, když se váš proces změní. Platíte měsíční poplatek; postup při chybě a kontakty domluvíme ve smlouvě. Když se osvědčí, rozhodnete, jakou práci převezme dál.",
+            points: ["Provoz a monitoring", "Úpravy", "Opakované bezpečnostní testy"],
           },
         ],
       },
@@ -395,19 +409,29 @@ export const pages = {
           { title: "Bez návratnosti nestavíme", text: "Návratnost spočítáme dřív, než začneme. Když nevychází, řekneme vám to a nestavíme." },
           { title: "Pevná cena předem", text: "Diagnostika i pilot mají pevnou cenu a rozsah. Víte, co dostanete a kolik zaplatíte." },
           { title: "Agent připraví, člověk rozhodne", text: "Důležité kroky schvaluje váš člověk. Každá akce agenta je zaznamenaná." },
-          { title: "Stavíme i útočíme", text: "Co postavíme, otestuje náš bezpečnostní tým dřív, než to pustíme k vašim datům." },
+          { title: "Stavíme i útočíme", text: "Co postavíme, bezpečnostně prověříme dřív, než to pustíme k vašim datům." },
         ],
       },
       { ...NOT_DOING, id: NOT_DOING_ID },
       {
-        kind: "prose",
+        kind: "index",
         id: "bezpecnostni-proverka",
-        title: "Druhé vstupní dveře: bezpečnostní prověrka",
-        text: [
-          "Někdy firmu víc než rutina trápí riziko: co všechno je vidět z internetu, kdo má přístup do firemních systémů a co by se stalo, kdyby provoz týden stál.",
-          "Pak začínáme bezpečnostní prověrkou. Zjistíme, kam by se útočník dostal, a nálezy předáme vedení podle dopadu na provoz. Na AI agenty se dostane potom, na bezpečnějším základu.",
+        title: "U vývoje softwaru a bezpečnostní prověrky",
+        lead: "Stejný rámec, jiné kroky. Podrobný postup najdete na stránce každé oblasti.",
+        items: [
+          {
+            title: "Vývoj softwaru na míru",
+            href: "/vyvoj-softwaru",
+            text: "Od písemného zadání přes klikací prototyp a milníky po provoz. Na konci každého milníku vidíte fungující část systému a rozhodujete, jestli pokračovat.",
+            points: ["Zadání", "Prototyp a plán milníků", "Vývoj po milnících", "Provoz a rozvoj"],
+          },
+          {
+            title: "Bezpečnostní prověrka",
+            href: "/bezpecnost",
+            text: "Úvodní rozhovor, písemný rozsah se souhlasem vedení, test bez narušení provozu, zpráva pro vedení i IT a po opravě opakovaný test.",
+            points: ["Rozsah a písemný souhlas", "Test", "Zpráva podle dopadu na provoz", "Opakovaný test po opravě"],
+          },
         ],
-        link: { href: "/bezpecnost", label: "Bezpečnost a bezpečnostní prověrka" },
       },
       {
         kind: "questions",
@@ -436,14 +460,15 @@ export const pages = {
       },
     ],
     contact: {
-      title: "Začněte odhadem návratnosti",
-      lead: "Je zdarma a k ničemu vás nezavazuje: 45minutový hovor a jednostránkový odhad. Pokud už víte, který proces chcete řešit, objednejte rovnou AI diagnostiku.",
-      cta: [CTA_ESTIMATE, CTA_DIAGNOSTICS],
+      title: "Začněte úvodním hovorem",
+      lead: "Napište nám, co řešíte. U AI můžete začít rovnou odhadem návratnosti: je zdarma a k ničemu vás nezavazuje.",
+      cta: [CTA_ENQUIRY, CTA_ESTIMATE],
     },
   },
 
   results: {
     path: "/vysledky",
+    area: "ai",
     name: "Výsledky",
     metadata: {
       title: "Výsledky: AI agenti v provozu | sivak.ai",
@@ -500,7 +525,7 @@ export const pages = {
     },
     title: "Firmy nepotřebují další systém. Potřebují, aby práce ubylo.",
     lead: "Proč sivak.ai dělá to, co dělá, a čeho se držíme. Krátký manifest zakladatele. Píše Mirek Sivák.",
-    cta: [CTA_ESTIMATE],
+    cta: [CTA_ENQUIRY],
     sections: [
       {
         kind: "prose",
@@ -530,7 +555,7 @@ export const pages = {
         title: "Co postavíme, to sami napadneme",
         text: [
           "Agent má přístup do vašich systémů a k vašim datům. Kdo ho nasadí bez bezpečnostních testů, otevírá do firmy nové dveře.",
-          "Proto mám v jednom týmu lidi, kteří agenty stavějí, i lidi, kteří systémy napadají. Slabá místa hledáme dřív, než je najde někdo jiný.",
+          "Proto každý agent před nasazením projde bezpečnostní prověrkou: zkusíme ho zneužít stejně, jako by to zkusil útočník. Slabá místa hledáme dřív, než je najde někdo jiný.",
         ],
         link: { href: "/bezpecnost", label: "Bezpečnost" },
       },
@@ -579,6 +604,96 @@ export const pages = {
       title: "Napište mi, co vás ve firmě zdržuje",
       lead: "Začneme 45minutovým hovorem a jednostránkovým odhadem návratnosti. Zdarma.",
       cta: [CTA_ESTIMATE, CTA_SECURITY],
+    },
+  },
+
+  trust: {
+    path: "/duvera",
+    name: "Jak chráníme vaše data",
+    metadata: {
+      title: "Jak chráníme vaše data a přístupy | sivak.ai",
+      description:
+        "Jak zacházíme s daty, přístupy a podklady klientů: jen nutná oprávnění, hesla mimo agenty, provoz v cloudu i u vás, bezpečnostní testy jen s písemným souhlasem.",
+    },
+    title: "Jak chráníme vaše data a přístupy",
+    lead: "Pracujeme s vašimi systémy a daty a při bezpečnostních prověrkách i s tím, kde jsou slabá místa. Tady popisujeme, jak s tím zacházíme: odpovědi pro vaše IT a vedení dřív, než nám cokoli svěříte.",
+    sheet: {
+      caption: "Ukázka přehledu přístupů pro vaše IT",
+      title: "Agent: dotazy zákazníků",
+      rows: [
+        ["E-mail info@", "Čtení, návrh odpovědi"],
+        ["Objednávky a sklad", "Čtení"],
+        ["Odesílá", "Zákaznická podpora"],
+        ["Hesla", "Spravuje systém"],
+        ["Zkouší", "Na kopii dat"],
+        ["Záznam", "Každý krok"],
+      ],
+    },
+    cta: [CTA_ENQUIRY],
+    sections: [
+      {
+        kind: "points",
+        id: "pristupy",
+        title: "Přístupy: jen to, co práce potřebuje",
+        lead: "Platí pro AI agenty i pro software, který pro vás provozujeme.",
+        items: [
+          { title: "Jen nutná oprávnění", text: "Agent i systém dostanou přístup jen k tomu, co ke své práci potřebují. Většinou jen ke čtení." },
+          { title: "Hesla nevidí", text: "Přístupové údaje spravuje systém. Agent je nikdy nedostane do rukou." },
+          { title: "Zkouší na kopii", text: "Nové věci zkoušíme na kopii dat. Ostrý provoz zůstává nedotčený." },
+          { title: "Záznam každého kroku", text: "Každá akce agenta je zaznamenaná. Víte, co udělal, kdy a proč." },
+          { title: "Schvaluje člověk", text: "Důležité kroky, jako zaúčtování faktury nebo odpověď zákazníkovi, potvrzuje váš člověk." },
+          { title: "Prověřeno před spuštěním", text: "Než se agent nebo systém dostane k ostrým datům, pokusíme se ho zneužít sami." },
+        ],
+      },
+      { ...DEPLOYMENT, id: "kde-bezi-data", title: "Kde běží data a systémy" },
+      {
+        kind: "points",
+        id: "bezpecnostni-testy",
+        title: "Bezpečnostní testy a nálezy",
+        items: [
+          { title: "Rozsah a souhlas předem", text: "Testujeme jen to, co je písemně dohodnuté, s písemným souhlasem vedení." },
+          { title: "Bez narušení provozu", text: "Časová okna, hranice testu a kontaktní osoby pro případ nouze dohodneme dopředu." },
+          { title: "Nálezy důvěrně", text: "Výsledky sdílíme jen s lidmi, které určíte." },
+          { title: "Lidé jen s výslovným souhlasem", text: "Simulovaný phishing nebo hlasový deepfake děláme jen s výslovným písemným souhlasem vedení." },
+        ],
+      },
+      {
+        kind: "points",
+        id: "podklady",
+        title: "Smlouvy a podklady",
+        items: [
+          { title: "Mlčenlivost", text: "Pokud potřebujete dohodu o mlčenlivosti, podepíšeme ji dřív, než nám pošlete první podklady." },
+          { title: "Osobní údaje", text: "Pokud při zakázce zpracováváme osobní údaje vašich zákazníků nebo zaměstnanců, uzavřeme s vámi smlouvu o zpracování osobních údajů." },
+          { title: "Hesla a citlivé podklady", text: "Neposílejte je poptávkovým formulářem ani běžným e-mailem. Bezpečný způsob předání domluvíme na začátku zakázky." },
+          { title: "Po skončení zakázky", text: "Co se stane s předanými podklady a přístupy, dohodneme ve smlouvě: vrátíme je, nebo smažeme." },
+        ],
+      },
+      {
+        kind: "prose",
+        id: "poptavkovy-formular",
+        title: "Co se děje s poptávkou z webu",
+        text: [
+          "Poptávku z formuláře uložíme a e-mailem ji dostanou lidé, kteří ji vyřizují. V databázi formuláře ji uchováváme 24 měsíců, potom ji automaticky smažeme.",
+          "Vaši IP adresu neukládáme, jen její jednosměrný otisk pro ochranu formuláře před spamem. Měření návštěvnosti běží jen s vaším souhlasem v liště cookies.",
+        ],
+        link: { href: PRIVACY_POLICY_URL, label: "Zásady zpracování osobních údajů" },
+      },
+      {
+        kind: "questions",
+        id: "otazky",
+        title: "Na co se ptá IT, než začneme",
+        items: [
+          { q: "Mohou data zůstat jen u nás ve firmě?", a: "Ano. Agenty i AI modely nasadíme na váš server; fungují i bez přístupu k internetu. Data pak firmu neopustí." },
+          { q: "Můžeme agentovi přístup kdykoli odebrat?", a: "Ano. Přístupy agent dostává od vás a vy je můžete kdykoli odebrat." },
+          { q: "Kdo uvidí výsledky bezpečnostního testu?", a: "Jen lidé, které určíte. Zprávu předáváme důvěrně." },
+          { q: "Testujete i systémy, které provozuje jiný dodavatel?", a: "Ano, v dohodnutém rozsahu a se souhlasem toho, komu systém patří. Nálezy předáme vašemu IT i dodavateli." },
+        ],
+      },
+    ],
+    contact: {
+      title: "Potřebuje vaše IT vědět víc?",
+      lead: "Napište nám, na co se chce vaše IT nebo vedení zeptat. Odpovíme a případně domluvíme schůzku i s vaším IT.",
+      cta: [CTA_ENQUIRY],
     },
   },
 } satisfies Record<string, Page>;

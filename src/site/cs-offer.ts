@@ -3,10 +3,13 @@ import type { Block, Cta, IndexItem, Question, Step } from "./types";
 // Nabídka sivak.ai: to, co se opakuje na více českých stránkách (cs.ts, pages.ts), je tady
 // jednou, aby si web neodporoval. Web neuvádí žádné ceny: klient je dostane v nabídce.
 
-/** Dvě výzvy k akci celého webu. Otevírají poptávkový dialog (EnquiryButton.astro); text tlačítka se uloží s poptávkou. */
-export const CTA_DIAGNOSTICS: Cta = { label: "Objednat AI diagnostiku", subject: "Objednávka: AI diagnostika" };
-export const CTA_ESTIMATE: Cta = { label: "Odhad návratnosti zdarma", subject: "Odhad návratnosti zdarma" };
-export const CTA_SECURITY: Cta = { label: "Domluvit bezpečnostní prověrku", subject: "Poptávka: bezpečnostní prověrka" };
+/** Výzvy k akci. Všechny otevírají poptávkový dialog (EnquiryButton.astro) s předvolenou oblastí (`area`);
+    text tlačítka se uloží s poptávkou. */
+export const CTA_ENQUIRY: Cta = { label: "Nezávazná poptávka", subject: "Poptávka", area: "unsure" };
+export const CTA_DIAGNOSTICS: Cta = { label: "Objednat AI diagnostiku", subject: "Objednávka: AI diagnostika", area: "ai" };
+export const CTA_ESTIMATE: Cta = { label: "Odhad návratnosti zdarma", subject: "Odhad návratnosti zdarma", area: "ai" };
+export const CTA_SOFTWARE: Cta = { label: "Probrat softwarový projekt", subject: "Poptávka: vývoj softwaru", area: "software" };
+export const CTA_SECURITY: Cta = { label: "Domluvit bezpečnostní prověrku", subject: "Poptávka: bezpečnostní prověrka", area: "security" };
 
 /** Název metody pro fáze 0–3; mění se jen tady. */
 export const METHOD = "Návratnost napřed";
@@ -27,7 +30,7 @@ export const LADDER: Step[] = [
   },
   {
     title: "Provoz",
-    text: "Měsíční poplatek za provoz, monitoring, úpravy a opakované bezpečnostní testy. S garantovanými reakčními dobami.",
+    text: "Měsíční poplatek za provoz, monitoring, úpravy a opakované bezpečnostní testy. Postup při chybě a kontakty domluvíme ve smlouvě.",
   },
 ];
 
@@ -40,7 +43,7 @@ export const NOT_DOING = {
   items: [
     { title: "Nestavíme bez návratnosti", text: "Když odhad nevyjde, řekneme vám to a projekt nezačneme. Je lepší to vědět z jedné stránky než po měsících práce." },
     { title: "Nenecháme vás s prototypem", text: "Ukázka, která funguje jen na prezentaci, žádnou práci neušetří. Agenta dovedeme do provozu a staráme se o něj dál." },
-    { title: "Nepřeskakujeme bezpečnost", text: "Agent se k vašim datům nedostane, dokud se ho náš bezpečnostní tým nepokusí zneužít. Ani když spěcháte." },
+    { title: "Nepřeskakujeme bezpečnost", text: "Agent se k vašim datům nedostane, dokud se ho nepokusíme zneužít sami. Ani když spěcháte." },
     { title: "Neprodáváme nástroje místo výsledku", text: "Nedostanete licenci ani platformu, kterou si máte zavést sami. Dostanete odvedenou práci, která se dá změřit." },
   ],
 } satisfies Block;
@@ -222,7 +225,7 @@ export const Q = {
   },
   who: {
     q: "Pro jaké firmy pracujete?",
-    a: "Pro firmy zhruba s 20 až 500 lidmi, kde rozhoduje majitel nebo vedení a kde se hodně času ztrácí v rutinní práci: objednávky, nabídky, faktury, zákaznická podpora, testování. Obor nerozhoduje; rozhoduje, kolik času rutina zabírá.",
+    a: "Pro středně velké firmy, kde rozhoduje majitel nebo vedení a kde se hodně času ztrácí v rutinní práci: objednávky, nabídky, faktury, zákaznická podpora, testování. Obor nerozhoduje; rozhoduje, kolik času rutina zabírá.",
   },
   people: {
     q: "Co budou dělat lidé, kterým agent práci vezme?",
@@ -233,3 +236,24 @@ export const Q = {
     a: "Řekneme vám to a nestavíme. Bez návratnosti nestavíme: je lepší to zjistit z jednostránkového odhadu než po půl roce práce.",
   },
 } satisfies Record<string, Question>;
+
+/** Společný postup pro všechny tři oblasti: úvodní stránka a /jak-pracujeme. */
+export const PROCESS: Step[] = [
+  { title: "Úvodní hovor", text: "Projdeme, co řešíte a co vás stojí nejvíc času, peněz nebo rizika. Řekneme vám rovnou, jestli a jak můžeme pomoct." },
+  { title: "Rozsah a výstupy", text: "Písemně dohodneme, co je součástí zakázky, jak poznáme hotovou práci a kdy se rozhodujete o dalším kroku." },
+  { title: "Dodávka", text: "U AI a softwaru po milnících, které průběžně vidíte. U bezpečnosti test v dohodnutém rozsahu. Než cokoli nasadíme, otestujeme a prověříme to." },
+  { title: "Předání a provoz", text: "Předáme výstupy a dohodnutou dokumentaci. Pokud se dohodneme, systém dál provozujeme a rozvíjíme, nebo po opravách zopakujeme test." },
+];
+
+/** Kdo za co na zakázce odpovídá: popis postupu, ne počet ani složení týmu. Úvodní stránka a /jak-pracujeme. */
+export const ROLES = {
+  id: "kdo-za-co",
+  title: "Kdo za co na zakázce odpovídá",
+  lead: "Popisujeme, jak je práce na zakázce rozdělená, ne kolik nás je. Kdo jednotlivé role u vaší zakázky zastává, domluvíme na začátku spolupráce.",
+  items: [
+    { title: "Vedení zakázky", text: "Je vaším kontaktem po celou dobu. Hlídá rozsah, termíny a změny zadání a připraví rozhodnutí na konci každé fáze." },
+    { title: "Návrh a vývoj", text: "Navrhuje řešení a napojení na vaše systémy a staví ho. Každá změna v kódu projde kontrolou a nasazuje ji člověk." },
+    { title: "Bezpečnostní kontrola", text: "Prověřuje, co jsme postavili, dřív než se to dostane k ostrým datům. U samostatných prověrek dohaduje rozsah a vysvětluje nálezy vedení i IT." },
+    { title: "Provoz", text: "Po spuštění hlídá, aktualizuje a upravuje, co provozujeme. Postup při chybě a kontakty domluvíme předem ve smlouvě." },
+  ],
+};
