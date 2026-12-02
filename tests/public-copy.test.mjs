@@ -51,7 +51,10 @@ const FORBIDDEN = [
 ];
 // Price terms without an amount: free, fixed price, deductions, fees. "ceny" / "price list" of a client's
 // own business (an invoice's prices, a supplier's price list) are not ours and stay allowed.
-FORBIDDEN.push([/zdarma|bezplatn|pevn\p{L}* cen|(?<!\p{L})cen(?:a|u|ou)(?!\p{L})|odečt|odečí|odpoč|poplat|(?<!\p{L})placen|kolik (?:to )?stoj|\bfree\b|fixed[- ]price|\bfees?\b|deduct|how much does|\bpricing\b|\bprice (?:of|you)\b/iu, "price terms (free, fixed price, deductions, fees)"]);
+FORBIDDEN.push([/zdarma|bezplatn|pevn\p{L}* cen|(?<!\p{L})cen(?:a|u|ou)(?!\p{L})|odečt|odečí|odpoč|poplat|(?<!\p{L})placen|\bfree\b|fixed[- ]price|\bfees?\b|deduct|\bpricing\b|\bprice (?:of|you)\b/iu, "price terms (free, fixed price, deductions, fees)"]);
+// "Kolik to stojí?" / "How much does it cost?" stays as a question; its answer names no price, no price term
+// Case studies: the site shows illustrative scenarios, never a "case study"
+FORBIDDEN.push([/případov\p{L}* studi|case stud/iu, "case studies"]);
 // Promises the work cannot guarantee
 FORBIDDEN.push([/nenaruš|bez narušení|no disruption|without disrupting|doesn't disrupt|ručíme|stand behind|dřív než (?:skutečný )?útočník|before (?:a real )?attacker does|nikdo nezneuž|no one can (?:misuse|exploit)|nikdy neopust|neopustí (?:firmu|síť|vaši)|firmu neopustí|never leaves?|hledáme dřív, než je najde/iu, "absolute promises (no disruption, we stand behind, before an attacker does)"]);
 // Every amount of money, e.g. "80 000 Kč" or "€ 500"
@@ -70,10 +73,12 @@ test("former projects and years of experience: only in the founder section on /o
   for (const name of ["Zapfloor", "Phrase", "Manboxeo"]) assert.ok(text.includes(name), name);
 });
 
-test("the contact cards: Mirek Sivák as Zakladatel / Founder and Matouš Čep, no one else", () => {
+test("the contact cards: Mirek Sivák by name alone and Matouš Čep, no one else", () => {
   assert.deepEqual(PEOPLE.map((person) => person.name), ["Mirek Sivák", "Matouš Čep"]);
-  assert.deepEqual(PEOPLE[0].role, { cs: "Zakladatel", en: "Founder" });
-  assert.deepEqual(PEOPLE[1].role, { cs: "Key account manager", en: "Key account manager" });
+  assert.equal(PEOPLE[0].role, undefined);
+  assert.deepEqual(PEOPLE[1].role, { cs: "obchodní kontakt", en: "Key account manager" });
+  // The card shows a role only when there is one
+  assert.match(read("src/components/site/ContactBlock.astro"), /\{person\.role && <p class="people-role">\{person\.role\[lang\]\}<\/p>\}/u);
   for (const person of PEOPLE) assert.doesNotMatch(JSON.stringify(person), /Founder\s*&\s*CEO|\bCEO\b/u);
   // Spelled exactly so wherever the copy names him
   assert.doesNotMatch(everything, /Mirek Sivak\b|Miroslav/u);

@@ -88,7 +88,7 @@ test("the dialog's area field: the three services and \"not sure yet\", preset b
   assert.match(dialog, /<label for="enq-area">\{TEXT\.area\}<\/label>/);
   // Optional: the dialog never blocks an enquiry on it
   assert.doesNotMatch(dialog, /<select[^>]*required/);
-  assert.deepEqual(AREA_LABELS.cs, { ai: "AI řešení", software: "Vývoj softwaru", security: "Kyberbezpečnost", unsure: "Zatím nevím" });
+  assert.deepEqual(AREA_LABELS.cs, { ai: "AI řešení", software: "Software na míru", security: "Bezpečnost", unsure: "Zatím nevím" });
   assert.deepEqual(Object.keys(AREA_LABELS.en), [...AREAS]);
   // The script presets it from the button (data-enquiry-area), "unsure" when the button has none
   const script = read("src/components/enquiry-dialog.ts");
@@ -336,7 +336,7 @@ test("API and notification: the chosen area is stored in the source and named in
   assert.equal(res.status, 200);
   assert.equal(DB.rows[0].args[1], "cs:/vyvoj-softwaru?area=software#hero:Probrat softwarový projekt");
   const message = buildMessage(enquiry({ origin: { lang: "cs", page: "/bezpecnost", place: "contact", cta: "Domluvit bezpečnostní prověrku", area: "security" } }), 3, "https://www.sivak.ai");
-  assert.ok(message.text.includes("Oblast: Kyberbezpečnost"), message.text);
+  assert.ok(message.text.includes("Oblast: Bezpečnost"), message.text);
   assert.ok(buildMessage(enquiry(), 4, "https://www.sivak.ai").text.includes("Oblast: –"));
 });
 

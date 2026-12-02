@@ -31,7 +31,7 @@ const [main, ...more] = Astro.props.actions ?? [t.nav.cta];
         PEOPLE.map((person) => (
           <li>
             <h3 class="h3">{person.name}</h3>
-            <p class="people-role">{person.role[lang]}</p>
+            {person.role && <p class="people-role">{person.role[lang]}</p>}
             <ul>
               <li><a href={`mailto:${person.email}`}><span class="sr-only">{t.shared.emailLabel}: </span>{person.email}</a></li>
               {person.phone && <li><a href={telHref(person.phone)}><span class="sr-only">{t.shared.phoneLabel}: </span>{person.phone}</a></li>}

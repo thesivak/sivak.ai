@@ -5,7 +5,6 @@ import {
   CTA_DIAGNOSTICS,
   CTA_ENQUIRY,
   CTA_ESTIMATE,
-  CTA_SECURITY,
   DEPLOYMENT,
   INDUSTRIES,
   LADDER,
@@ -128,6 +127,7 @@ export const pages = {
         items: [
           Q.erp,
           Q.mistake,
+          Q.price,
           Q.noReturn,
           Q.where,
           Q.people,
@@ -137,7 +137,7 @@ export const pages = {
     ],
     contact: {
       title: "Ukažte nám proces, který vás stojí nejvíc",
-      lead: "Začneme odhadem návratnosti: 45minutový hovor a jednostránkový odhad. Když čísla vyjdou, navážeme AI diagnostikou.",
+      lead: "Ukažte nám práci, která vás zdržuje. Probereme proces a navrhneme, jestli má smysl jít dál.",
       cta: BOTH,
     },
   },
@@ -233,6 +233,7 @@ export const pages = {
             a: "Každý test doloží snímky obrazovky a videem. Výsledek je prošlo, neprošlo, nebo nelze ověřit, takže nejasný případ nevydává za úspěch.",
           },
           Q.mistake,
+          Q.price,
           Q.noReturn,
           Q.where,
         ],
@@ -241,7 +242,7 @@ export const pages = {
     ],
     contact: {
       title: "Ukažte nám práci, která vám brzdí vydávání",
-      lead: "Začneme odhadem návratnosti: 45minutový hovor a jednostránkový odhad. Když čísla vyjdou, navážeme AI diagnostikou.",
+      lead: "Ukažte nám práci, která vás zdržuje. Probereme proces a navrhneme, jestli má smysl jít dál.",
       cta: BOTH,
     },
   },
@@ -324,6 +325,7 @@ export const pages = {
             a: "Ne. Agent dotaz prošetří a odpověď připraví. Odesílá ji váš člověk.",
           },
           Q.mistake,
+          Q.price,
           Q.noReturn,
           Q.where,
           Q.people,
@@ -333,7 +335,7 @@ export const pages = {
     ],
     contact: {
       title: "Ukažte nám rutinu, která roste s každou objednávkou",
-      lead: "Začneme odhadem návratnosti: 45minutový hovor a jednostránkový odhad. Když čísla vyjdou, navážeme AI diagnostikou.",
+      lead: "Ukažte nám práci, která vás zdržuje. Probereme proces a navrhneme, jestli má smysl jít dál.",
       cta: BOTH,
     },
   },
@@ -347,7 +349,7 @@ export const pages = {
         "Jak u nás probíhá zakázka: úvodní hovor, písemný rozsah, dodávka po milnících a předání. U AI navíc metoda Návratnost napřed: bez návratnosti nestavíme.",
     },
     title: "Postup, který znáte předem",
-    lead: `Ať jde o AI agenta, software na míru, nebo bezpečnostní prověrku: rozsah a výstupy dohodneme písemně a na konci každé fáze rozhodujete vy. U AI agentů postupujeme podle metody ${METHOD}.`,
+    lead: "Podle zadání jdeme jednou ze tří cest: AI agenti, software na míru, nebo bezpečnostní prověrka. U každé víte, co je výstupem, a na konci kroku se rozhodujete vy, jestli pokračovat.",
     sheet: {
       caption: "Ukázka jednostránkového odhadu návratnosti",
       title: "Proces: příjem objednávek z e-mailu",
@@ -369,11 +371,37 @@ export const pages = {
         lead: "Stejný rámec pro AI, vývoj softwaru i bezpečnost. Na konci každého kroku rozhodujete vy, jestli pokračovat.",
         items: PROCESS,
       },
+      {
+        kind: "index",
+        id: "bezpecnostni-proverka",
+        title: "Tři cesty podle zadání",
+        lead: "U každé víte, co je výstupem. Podrobný postup najdete na stránce každé oblasti.",
+        items: [
+          {
+            title: "AI agenti",
+            href: "/ai-reseni",
+            text: `Postupujeme podle metody ${METHOD}: odhad návratnosti, AI diagnostika, pilot na jednom procesu a provoz. Podrobně níže na této stránce.`,
+            points: ["Odhad návratnosti", "AI diagnostika", "Pilot", "Provoz"],
+          },
+          {
+            title: "Software na míru",
+            href: "/vyvoj-softwaru",
+            text: "Od písemného zadání přes klikací prototyp a milníky po provoz. Na konci každého milníku vidíte fungující část systému a rozhodujete, jestli pokračovat.",
+            points: ["Zadání", "Prototyp a plán milníků", "Vývoj po milnících", "Provoz a rozvoj"],
+          },
+          {
+            title: "Bezpečnostní prověrka",
+            href: "/bezpecnost",
+            text: "Úvodní rozhovor, písemný rozsah se souhlasem vedení, test v dohodnutých časových oknech, zpráva pro vedení i IT a po opravě opakovaný test.",
+            points: ["Rozsah a písemný souhlas", "Test", "Zpráva podle dopadu na provoz", "Opakovaný test po opravě"],
+          },
+        ],
+      },
       { kind: "points", ...ROLES },
       {
         kind: "index",
         id: "faze",
-        title: `U AI agentů: metoda ${METHOD}`,
+        title: `AI agenti: metoda ${METHOD}`,
         lead: "Tak říkáme postupu, kterým vedeme každý AI projekt: nejdřív číslo, potom stavba. Začínáme malým krokem. K další fázi se zavazujete, až když ta předchozí ukázala, že to dává smysl.",
         items: [
           {
@@ -383,8 +411,8 @@ export const pages = {
           },
           {
             title: "1 · AI diagnostika",
-            text: "Dvoudenní workshop s lidmi, kteří proces denně dělají. Rozsah a výstupy znáte předem. Rozhodnete se, jestli chcete pilot.",
-            points: ["Mapa procesu", "Příležitosti seřazené podle návratnosti", "Klikací prototyp na smyšlených datech", "Návrh pilotu s rozsahem"],
+            text: "Dvoudenní společná práce s lidmi, kteří proces denně dělají: mapa procesu, příležitosti seřazené podle návratnosti, klikací prototyp a písemná nabídka dalšího kroku. Rozhodnete se, jestli chcete pilot.",
+            points: ["Mapa procesu", "Příležitosti seřazené podle návratnosti", "Klikací prototyp na smyšlených datech", "Písemná nabídka dalšího kroku"],
           },
           {
             title: "2 · Pilot",
@@ -393,7 +421,7 @@ export const pages = {
           },
           {
             title: "3 · Provoz",
-            text: "Agenta provozujeme, hlídáme a upravujeme, když se váš proces změní. Rozsah provozní podpory, postup při chybě a kontakty domluvíme ve smlouvě. Když se osvědčí, rozhodnete, jakou práci převezme dál.",
+            text: "Agenta provozujeme, hlídáme a upravujeme, když se váš proces změní. Rozsah a podmínky provozu máte písemně. Když se osvědčí, rozhodnete, jakou práci převezme dál.",
             points: ["Provoz a monitoring", "Úpravy", "Opakované bezpečnostní testy"],
           },
         ],
@@ -411,34 +439,19 @@ export const pages = {
       },
       { ...NOT_DOING, id: NOT_DOING_ID },
       {
-        kind: "index",
-        id: "bezpecnostni-proverka",
-        title: "U vývoje softwaru a bezpečnostní prověrky",
-        lead: "Stejný rámec, jiné kroky. Podrobný postup najdete na stránce každé oblasti.",
-        items: [
-          {
-            title: "Vývoj softwaru na míru",
-            href: "/vyvoj-softwaru",
-            text: "Od písemného zadání přes klikací prototyp a milníky po provoz. Na konci každého milníku vidíte fungující část systému a rozhodujete, jestli pokračovat.",
-            points: ["Zadání", "Prototyp a plán milníků", "Vývoj po milnících", "Provoz a rozvoj"],
-          },
-          {
-            title: "Bezpečnostní prověrka",
-            href: "/bezpecnost",
-            text: "Úvodní rozhovor, písemný rozsah se souhlasem vedení, test v dohodnutých časových oknech, zpráva pro vedení i IT a po opravě opakovaný test.",
-            points: ["Rozsah a písemný souhlas", "Test", "Zpráva podle dopadu na provoz", "Opakovaný test po opravě"],
-          },
-        ],
-      },
-      {
         kind: "questions",
         id: "otazky",
         title: "Na co se firmy ptají, než začneme",
         items: [
+          Q.price,
           Q.noReturn,
           {
-            q: "Co si z diagnostiky odnesete?",
-            a: "Mapu procesu, příležitosti seřazené podle návratnosti, prototyp a návrh pilotu s rozsahem. Výstupy jsou vaše, i když s námi dál nepůjdete.",
+            q: "Co dostanu z diagnostiky?",
+            a: "Mapu procesu, příležitosti seřazené podle návratnosti, klikací prototyp a písemnou nabídku dalšího kroku. Výstupy jsou vaše, i když s námi dál nepůjdete.",
+          },
+          {
+            q: "Jak vypadá pilot a provoz?",
+            a: "Pilot je jeden proces, orientačně 4–8 týdnů podle zadání a dostupnosti podkladů; výsledek měříme proti výchozímu stavu. Provoz zahrnuje monitoring, úpravy a opakované bezpečnostní testy a jeho rozsah a podmínky máte písemně.",
           },
           {
             q: "Co když se pilot neosvědčí?",
@@ -454,7 +467,7 @@ export const pages = {
     ],
     contact: {
       title: "Začněte úvodním hovorem",
-      lead: "Napište nám, co řešíte. U AI můžete začít rovnou odhadem návratnosti: 45minutovým hovorem a jednostránkovým odhadem.",
+      lead: "Napište nám, co potřebujete. Společně vybereme, jestli začít odhadem procesu, zadáním softwaru, nebo bezpečnostní prověrkou.",
       cta: [CTA_ENQUIRY, CTA_ESTIMATE],
     },
   },
@@ -464,12 +477,12 @@ export const pages = {
     area: "ai",
     name: "Výsledky",
     metadata: {
-      title: "Výsledky: jak měříme práci AI agentů | sivak.ai",
+      title: "Jak měříme výsledek | sivak.ai",
       description:
-        "Jak u AI agentů měříme výsledek proti výchozímu stavu: odvedená práce, ušetřený čas a záznam každého kroku. S ilustračním scénářem pro softwarovou firmu.",
+        "Co AI agenti dělají, jak jsou nastavení a jak jejich práci měříme proti výchozímu stavu: odvedená práce, ušetřený čas a záznam každého kroku.",
     },
     title: "Výsledek měříme proti výchozímu stavu",
-    lead: "Jak u AI agentů měříme odvedenou práci a jak může vypadat tým agentů v softwarové firmě. Scénář je ilustrační, ne popis konkrétní zakázky.",
+    lead: "Co agenti dělají, jak jsou nastavení a jak jejich práci měříme. Scénář níže je ilustrační a klienty nejmenujeme.",
     cta: [CTA_ESTIMATE, CTA_DIAGNOSTICS],
     sections: [
       {
@@ -510,9 +523,9 @@ export const pages = {
 
   about: {
     path: "/o-nas",
-    name: "Proč sivak.ai",
+    name: "O nás",
     metadata: {
-      title: "Proč sivak.ai: manifest zakladatele | sivak.ai",
+      title: "O nás | sivak.ai",
       description:
         "Proč sivak.ai prodává výsledek, a ne technologii. Krátký manifest, který píše zakladatel Mirek Sivák: návratnost předem a rozhoduje člověk.",
     },
@@ -594,9 +607,9 @@ export const pages = {
       },
     ],
     contact: {
-      title: "Napište mi, co vás ve firmě zdržuje",
-      lead: "Začneme 45minutovým hovorem a jednostránkovým odhadem návratnosti.",
-      cta: [CTA_ESTIMATE, CTA_SECURITY],
+      title: "Napište nám, co vás ve firmě zdržuje",
+      lead: "Probereme, která z našich tří oblastí je pro vás správný začátek.",
+      cta: [CTA_ENQUIRY],
     },
   },
 

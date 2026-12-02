@@ -103,7 +103,10 @@ for (const path of REMOVED) {
 const REMOVED_RE = /školen|skolen|školic|\btrainings?\b|"Course"/i;
 for (const file of builtHtml) {
   const raw = readFileSync(`${dist}/${file}`, "utf8");
-  ok(!REMOVED_RE.test(raw) && REMOVED.every((path) => !raw.includes(`"${path}`)), `${file}: no link to a removed page, no mention of it`);
+  // The privacy policy keeps its one sentence about data from the former training form (Mirek decides when it
+  // goes); no other mention of the offer anywhere
+  const text = file === "ochrana-osobnich-udaju.html" ? raw.replace(/U[\s\u00a0]poptávek odeslaných dříve formulářem ke školení, který jsme z[\s\u00a0]webu odstranili,/, "") : raw;
+  ok(!REMOVED_RE.test(text) && REMOVED.every((path) => !raw.includes(`"${path}`)), `${file}: no link to a removed page, no mention of it`);
 }
 ok(!existsSync(`${dist}/og/ai-skoleni.png`) && !existsSync(`${dist}/og/en-ai-training.png`), "the removed pages' share images are gone");
 
@@ -255,7 +258,9 @@ const FORBIDDEN = [
   [/středně velk|středních firem|mid-sized|medium-sized|vaší velikosti|your size/iu, "the size of the companies we work for"],
   [/\d[\d\s\u00a0.,]*(?:Kč|CZK|EUR)\b|€\s*\d/u, "prices"],
   // Price terms without an amount: free, fixed price, deductions, fees (the client gets them in the proposal)
-  [/zdarma|bezplatn|pevn\p{L}* cen|(?<!\p{L})cen(?:a|u|ou)(?!\p{L})|odečt|odečí|odpoč|poplat|(?<!\p{L})placen|kolik (?:to )?stoj|\bfree\b|fixed[- ]price|\bfees?\b|deduct|how much does|\bpricing\b|\bprice (?:of|you)\b/iu, "price terms"],
+  [/zdarma|bezplatn|pevn\p{L}* cen|(?<!\p{L})cen(?:a|u|ou)(?!\p{L})|odečt|odečí|odpoč|poplat|(?<!\p{L})placen|\bfree\b|fixed[- ]price|\bfees?\b|deduct|\bpricing\b|\bprice (?:of|you)\b/iu, "price terms"],
+  // Case studies: the site shows illustrative scenarios
+  [/případov\p{L}* studi|case stud/iu, "case studies"],
   // Promises the work cannot guarantee: no disruption, "we stand behind", "before an attacker does"
   [/nenaruš|bez narušení|no disruption|without disrupting|doesn't disrupt|ručíme|stand behind|dřív než (?:skutečný )?útočník|before (?:a real )?attacker does|nikdo nezneuž|no one can (?:misuse|exploit)|nikdy neopust|neopustí (?:firmu|síť|vaši)|firmu neopustí|never leaves?|hledáme dřív, než je najde/iu, "absolute promises"],
 ];

@@ -6,10 +6,10 @@ import type { Block, Cta, IndexItem, Question, Step } from "./types";
 
 /** Výzvy k akci. Všechny otevírají poptávkový dialog (EnquiryButton.astro) s předvolenou oblastí (`area`);
     text tlačítka se uloží s poptávkou. */
-export const CTA_ENQUIRY: Cta = { label: "Nezávazná poptávka", area: "unsure" };
+export const CTA_ENQUIRY: Cta = { label: "Napsat nám", area: "unsure" };
 export const CTA_DIAGNOSTICS: Cta = { label: "Objednat AI diagnostiku", area: "ai" };
 export const CTA_ESTIMATE: Cta = { label: "Domluvit odhad návratnosti", area: "ai" };
-export const CTA_SOFTWARE: Cta = { label: "Probrat softwarový projekt", area: "software" };
+export const CTA_SOFTWARE: Cta = { label: "Domluvit schůzku", area: "software" };
 export const CTA_SECURITY: Cta = { label: "Domluvit bezpečnostní prověrku", area: "security" };
 
 /** Název metody pro fáze 0–3; mění se jen tady. */
@@ -19,11 +19,11 @@ export const METHOD = "Návratnost napřed";
 export const LADDER: Step[] = [
   {
     title: "Odhad návratnosti",
-    text: "45minutový hovor a jednostránkový odhad, kolik práce a peněz se dá ušetřit. Pak se rozhodnete, jestli má smysl jít dál.",
+    text: "45minutový hovor a jednostránkový odhad, kolik práce se dá ušetřit. Pak se rozhodnete, jestli má smysl jít dál.",
   },
   {
     title: "AI diagnostika",
-    text: "Dvoudenní workshop: mapa procesu, příležitosti seřazené podle návratnosti, klikací prototyp a návrh pilotu s dohodnutým rozsahem.",
+    text: "Dvoudenní společná práce: mapa procesu, příležitosti seřazené podle návratnosti, klikací prototyp a písemná nabídka dalšího kroku.",
   },
   {
     title: "Pilot",
@@ -31,7 +31,7 @@ export const LADDER: Step[] = [
   },
   {
     title: "Provoz",
-    text: "Provoz, monitoring, úpravy a opakované bezpečnostní testy. Rozsah provozní podpory a postup při chybě domluvíme ve smlouvě.",
+    text: "Provoz, monitoring, úpravy a opakované bezpečnostní testy. Rozsah a podmínky provozu máte písemně.",
   },
 ];
 
@@ -219,6 +219,10 @@ export const Q = {
   people: {
     q: "Co budou dělat lidé, kterým agent práci vezme?",
     a: "To, na co dnes nemají čas. Agent převezme přepisování a porovnávání, lidem zůstane rozhodování, zákazníci a výjimky. Cílem je víc práce se stejným týmem.",
+  },
+  price: {
+    q: "Kolik to stojí?",
+    a: "Nejdřív si spolu projdeme proces a připravíme odhad, jestli se práce vrátí. Když bude dávat smysl pokračovat, dostanete nabídku dalšího kroku písemně, dřív než se k němu zavážete.",
   },
   noReturn: {
     q: "Co když návratnost nevyjde?",

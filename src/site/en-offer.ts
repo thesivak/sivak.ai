@@ -7,9 +7,9 @@ import type { Block, Cta, IndexItem, Question, Step } from "./types";
 // industries and the starter offers are plain rows here, without links.
 
 /** The site's calls to action. Each opens the enquiry dialog with its area preset; its label is stored with the enquiry. */
-export const CTA_ENQUIRY: Cta = { label: "Send an enquiry", area: "unsure" };
+export const CTA_ENQUIRY: Cta = { label: "Contact us", area: "unsure" };
 export const CTA_ESTIMATE: Cta = { label: "Book a payback estimate", area: "ai" };
-export const CTA_SOFTWARE: Cta = { label: "Discuss your software project", area: "software" };
+export const CTA_SOFTWARE: Cta = { label: "Book a meeting", area: "software" };
 export const CTA_SECURITY: Cta = { label: "Arrange a security review", area: "security" };
 
 export const HOW_WE_WORK_PATH = "/en/how-we-work";
@@ -21,11 +21,11 @@ export const METHOD = "Payback First";
 export const LADDER: Step[] = [
   {
     title: "Payback estimate",
-    text: "A 45-minute call and a one-page estimate of how much work and money can be saved. Then you decide whether it makes sense to go on.",
+    text: "A 45-minute call and a one-page estimate of how much work can be saved. Then you decide whether it makes sense to go on.",
   },
   {
     title: "AI diagnostics",
-    text: "A two-day workshop: a map of the process, opportunities ranked by payback, a clickable prototype and a pilot proposal with an agreed scope.",
+    text: "Two days of working together: a map of the process, opportunities ranked by payback, a clickable prototype and a written proposal for the next step.",
   },
   {
     title: "Pilot",
@@ -33,7 +33,7 @@ export const LADDER: Step[] = [
   },
   {
     title: "Operation",
-    text: "Operation, monitoring, adjustments and repeated security tests. The scope of operational support, and what happens when something goes wrong, is set out in the contract.",
+    text: "Operation, monitoring, adjustments and repeated security tests. You have the scope and terms of operation in writing.",
   },
 ];
 export const LADDER_LEAD = "Four phases. At the end of each one, you decide whether to continue. No payback, no build.";
@@ -183,6 +183,10 @@ export const Q = {
   people: {
     q: "What happens to the people whose work the agent takes over?",
     a: "They get to do what they have no time for today. The agent takes over the retyping and comparing; people keep the decisions, the customers and the exceptions. The aim is more work done by the same team.",
+  },
+  price: {
+    q: "How much does it cost?",
+    a: "First we go through the process together and estimate whether the work will pay back. If it makes sense to continue, you get a written proposal for the next step before you commit to it.",
   },
   noReturn: {
     q: "What if the payback doesn't add up?",

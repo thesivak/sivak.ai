@@ -46,8 +46,8 @@ export function seatAddress(lang: Locale): string {
 
 export type Person = {
   name: string;
-  /** Shown on the contact card, in the page's language */
-  role: Record<Locale, string>;
+  /** Shown under the name on the contact card, in the page's language; none = the name alone */
+  role?: Record<Locale, string>;
   email: string;
   phone?: string;
   linkedin?: string;
@@ -55,12 +55,15 @@ export type Person = {
 };
 
 // The contact cards shared by both language versions: the only people the website names besides the founder
-// section of /o-nas (tests/public-copy.test.mjs). Mirek's role is "Zakladatel" / "Founder", never a title the
-// company cannot back up. Matouš Čep's card stays at Mirek's request (2 December 2026).
+// section of /o-nas (tests/public-copy.test.mjs). Mirek's card shows his name alone, never a title the company
+// cannot back up; Matouš Čep's card stays at Mirek's request (2 December 2026), "obchodní kontakt" in Czech.
 export const PEOPLE: Person[] = [
-  { name: "Mirek Sivák", role: { cs: "Zakladatel", en: "Founder" }, email: "mirek@sivak.ai", linkedin: MIREK_LINKEDIN ?? undefined, vcard: "/mirek-sivak.vcf" },
-  { name: "Matouš Čep", role: { cs: "Key account manager", en: "Key account manager" }, email: "matous@sivak.ai", vcard: "/matous-cep.vcf" },
+  { name: "Mirek Sivák", email: "mirek@sivak.ai", linkedin: MIREK_LINKEDIN ?? undefined, vcard: "/mirek-sivak.vcf" },
+  { name: "Matouš Čep", role: { cs: "obchodní kontakt", en: "Key account manager" }, email: "matous@sivak.ai", vcard: "/matous-cep.vcf" },
 ];
+
+/** The founder's job title in the structured data (Organization.founder, the Person node on /o-nas) */
+const FOUNDER_JOB_TITLE = "Founder";
 
 const [FOUNDER, ACCOUNT_MANAGER] = PEOPLE;
 
@@ -106,7 +109,7 @@ function organization() {
     founder: {
       "@type": "Person",
       name: FOUNDER.name,
-      jobTitle: FOUNDER.role.en,
+      jobTitle: FOUNDER_JOB_TITLE,
       email: FOUNDER.email,
       ...(FOUNDER.linkedin ? { sameAs: [FOUNDER.linkedin] } : {}),
     },
@@ -147,7 +150,7 @@ export function homeJsonLd(lang: Locale, services: ServiceInfo[]) {
 
 /**
  * The founder as a Person on the page that introduces him (/o-nas), with his photo. The job title is
- * "Founder", as on the contact card.
+ * "Founder" (the contact card shows his name alone).
  */
 export function founderJsonLd(page: string, image: string) {
   return {
@@ -155,7 +158,7 @@ export function founderJsonLd(page: string, image: string) {
     "@type": "Person",
     "@id": `${SITE_URL}${page}#founder`,
     name: FOUNDER.name,
-    jobTitle: FOUNDER.role.en,
+    jobTitle: FOUNDER_JOB_TITLE,
     worksFor: { "@type": "Organization", "@id": ORGANIZATION_ID, name: COMPANY.brand, url: `${SITE_URL}/` },
     image: `${SITE_URL}${image}`,
     url: `${SITE_URL}${page}`,

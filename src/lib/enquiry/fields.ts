@@ -32,8 +32,8 @@ export type Area = (typeof AREAS)[number];
 export const isArea = (value: unknown): value is Area => (AREAS as readonly unknown[]).includes(value);
 /** The area's name in the dialog and in the notification e-mail. */
 export const AREA_LABELS: Record<Locale, Record<Area, string>> = {
-  cs: { ai: "AI řešení", software: "Vývoj softwaru", security: "Kyberbezpečnost", unsure: "Zatím nevím" },
-  en: { ai: "AI solutions", software: "Software development", security: "Cybersecurity", unsure: "Not sure yet" },
+  cs: { ai: "AI řešení", software: "Software na míru", security: "Bezpečnost", unsure: "Zatím nevím" },
+  en: { ai: "AI solutions", software: "Custom software", security: "Security", unsure: "Not sure yet" },
 };
 
 export const LIMITS = {

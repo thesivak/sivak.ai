@@ -15,7 +15,7 @@ export const pagesEn = {
         "How a project runs with us: a first call, a written scope, delivery in milestones and handover. For AI, the Payback First method on top: no payback, no build.",
     },
     title: "A process you know in advance",
-    lead: `Whether it is an AI agent, custom software or a security review, we agree the scope and deliverables in writing, and at the end of each phase you decide. For AI agents, we follow the ${METHOD} method.`,
+    lead: "Depending on the brief, we take one of three paths: AI agents, custom software or a security review. For each, you know what the deliverable is, and at the end of each step you decide whether to go on.",
     sheet: {
       caption: "Example of a one-page payback estimate",
       title: "Process: order intake from email",
@@ -37,11 +37,37 @@ export const pagesEn = {
         lead: "The same framework for AI, custom software and security. At the end of each step, you decide whether to go on.",
         items: PROCESS,
       },
+      {
+        kind: "index",
+        id: "security-review",
+        title: "Three paths, depending on the brief",
+        lead: "For each, you know what the deliverable is. Each area's page has the details.",
+        items: [
+          {
+            title: "AI agents",
+            href: "/en/ai-solutions",
+            text: `We follow the ${METHOD} method: a payback estimate, AI diagnostics, a pilot on one process and operation. The details are further down this page.`,
+            points: ["Payback estimate", "AI diagnostics", "Pilot", "Operation"],
+          },
+          {
+            title: "Custom software",
+            href: "/en/software-development",
+            text: "From a written brief through a clickable prototype and milestones to operation. At the end of each milestone you see a working part of the system and decide whether to go on.",
+            points: ["Brief", "Prototype and milestone plan", "Development in milestones", "Operation and further development"],
+          },
+          {
+            title: "Security review",
+            href: "/en/security",
+            text: "An initial conversation, a written scope with management's consent, a test within agreed time windows, a report for management and IT, and a retest after the fix.",
+            points: ["Scope and written consent", "Test", "Report by impact on operations", "Retest after the fix"],
+          },
+        ],
+      },
       { kind: "points", ...ROLES },
       {
         kind: "index",
         id: "phases",
-        title: `For AI agents: the ${METHOD} method`,
+        title: `AI agents: the ${METHOD} method`,
         lead: "That is our name for the way we run every AI project: the number first, the build second. We start with a small step. You commit to the next phase only once the previous one has shown that it makes sense.",
         items: [
           {
@@ -51,8 +77,8 @@ export const pagesEn = {
           },
           {
             title: "1 · AI diagnostics",
-            text: "A two-day workshop with the people who do the process every day. You know the scope and deliverables in advance. You decide whether you want a pilot.",
-            points: ["Map of the process", "Opportunities ranked by payback", "Clickable prototype on made-up data", "Pilot proposal with its scope"],
+            text: "Two days of working together with the people who do the process every day: a map of the process, opportunities ranked by payback, a clickable prototype and a written proposal for the next step. You decide whether you want a pilot.",
+            points: ["Map of the process", "Opportunities ranked by payback", "Clickable prototype on made-up data", "Written proposal for the next step"],
           },
           {
             title: "2 · Pilot",
@@ -61,7 +87,7 @@ export const pagesEn = {
           },
           {
             title: "3 · Operation",
-            text: "We run the agent, watch over it and adjust it when your process changes. The scope of operational support, what happens when something goes wrong and whom to call are set out in the contract. Once it has proven itself, you decide what work it takes on next.",
+            text: "We run the agent, watch over it and adjust it when your process changes. You have the scope and terms of operation in writing. Once it has proven itself, you decide what work it takes on next.",
             points: ["Operation and monitoring", "Adjustments", "Repeated security tests"],
           },
         ],
@@ -79,34 +105,19 @@ export const pagesEn = {
       },
       { ...NOT_DOING, id: NOT_DOING_ID },
       {
-        kind: "index",
-        id: "security-review",
-        title: "For custom software and security reviews",
-        lead: "The same framework, different steps. Each area's page has the details.",
-        items: [
-          {
-            title: "Custom software development",
-            href: "/en/software-development",
-            text: "From a written brief through a clickable prototype and milestones to operation. At the end of each milestone you see a working part of the system and decide whether to go on.",
-            points: ["Brief", "Prototype and milestone plan", "Development in milestones", "Operation and further development"],
-          },
-          {
-            title: "Security review",
-            href: "/en/security",
-            text: "An initial conversation, a written scope with management's consent, a test within agreed time windows, a report for management and IT, and a retest after the fix.",
-            points: ["Scope and written consent", "Test", "Report by impact on operations", "Retest after the fix"],
-          },
-        ],
-      },
-      {
         kind: "questions",
         id: "faq",
         title: "What companies ask before we start",
         items: [
+          Q.price,
           Q.noReturn,
           {
-            q: "What do you take away from the diagnostics?",
-            a: "A map of the process, opportunities ranked by payback, a prototype and a pilot proposal with its scope. The outputs are yours even if you go no further with us.",
+            q: "What do I get from the diagnostics?",
+            a: "A map of the process, opportunities ranked by payback, a clickable prototype and a written proposal for the next step. The outputs are yours even if you go no further with us.",
+          },
+          {
+            q: "What do the pilot and operation look like?",
+            a: "A pilot is one process, roughly 4–8 weeks depending on the brief and on access to the data and documents; we measure the result against the baseline. Operation covers monitoring, adjustments and repeated security tests, and you have its scope and terms in writing.",
           },
           {
             q: "What if the pilot doesn't prove itself?",
@@ -122,7 +133,7 @@ export const pagesEn = {
     ],
     contact: {
       title: "Start with a first call",
-      lead: "Tell us what you are dealing with. For AI, you can start straight away with a payback estimate: a 45-minute call and a one-page estimate.",
+      lead: "Tell us what you need. Together we will choose whether to start with a process estimate, a software brief or a security review.",
       cta: [CTA_ENQUIRY, CTA_ESTIMATE],
     },
   },

@@ -276,7 +276,7 @@ Consent Mode v2**:
 **Every call to action opens the enquiry dialog** (`src/components/site/EnquiryButton.astro` →
 `EnquiryDialog.astro`, one per page in `Shell.astro`; script `src/components/enquiry-dialog.ts`, Turnstile
 loaded on first opening by `src/components/turnstile.ts`). Fields: name, e-mail, message (required),
-company (optional), the area ("Oblast": AI řešení / Vývoj softwaru / Kyberbezpečnost / Zatím nevím, preset by the
+company (optional), the area ("Oblast": AI řešení / Software na míru / Bezpečnost / Zatím nevím, preset by the
 button's `data-enquiry-area`, optional), the acknowledgement checkbox; hidden: `lang`, `consent_version`, the
 honeypot `website`, and `cta` / `cta_place` / `page` (the button's label, where it is, the page path). The server
 stores them as `source` = `lang:page?area=…#place:label`, e.g. `cs:/bezpecnost?area=security#hero:Domluvit

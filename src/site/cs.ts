@@ -90,16 +90,16 @@ export const cs: Site = {
   menu: {
     main: [
       { href: "/ai-reseni", label: "AI řešení", covers: Object.values(INDUSTRIES).map((item) => item.href) },
-      { href: "/vyvoj-softwaru", label: "Vývoj softwaru" },
-      { href: "/bezpecnost", label: "Kyberbezpečnost" },
+      { href: "/vyvoj-softwaru", label: "Software na míru" },
+      { href: "/bezpecnost", label: "Bezpečnost" },
       { href: "/jak-pracujeme", label: "Jak pracujeme" },
       { href: "/o-nas", label: "O nás" },
     ],
     footerServices: [
       { href: "/ai-reseni", label: "AI řešení" },
       ...Object.values(INDUSTRIES).map((item) => ({ href: item.href, label: item.title })),
-      { href: "/vyvoj-softwaru", label: "Vývoj softwaru na míru" },
-      { href: "/bezpecnost", label: "Kyberbezpečnost" },
+      { href: "/vyvoj-softwaru", label: "Software na míru" },
+      { href: "/bezpecnost", label: "Bezpečnost" },
     ],
     footerCompany: [
       { href: "/jak-pracujeme", label: "Jak pracujeme" },
@@ -110,20 +110,20 @@ export const cs: Site = {
   },
   home: {
     metadata: {
-      title: "AI řešení, vývoj softwaru a kyberbezpečnost | sivak.ai",
+      title: "AI, software na míru a bezpečnost | sivak.ai",
       description:
         "AI agenti a automatizace, vývoj softwaru na míru a kybernetická bezpečnost pod jednou střechou. Začněte tou oblastí, která vaši firmu dnes nejvíc brzdí.",
     },
     hero: {
       title: ["AI, software a kyberbezpečnost.", "Pod jednou střechou."],
-      lead: "Začít můžete kteroukoli oblastí. Rozsah a výstupy domluvíme předem a písemně. Co postavíme, sami prověříme.",
+      lead: "Stavíme AI agenty na opakující se práci, software na míru podle toho, jak vaše firma opravdu funguje, a bezpečnostní prověrky, které hledají slabá místa v systémech i agentech před nasazením. Řeknete nám, co potřebujete. Navrhneme další krok.",
       cta: CTA_ENQUIRY,
       secondary: { href: "#co-delame", label: "Vyberte oblast" },
     },
     paths: {
       id: "co-delame",
       title: "S čím přicházíte",
-      lead: "Tři oblasti, každá se samostatnou nabídkou. Vyberte tu, která odpovídá tomu, co dnes řešíte.",
+      lead: "Tři oblasti jedné firmy, které do sebe zapadají. Začít můžete u kterékoli z nich.",
       items: {
         ai: {
           text: "Lidé přepisují objednávky, párují faktury nebo dohledávají podklady v několika systémech? Tu práci převezme AI agent nebo automatizace. Rozhoduje dál váš člověk.",
@@ -176,6 +176,7 @@ export const cs: Site = {
         { q: "Můžeme začít jen jednou oblastí?", a: "Ano. Každá oblast má samostatnou nabídku. Můžete objednat jen AI agenta, jen vývoj softwaru, nebo jen bezpečnostní prověrku." },
         { q: "Pracujete vedle našeho IT a stávajících dodavatelů?", a: "Ano. Pracujeme vedle vašeho IT a stávajících dodavatelů. Podklady a nálezy předáváme lidem, které k tomu určíte." },
         { q: "Kde poběží systémy a data?", a: "V cloudu, nebo na vašich vlastních serverech. AI agenty umíme nasadit i na váš hardware s lokálními modely, podle potřeby v izolovaném prostředí. Nastavení sítě a napojení dohodneme podle zakázky." },
+        { q: "Kolik to stojí?", a: "Nejdřív si spolu projdeme, co potřebujete, a u AI připravíme odhad, jestli se práce vrátí. Když bude dávat smysl pokračovat, dostanete nabídku dalšího kroku písemně, dřív než se k němu zavážete." },
         { q: "Jak zacházíte s našimi daty a přístupy?", a: "Přístup chceme jen k tomu, co k práci potřebujeme. Hesla a citlivé podklady si předáme domluveným bezpečným způsobem, ne v poptávkovém formuláři.", link: { href: "/duvera", label: "Jak chráníme vaše data" } },
         { q: "Pracujete i pro firmy mimo Česko?", a: "Ano. Projekty vedeme česky i anglicky a většina spolupráce funguje na dálku." },
       ],
@@ -183,7 +184,7 @@ export const cs: Site = {
     contact: {
       id: "kontakt",
       title: "S čím vám můžeme pomoct?",
-      lead: "Napište nám pár vět o tom, co řešíte, a vyberte oblast. Ozveme se a navrhneme první krok.",
+      lead: "Ukažte nám práci, která vás zdržuje. Probereme proces a navrhneme, jestli má smysl jít dál.",
       cta: [CTA_ENQUIRY],
     },
   },
@@ -289,6 +290,7 @@ export const cs: Site = {
       questions: [
         Q.systems,
         Q.mistake,
+        Q.price,
         Q.noReturn,
         { q: "Jak rychle uvidíme výsledek?", a: "Začínáme procesem, kde se agent zaplatí nejrychleji. Pilot trvá orientačně 4–8 týdnů; přesný termín závisí na dohodnutém zadání a dostupnosti podkladů. Od prvního dne provozu měříme, kolik práce agent odvedl a kolik času ušetřil." },
         { q: "Jsou naše data v bezpečí?", a: "Agent má přístup jen k tomu, co ke své práci potřebuje, většinou jen ke čtení. Hesla nevidí a zkouší na kopii dat, ne v ostrém provozu. Než se k datům dostane, pokusíme se ho zneužít sami." },
@@ -297,19 +299,19 @@ export const cs: Site = {
       ],
       contact: {
         title: "Ukažte nám práci, která vás zdržuje",
-        lead: "Začneme odhadem návratnosti: v 45minutovém hovoru projdeme váš proces a pošleme jednostránkový odhad, kde se agent zaplatí nejrychleji.",
+        lead: "Ukažte nám práci, která vás zdržuje. Probereme proces a navrhneme, jestli má smysl jít dál.",
       },
     },
     {
       key: "software",
       path: "/vyvoj-softwaru",
-      name: "Vývoj softwaru",
+      name: "Software na míru",
       metadata: {
-        title: "Vývoj softwaru na míru: CRM, systémy, portály | sivak.ai",
+        title: "Vývoj softwaru na míru: CRM, ERP, portály | sivak.ai",
         description:
           "Software na míru vašemu procesu: CRM, interní systémy, e-shopy, portály a napojení na ERP. Od zadání přes prototyp a milníky po provoz.",
       },
-      title: "Software na míru, který sedí na váš proces. Ne naopak.",
+      title: "Stavíme software na míru podle toho, jak vaše firma skutečně pracuje",
       lead: "Navrhujeme a vyvíjíme CRM, interní systémy, e-shopy a portály a napojujeme je na vaše ERP. Stavíme po milnících, každou verzi před nasazením otestujeme a software dál provozujeme.",
       cta: CTA_SOFTWARE,
       summary: "CRM, interní systémy, e-shopy a portály na míru vašemu procesu, napojené na ERP. Od zadání přes prototyp po provoz.",
@@ -439,7 +441,7 @@ export const cs: Site = {
     {
       key: "security",
       path: "/bezpecnost",
-      name: "Kyberbezpečnost",
+      name: "Bezpečnost",
       metadata: {
         title: "Kyberbezpečnost: prověrka a penetrační testy | sivak.ai",
         description:
@@ -592,7 +594,7 @@ export const cs: Site = {
     phoneLabel: "Telefon",
   },
   footer: {
-    tagline: "AI řešení, vývoj softwaru na míru a kybernetická bezpečnost pod jednou střechou. Co postavíme, sami prověříme a podle dohody dál provozujeme.",
+    tagline: "AI řešení, software na míru a kyberbezpečnost pod jednou střechou. Stavíme, provozujeme a hlídáme.",
     servicesLabel: "Služby",
     companyLabel: "Firma",
     contactLabel: "Kontakt",

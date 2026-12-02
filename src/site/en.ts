@@ -92,14 +92,14 @@ export const en: Site = {
     main: [
       { href: "/en/ai-solutions", label: "AI solutions" },
       { href: "/en/software-development", label: "Custom software" },
-      { href: "/en/security", label: "Cybersecurity" },
+      { href: "/en/security", label: "Security" },
       { href: HOW_WE_WORK_PATH, label: "How we work" },
       { href: "/en#contact", label: "Contact" },
     ],
     footerServices: [
       { href: "/en/ai-solutions", label: "AI solutions" },
       { href: "/en/software-development", label: "Custom software" },
-      { href: "/en/security", label: "Cybersecurity" },
+      { href: "/en/security", label: "Security" },
     ],
     footerCompany: [
       { href: HOW_WE_WORK_PATH, label: "How we work" },
@@ -108,20 +108,20 @@ export const en: Site = {
   },
   home: {
     metadata: {
-      title: "AI solutions, custom software, cybersecurity | sivak.ai",
+      title: "AI, custom software and security | sivak.ai",
       description:
         "AI agents and automation, custom software development and cybersecurity under one roof. Start with whatever holds your company back the most.",
     },
     hero: {
       title: ["AI, software and cybersecurity.", "Under one roof."],
-      lead: "Start with any one area. We agree the scope and deliverables in writing before we begin. What we build, we test ourselves.",
+      lead: "We build AI agents for repetitive work, custom software around how your company really works, and security reviews that look for weak points in systems and agents before they go live. Tell us what you need, and we will suggest the next step.",
       cta: CTA_ENQUIRY,
       secondary: { href: "#what-we-do", label: "Choose an area" },
     },
     paths: {
       id: "what-we-do",
       title: "What brings you here",
-      lead: "Three areas, each with an offer of its own. Pick the one that matches what you are dealing with today.",
+      lead: "Three areas of one company that fit together. You can start with any of them.",
       items: {
         ai: {
           text: "Are people retyping orders, matching invoices or hunting for information across several systems? An AI agent or an automation takes that work over. Your person still makes the call.",
@@ -174,6 +174,7 @@ export const en: Site = {
         { q: "Can we start with just one area?", a: "Yes. Each area has an offer of its own. You can order just an AI agent, just custom software or just a security review." },
         { q: "Do you work alongside our IT team and current suppliers?", a: "Yes. We work alongside your IT team and current suppliers. Documentation and findings go to the people you name for them." },
         { q: "Where will the systems and data run?", a: "In the cloud or on your own servers. AI agents can also run on your own hardware with local models, in an isolated environment if needed. We agree the network setup and integrations for each project." },
+        { q: "How much does it cost?", a: "First we go through what you need together, and for AI we estimate whether the work will pay back. If it makes sense to continue, you get a written proposal for the next step before you commit to it." },
         { q: "How do you handle our data and access?", a: "We only ask for access to what the work needs. Passwords and sensitive documents are shared in a secure way we agree on, never through the enquiry form.", link: { href: "/en/trust", label: "How we protect your data" } },
         { q: "Do you work with companies outside the Czech Republic?", a: "Yes. We run projects in English or Czech, and most of the collaboration works remotely." },
       ],
@@ -181,7 +182,7 @@ export const en: Site = {
     contact: {
       id: "contact",
       title: "How can we help?",
-      lead: "Tell us in a few sentences what you are dealing with and pick an area. We will get back to you and suggest a first step.",
+      lead: "Show us the work that slows you down. We will go through the process and suggest whether it makes sense to go further.",
       cta: [CTA_ENQUIRY],
     },
   },
@@ -286,6 +287,7 @@ export const en: Site = {
       questions: [
         Q.systems,
         Q.mistake,
+        Q.price,
         Q.noReturn,
         { q: "How soon will we see results?", a: "We start with the process where an agent pays off fastest. A pilot takes roughly 4–8 weeks; the exact timing depends on the agreed brief and on access to the data and documents. From the first day of operation we measure how much work the agent does and how much time it saves." },
         { q: "Is our data safe?", a: "The agent only gets access to what its job requires, usually read-only. It never sees passwords and tries things out on a copy of your data, not in live operations. Before it reaches your data, we try to misuse it ourselves." },
@@ -294,7 +296,7 @@ export const en: Site = {
       ],
       contact: {
         title: "Show us the work that slows you down",
-        lead: "We start with a payback estimate: in a 45-minute call we go through your process and send a one-page estimate of where an agent pays off fastest.",
+        lead: "Show us the work that slows you down. We will go through the process and suggest whether it makes sense to go further.",
       },
     },
     {
@@ -302,11 +304,11 @@ export const en: Site = {
       path: "/en/software-development",
       name: "Custom software",
       metadata: {
-        title: "Custom software development: CRM, portals | sivak.ai",
+        title: "Custom software development: CRM, ERP, portals | sivak.ai",
         description:
           "Custom software built around your process: CRM, internal systems, e-shops, portals and ERP integration. From brief to prototype, milestones and operation.",
       },
-      title: "Custom software that fits the way you work. Not the other way round.",
+      title: "We build custom software around how your company actually works",
       lead: "We design and build CRM, internal systems, e-shops and portals, and connect them to your ERP. We build in milestones, test every release before it goes live and keep running the software afterwards.",
       cta: CTA_SOFTWARE,
       summary: "CRM, internal systems, e-shops and portals built around your process and connected to your ERP. From brief to prototype to operation.",
@@ -436,7 +438,7 @@ export const en: Site = {
     {
       key: "security",
       path: "/en/security",
-      name: "Cybersecurity",
+      name: "Security",
       metadata: {
         title: "Cybersecurity: security review and pen testing | sivak.ai",
         description:
@@ -589,7 +591,7 @@ export const en: Site = {
     phoneLabel: "Phone",
   },
   footer: {
-    tagline: "AI solutions, custom software and cybersecurity under one roof. We test what we build, and run it for you if we agree to.",
+    tagline: "AI solutions, custom software and cybersecurity under one roof. We build, run and look after them.",
     servicesLabel: "Services",
     companyLabel: "Company",
     contactLabel: "Contact",
