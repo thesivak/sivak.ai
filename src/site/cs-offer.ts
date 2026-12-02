@@ -19,7 +19,7 @@ export const METHOD = "Návratnost napřed";
 export const LADDER: Step[] = [
   {
     title: "Odhad návratnosti",
-    text: "45minutový úvodní hovor a jednostránkový odhad, kolik práce se dá ušetřit. Pak se rozhodnete, jestli má smysl jít dál.",
+    text: "30minutový úvodní hovor a jednostránkový odhad, kolik práce se dá ušetřit. Pak se rozhodnete, jestli má smysl jít dál.",
   },
   {
     title: "AI diagnostika",

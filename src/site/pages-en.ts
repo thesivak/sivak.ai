@@ -72,7 +72,7 @@ export const pagesEn = {
         items: [
           {
             title: "0 · Payback estimate",
-            text: "In a 45-minute introductory call we go through the process that costs you the most work. Then you get a one-page estimate. You decide whether you want the diagnostics.",
+            text: "In a 30-minute introductory call we go through the process that costs you the most work. Then you get a one-page estimate. You decide whether you want the diagnostics.",
             points: ["A short introductory call", "One-page payback estimate", "No commitment"],
           },
           {
@@ -292,10 +292,10 @@ export const pagesEn = {
       {
         kind: "prose",
         id: "result",
-        title: "I sell a result",
+        title: "We sell a result",
         text: [
           "A company owner doesn't care which model runs in the background. What matters is how many people retype orders, sort customer requests or test every release by hand today, and what those people could be doing instead.",
-          "That is why I don't start with the technology. I start with the work that needlessly eats up a company's people and money.",
+          "That is why we don't start with the technology. We start with the work that needlessly eats up a company's people and money.",
         ],
       },
       {
@@ -303,7 +303,7 @@ export const pagesEn = {
         id: "payback",
         title: "No payback, no build",
         text: [
-          "Before we build anything, I work out when it will pay back. If it doesn't add up, I tell you and we don't build. I would rather lose a job than lose your trust.",
+          "Before we build anything, we work out when it will pay back. If it doesn't add up, we tell you and we don't build. We would rather lose a job than lose your trust.",
         ],
         link: { href: HOW_WE_WORK_PATH, label: "How we work" },
       },
@@ -312,7 +312,7 @@ export const pagesEn = {
         id: "a-person-decides",
         title: "The agent prepares, a person decides",
         text: [
-          "I don't trust AI that decides on its own without anyone knowing why. Our agents prepare the work, your person approves it and every step is recorded. If something goes wrong, you know when, where and why.",
+          "We don't trust AI that decides on its own without anyone knowing why. Our agents prepare the work, your person approves it and every step is recorded. If something goes wrong, you know when, where and why.",
         ],
       },
       {
@@ -330,7 +330,7 @@ export const pagesEn = {
         id: "operation-after-launch",
         title: "Operation after launch",
         text: [
-          "I won't hand you the agent and wish you good luck. If we agree, we run it, watch over it and adjust it when your process changes. The scope of operational support is set out in the contract.",
+          "We won't hand you the agent and wish you good luck. If we agree, we run it, watch over it and adjust it when your process changes. The scope of operational support is set out in the contract.",
           "Where data should stay inside the company, the agent can run on your own hardware, even in an isolated environment without internet access. We agree the network setup and integrations for each project.",
         ],
       },
@@ -343,7 +343,7 @@ export const pagesEn = {
         title: "Who is behind it",
         text: [
           "I'm Mirek Sivák, and I founded sivak.ai to bring experience from international software projects to Czech businesses. I have been building software for more than twenty years and have worked on projects such as the Phrase localization platform and the Manboxeo e-shop.",
-          "As a Senior AI Engineer, I built the Zapfloor platform, which ranks among the leading office management software. I have worked with language models since before ChatGPT, and in recent years I have designed and run agentic AI systems for multinational companies, for example for technical support and automated testing.",
+          "As a Senior AI Engineer, I also worked on building the Zapfloor platform, which ranks among the leading office management software. I have been working with AI and language models for the past five years, since before ChatGPT, and in recent years I have designed and run agentic AI systems for multinational companies, for example for technical support and automated testing.",
           "I lead every project personally, from the first analysis to operations. We build AI agents, custom software and security to fit together and be secure from the start.",
         ],
         photo: {
@@ -352,7 +352,7 @@ export const pagesEn = {
           width: 800,
           height: 1000,
           alt: "Mirek Sivák, founder of sivak.ai",
-          caption: "Mirek Sivák, founder of sivak.ai",
+          caption: { name: "Mirek Sivák", role: "Founder, sivak.ai" },
         },
         link: { href: MIREK_LINKEDIN_URL, label: "Mirek Sivák on LinkedIn" },
       },

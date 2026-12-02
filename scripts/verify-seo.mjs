@@ -297,9 +297,10 @@ const FORBIDDEN = [
   // Price terms without an amount: free, fixed price, deductions, fees (the client gets them in the proposal)
   [/zdarma|bezplatn|pevn\p{L}* cen|(?<!\p{L})cen(?:a|u|ou)(?!\p{L})|odečt|odečí|odpoč|poplat|(?<!\p{L})placen|\bfree\b|fixed[- ]price|\bfees?\b|deduct|\bpricing\b|\bprice (?:of|you)\b/iu, "price terms"],
   // Invented figures (December 2026): no delivery ranges in weeks, no counts of orders, hours or minutes, no "6 of 6";
-  // 45 minutes only as the length of the introductory call
+  // 30 minutes only as the length of the introductory call (it was 45 until December 2026, now 30 everywhere)
   [/\d+\s*[–-]\s*\d+\s*(?:týdn|weeks?)|\b\d+\s+(?:objednáv\p{L}*|orders?|hodin\p{L}*|hours?|min(?:ut\p{L}*)?)(?!\p{L})|\b\d+ z \d+\b|\b\d+ of \d+\b|\b\d+\s+(?:kritéri|criteria)/iu, "invented figures"],
-  [/45\s?-?\s?minut\p{L}*(?!\p{L})(?!\s+(?:úvodn|introductory))/iu, "45 minutes other than the introductory call"],
+  [/(?<!\d)30\s?-?\s?minut\p{L}*(?!\p{L})(?!\s+(?:úvodn|introductory))/iu, "30 minutes other than the introductory call"],
+  [/(?<!\d)45\s?-?\s?minut\p{L}*/iu, "45 minutes (the introductory call takes 30)"],
   // Training is not offered: no mention anywhere, the privacy policy included
   [/školen|skolen|školic|\btrainings?\b/iu, "training"],
   // Case studies: the site shows illustrative scenarios
@@ -314,7 +315,12 @@ const exemptContacts = (h) =>
     .replace(/<ul class="people">[\s\S]*?<\/section>/g, (block) => CONTACT_NAMES.reduce((text, name) => text.replaceAll(`<h3 class="h3">${name}</h3>`, ""), block))
     .replace(/"contactPoint":\{[^}]*\}/g, (node) => CONTACT_NAMES.reduce((text, name) => text.replaceAll(`"name":"${name}"`, ""), node));
 // Mirek's former projects and his years of experience: the founder section of /o-nas (#zakladatel) only
-const FOUNDER_ONLY = /Zapfloor|Phrase|Manboxeo|dvacet let|\b20 let|twenty years|\b20 years/iu;
+const FOUNDER_ONLY = /Zapfloor|Phrase|Manboxeo|dvacet let|\b20 let|twenty years|\b20 years|pět let|\b5 let|five years|\b5 years/iu;
+// The company speaks as "we"; the first person singular only in the founder section (tests/public-copy.test.mjs → singular)
+const SINGULAR_CS = /(?<!\p{L})(?:prodávám|(?:ne)?začínám|(?:ne)?dělám|vedu|navrhuj[iu]|provozuj[iu]|pracuj[iu]|vyvíjím|spočítám|řeknu|přijdu|(?:ne)?věřím|(?:ne)?předám|(?:po)?stavím|nabízím|pomůžu|pomohu|(?:ne)?jsem|abych|jmenuji|můžu|mohu|chci|budu)(?!\p{L})/iu;
+const SINGULAR_EN = /\bI(?:'m|&#39;m|'ve|&#39;ve|'ll|'d| am| sell| start| don't| don&#39;t| won't| won&#39;t| work| tell| would| will| build| built| lead| have| founded| design| run| offer)\b/u;
+/** The first singular form in the text, or null */
+const singular = (text) => text.match(SINGULAR_CS)?.[0] ?? text.match(SINGULAR_EN)?.[0] ?? null;
 const founderSection = /<section[^>]*id="zakladatel"[\s\S]*?<\/section>/;
 const founderSectionEn = /<section[^>]*id="founder"[\s\S]*?<\/section>/;
 for (const file of builtHtml) {
@@ -332,6 +338,7 @@ for (const file of builtHtml) {
   const head = raw.slice(0, raw.indexOf("</head>"));
   if ([...head.matchAll(/Mir\p{L}+ Siv\p{L}+/gu)].some((m) => m[0] !== "Mirek Sivák")) hits.push('a name in the head other than exactly "Mirek Sivák"');
   if (FOUNDER_ONLY.test(rest)) hits.push("Zapfloor / Phrase / Manboxeo / years outside the founder section of /o-nas and /en/about");
+  if (singular(rest)) hits.push(`the first person singular outside the founder section ("${singular(rest)}")`);
   ok(hits.length === 0, `${file}: nothing forbidden${hits.length ? ` (${hits.join("; ")})` : ""}`);
 }
 ok(FOUNDER_ONLY.test(html("/o-nas").match(founderSection)?.[0] ?? "") && FOUNDER_ONLY.test(html("/en/about").match(founderSectionEn)?.[0] ?? ""), "/o-nas and /en/about: the founder section keeps the names Mirek asked for");

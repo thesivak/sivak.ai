@@ -29,7 +29,10 @@ const id = section.id ?? fallbackId;
               <img src={section.photo.fallback} width={section.photo.width} height={section.photo.height} alt={section.photo.alt} loading="lazy" decoding="async" />
             </picture>
           </div>
-          <figcaption class="founder-caption">{section.photo.caption}</figcaption>
+          <figcaption class="founder-caption">
+            <span class="founder-caption-name">{section.photo.caption.name}</span>
+            <span class="founder-caption-role">{section.photo.caption.role}</span>
+          </figcaption>
         </figure>
         <div class="founder-copy">
           <p class="founder-label">{section.label}</p>

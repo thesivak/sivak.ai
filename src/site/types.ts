@@ -72,8 +72,9 @@ export type Gain = {
   more: { title: string; items: { area: string; input: string; agent: string; person: string }[] };
 };
 
-/** A photo served from public/: `src` is the WebP, `fallback` the same picture as a JPG */
-export type Photo = { src: string; fallback: string; width: number; height: number; alt: string; caption: string };
+/** A photo served from public/: `src` is the WebP, `fallback` the same picture as a JPG; the caption in two lines,
+    the name over the role */
+export type Photo = { src: string; fallback: string; width: number; height: number; alt: string; caption: { name: string; role: string } };
 
 /** A page outside the three services: the industry pages, how we work, results, about. Czech only, except
     how we work (src/site/pages-en.ts). */

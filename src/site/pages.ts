@@ -400,7 +400,7 @@ export const pages = {
         items: [
           {
             title: "0 · Odhad návratnosti",
-            text: "V 45minutovém úvodním hovoru projdeme proces, který vás stojí nejvíc práce. Potom dostanete jednostránkový odhad. Rozhodnete se, jestli chcete diagnostiku.",
+            text: "V 30minutovém úvodním hovoru projdeme proces, který vás stojí nejvíc práce. Potom dostanete jednostránkový odhad. Rozhodnete se, jestli chcete diagnostiku.",
             points: ["Krátký úvodní hovor", "Jednostránkový odhad návratnosti", "K ničemu vás nezavazuje"],
           },
           {
@@ -530,10 +530,10 @@ export const pages = {
       {
         kind: "prose",
         id: "vysledek",
-        title: "Prodávám výsledek",
+        title: "Prodáváme výsledek",
         text: [
           "Majitele firmy nezajímá, jaký model běží na pozadí. Zajímá ho, kolik lidí dnes přepisuje objednávky, třídí požadavky zákazníků nebo ručně testuje každou verzi a co by ti lidé mohli dělat místo toho.",
-          "Proto nezačínám u technologie. Začínám u práce, která firmě zbytečně žere lidi a peníze.",
+          "Proto nezačínáme u technologie. Začínáme u práce, která firmě zbytečně žere lidi a peníze.",
         ],
       },
       {
@@ -541,7 +541,7 @@ export const pages = {
         id: "navratnost",
         title: "Bez návratnosti nestavíme",
         text: [
-          "Než cokoli postavíme, spočítám, kdy se to vrátí. Když to nevychází, řeknu vám to a nestavíme. Raději přijdu o zakázku než o důvěru.",
+          "Než cokoli postavíme, spočítáme, kdy se to vrátí. Když to nevychází, řekneme vám to a nestavíme. Raději přijdeme o zakázku než o důvěru.",
         ],
         link: { href: "/jak-pracujeme", label: "Jak pracujeme" },
       },
@@ -550,7 +550,7 @@ export const pages = {
         id: "clovek-rozhoduje",
         title: "Agent připraví, člověk rozhodne",
         text: [
-          "Nevěřím AI, která rozhoduje sama a nikdo neví proč. Naši agenti práci připraví, váš člověk ji schválí a každý krok je zaznamenaný. Když se něco pokazí, víte kdy, kde a proč.",
+          "Nevěříme AI, která rozhoduje sama a nikdo neví proč. Naši agenti práci připraví, váš člověk ji schválí a každý krok je zaznamenaný. Když se něco pokazí, víte kdy, kde a proč.",
         ],
       },
       {
@@ -568,7 +568,7 @@ export const pages = {
         id: "provoz-po-spusteni",
         title: "Provoz po spuštění",
         text: [
-          "Agenta vám nepředám s přáním hodně štěstí. Pokud se dohodneme, provozujeme ho, hlídáme a upravujeme, když se váš proces změní. Rozsah provozní podpory je ve smlouvě.",
+          "Agenta vám nepředáme s přáním hodně štěstí. Pokud se dohodneme, provozujeme ho, hlídáme a upravujeme, když se váš proces změní. Rozsah provozní podpory je ve smlouvě.",
           "Kde data nemají opouštět firmu, může agent běžet na vašem vlastním hardwaru, i v izolovaném prostředí bez internetu. Nastavení sítě a napojení dohodneme podle zakázky.",
         ],
       },
@@ -581,7 +581,7 @@ export const pages = {
         title: "Kdo za tím stojí",
         text: [
           "Jmenuji se Mirek Sivák a sivak.ai jsem založil, abych zkušenosti z mezinárodních softwarových projektů nabídl českým firmám. Software vyvíjím přes dvacet let a podílel jsem se mimo jiné na lokalizační platformě Phrase nebo e-shopu Manboxeo.",
-          "Jako Senior AI Engineer jsem vytvářel platformu Zapfloor, která patří ke špičce mezi softwary pro office management. S jazykovými modely pracuji od doby před ChatGPT a poslední roky navrhuji a provozuji AI agentní systémy pro nadnárodní firmy, například pro technickou podporu nebo automatizované testování.",
+          "Jako Senior AI Engineer jsem také vytvářel platformu Zapfloor, která patří ke špičce mezi softwary pro office management. S AI a jazykovými modely pracuji posledních pět let, ještě z doby před ChatGPT, a poslední roky navrhuji a provozuji AI agentní systémy pro nadnárodní firmy, například pro technickou podporu nebo automatizované testování.",
           "Každý projekt vedu osobně, od první analýzy po provoz. AI agenty, software na míru i bezpečnost stavíme tak, aby do sebe zapadaly a byly bezpečné od začátku.",
         ],
         photo: {
@@ -590,7 +590,7 @@ export const pages = {
           width: 800,
           height: 1000,
           alt: "Mirek Sivák, zakladatel sivak.ai",
-          caption: "Mirek Sivák, zakladatel sivak.ai",
+          caption: { name: "Mirek Sivák", role: "Zakladatel sivak.ai" },
         },
         link: { href: MIREK_LINKEDIN_URL, label: "Mirek Sivák na LinkedInu" },
       },
