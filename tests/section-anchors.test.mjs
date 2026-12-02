@@ -119,8 +119,14 @@ test('content pages in both languages: every section maps to its twin, both ways
   assert.equal(sectionHashIn('#phases', 'cs'), '#faze');
   assert.equal(sectionHashIn('#zasady', 'en'), '#principles');
   assert.equal(sectionHashIn('#principles', 'cs'), '#zasady');
-  assert.equal(sectionHashIn('#bezpecnostni-proverka', 'en'), '#security-review');
-  assert.equal(sectionHashIn('#security-review', 'cs'), '#bezpecnostni-proverka');
+  assert.equal(sectionHashIn('#tri-cesty', 'en'), '#three-paths');
+  assert.equal(sectionHashIn('#three-paths', 'cs'), '#tri-cesty');
+  // The ids renamed in December 2026 still lead to their section, in either language
+  assert.equal(sectionHashIn('#bezpecnostni-proverka', 'en'), '#three-paths');
+  assert.equal(sectionHashIn('#security-review', 'cs'), '#tri-cesty');
+  assert.equal(sectionHashIn('#case-study', 'cs'), '#z-praxe');
+  assert.equal(sectionHashIn('#case-study', 'en'), '#in-practice');
+  assert.match(readFileSync(new URL('../src/components/site/ContentPage.astro', import.meta.url), 'utf8'), /RENAMED_SECTION_IDS/);
   // No id is paired twice, and no shared id is also one side of a pair
   const all = [...SECTION_IDS, ...PAGE_SECTION_IDS].flatMap(pair => [pair.cs, pair.en]);
   assert.equal(new Set(all).size, all.length);

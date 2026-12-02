@@ -259,14 +259,8 @@ button.link { padding: 0; border: 0; background: none; font-size: inherit; line-
 /* A person's work is filled in; the agent's is drawn in outline */
 .gain-who.is-person { background: var(--ink); color: var(--on-ink); }
 .gain-who.is-agent { background: var(--steel); }
-.gain-min { font-size: 15.5px; font-stretch: 92%; font-variant-numeric: tabular-nums; color: var(--ink-2); }
 
 /* The two totals: a person's time, drawn as bars to the same scale */
-.gain-total { display: grid; gap: 18px; margin-top: 28px; }
-.gain-total dt { font-size: 15px; font-weight: 640; font-stretch: 84%; }
-.gain-total dd { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 20px; align-items: center; margin-top: 4px; }
-.gain-num { font-size: clamp(30px, 3vw, 42px); font-weight: 620; font-stretch: 78%; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 3.2em; }
-.gain-bar { display: block; height: 14px; background: linear-gradient(var(--ink), var(--ink)) left / var(--share, 100%) 100% no-repeat, var(--steel); }
 .gain-note { margin-top: 18px; font-size: 14.5px; font-stretch: 92%; color: var(--ink-3); }
 
 /* The same split on four other routines */

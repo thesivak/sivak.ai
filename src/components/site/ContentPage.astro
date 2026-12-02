@@ -6,6 +6,7 @@ import ContactBlock from "./ContactBlock.astro";
 import EnquiryButton from "./EnquiryButton.astro";
 import { localePath, type Locale } from "@/i18n/config";
 import { pageIn } from "@/i18n/pages";
+import { RENAMED_SECTION_IDS } from "@/i18n/sections";
 import { ORGANIZATION_ID, SITE_URL, breadcrumbJsonLd, founderJsonLd } from "@/lib/site";
 import { getPage, getSite, type PageKey } from "@/site";
 
@@ -24,15 +25,20 @@ const other: Locale = lang === "cs" ? "en" : "cs";
 // Set when the page exists in the other language too (src/i18n/pages.ts → TWIN_PAGES)
 const twinPath = pageIn(page.path, other);
 const url = `${SITE_URL}${page.path}`;
-const homeUrl = lang === "cs" ? SITE_URL : `${SITE_URL}/en`;
+// The home pages as the sitemap and the canonicals have them: "https://www.sivak.ai/", "https://www.sivak.ai/en"
+const homeUrl = lang === "cs" ? `${SITE_URL}/` : `${SITE_URL}/en`;
 const [main, ...more] = page.cta;
 const questions = page.sections.flatMap((section) => (section.kind === "questions" ? section.items : []));
 const founder = page.sections.find((section) => section.kind === "founder");
+// Section ids renamed since: an old link (#bezpecnostni-proverka) lands on the section it means now
+const sectionIds = page.sections.map((section) => section.id);
+const legacy = Object.fromEntries(Object.entries(RENAMED_SECTION_IDS).filter(([, target]) => sectionIds.includes(target[lang])).map(([old, target]) => [old, target[lang]]));
 
 const jsonLd = [
-  { "@context": "https://schema.org", "@type": "WebPage", "@id": `${url}#webpage`, url, name: page.metadata.title, description: page.metadata.description, inLanguage: lang, publisher: { "@id": ORGANIZATION_ID } },
+  { "@context": "https://schema.org", "@type": "WebPage", "@id": `${url}#webpage`, url, name: page.metadata.title, description: page.metadata.description, inLanguage: lang, isPartOf: { "@id": `${homeUrl}#website` }, publisher: { "@id": ORGANIZATION_ID } },
   breadcrumbJsonLd([
     { name: lang === "cs" ? "Domů" : "Home", url: homeUrl },
+    ...(page.parent ? [{ name: page.parent.label, url: `${SITE_URL}${page.parent.href}` }] : []),
     { name: page.name, url },
   ]),
   ...(questions.length
@@ -45,7 +51,7 @@ const jsonLd = [
   <section class="hero hero-service" aria-labelledby="hero-title">
     <div class:list={["wrap", { "service-grid": page.sheet }]}>
       <div class="service-copy">
-        <p class="crumb"><a href={localePath(lang)}>sivak.ai</a><span aria-hidden="true">/</span>{page.name}</p>
+        <p class="crumb"><a href={localePath(lang)}>sivak.ai</a><span aria-hidden="true">/</span>{page.parent && <><a href={page.parent.href}>{page.parent.label}</a><span aria-hidden="true">/</span></>}{page.name}</p>
         <h1 class="display display-2" id="hero-title">{page.title}</h1>
         <p class="lead">{page.lead}</p>
         <div class="actions">
@@ -60,4 +66,23 @@ const jsonLd = [
   {page.sections.map((section, i) => <SectionBlock section={section} fallbackId={`section-${i}`} />)}
 
   <ContactBlock lang={lang} id={t.home.contact.id} title={page.contact.title} lead={page.contact.lead} actions={page.contact.cta} />
+  {
+    Object.keys(legacy).length > 0 && (
+      <script is:inline define:vars={{ legacy }}>
+        (() => {
+          const follow = () => {
+            let id;
+            try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+            if (!id || document.getElementById(id) || !Object.hasOwn(legacy, id)) return;
+            const target = document.getElementById(legacy[id]);
+            if (!target) return;
+            history.replaceState(history.state, "", location.pathname + location.search + "#" + legacy[id]);
+            target.scrollIntoView();
+          };
+          follow();
+          window.addEventListener("hashchange", follow);
+        })();
+      </script>
+    )
+  }
 </Shell>

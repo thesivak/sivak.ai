@@ -10,14 +10,14 @@ export const pagesEn = {
     path: HOW_WE_WORK_PATH,
     name: "How we work",
     metadata: {
-      title: "How we work: AI, custom software and security | sivak.ai",
+      title: "How we work: AI, software and cybersecurity | sivak.ai",
       description:
         "How a project runs with us: a first call, a written scope, delivery in milestones and handover. For AI, the Payback First method on top: no payback, no build.",
     },
     title: "A process you know in advance",
     lead: "Depending on the brief, we take one of three paths: AI agents, custom software or a security review. For each, you know what the deliverable is, and at the end of each step you decide whether to go on.",
     sheet: {
-      caption: "Example of a one-page payback estimate",
+      caption: "Example of a one-page payback estimate — the path for AI agents",
       title: "Process: order intake from email",
       rows: [
         ["Today", "Manual retyping from email and PDF into the ERP"],
@@ -34,12 +34,12 @@ export const pagesEn = {
         kind: "steps",
         id: "shared-process",
         title: "One process for all three areas",
-        lead: "The same framework for AI, custom software and security. At the end of each step, you decide whether to go on.",
+        lead: "The same framework for AI, custom software and cybersecurity. At the end of each step, you decide whether to go on.",
         items: PROCESS,
       },
       {
         kind: "index",
-        id: "security-review",
+        id: "three-paths",
         title: "Three paths, depending on the brief",
         lead: "For each, you know what the deliverable is. Each area's page has the details.",
         items: [
@@ -72,8 +72,8 @@ export const pagesEn = {
         items: [
           {
             title: "0 · Payback estimate",
-            text: "In a 45-minute call we go through the process that costs you the most work. Then you get a one-page estimate. You decide whether you want the diagnostics.",
-            points: ["45-minute call", "One-page payback estimate", "No commitment"],
+            text: "In a 45-minute introductory call we go through the process that costs you the most work. Then you get a one-page estimate. You decide whether you want the diagnostics.",
+            points: ["A short introductory call", "One-page payback estimate", "No commitment"],
           },
           {
             title: "1 · AI diagnostics",
@@ -82,8 +82,8 @@ export const pagesEn = {
           },
           {
             title: "2 · Pilot",
-            text: "We build an agent for one process. It takes roughly 4–8 weeks depending on the brief and on access to the data and documents, has an agreed scope, and we measure the result against a baseline we measure together before the start. You decide whether the agent goes into operation.",
-            points: ["One process", "Roughly 4–8 weeks", "Measured against the baseline"],
+            text: "We build an agent for one process. It usually takes a few weeks, depending on the brief and on access to the data and documents, has an agreed scope, and we measure the result against a baseline we measure together before the start. You decide whether the agent goes into operation.",
+            points: ["One process", "Usually a few weeks", "Measured against the baseline"],
           },
           {
             title: "3 · Operation",
@@ -117,7 +117,7 @@ export const pagesEn = {
           },
           {
             q: "What do the pilot and operation look like?",
-            a: "A pilot is one process, roughly 4–8 weeks depending on the brief and on access to the data and documents; we measure the result against the baseline. Operation covers monitoring, adjustments and repeated security tests, and you have its scope and terms in writing.",
+            a: "A pilot is one process, usually a few weeks, depending on the brief and on access to the data and documents; we measure the result against the baseline. Operation covers monitoring, adjustments and repeated security tests, and you have its scope and terms in writing.",
           },
           {
             q: "What if the pilot doesn't prove itself?",

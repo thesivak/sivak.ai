@@ -25,13 +25,14 @@ const other: Locale = lang === "cs" ? "en" : "cs";
 const page = getService(lang, Astro.props.service);
 const twin = getService(other, page.key);
 const url = `${SITE_URL}${page.path}`;
-const homeUrl = lang === "cs" ? SITE_URL : `${SITE_URL}/en`;
+// The home pages as the sitemap and the canonicals have them: "https://www.sivak.ai/", "https://www.sivak.ai/en"
+const homeUrl = lang === "cs" ? `${SITE_URL}/` : `${SITE_URL}/en`;
 const others = t.services.filter((service) => service.key !== page.key);
 // The page's heading ids from before December 2026 → the section that holds that content now
 const legacy = Object.fromEntries(Object.entries(LEGACY_SERVICE_ANCHORS[page.key]).map(([old, target]) => [old, target[lang]]));
 
 const jsonLd = [
-  { "@context": "https://schema.org", "@type": "WebPage", "@id": `${url}#webpage`, url, name: page.metadata.title, inLanguage: lang, mainEntity: { "@id": `${url}#service` } },
+  { "@context": "https://schema.org", "@type": "WebPage", "@id": `${url}#webpage`, url, name: page.metadata.title, inLanguage: lang, isPartOf: { "@id": `${homeUrl}#website` }, mainEntity: { "@id": `${url}#service` } },
   {
     "@context": "https://schema.org",
     "@type": "Service",

@@ -49,7 +49,8 @@ export type Section = { id?: string } & (
 );
 
 /** What an agent does instead of people, shown on one everyday routine (src/components/site/AgentGain.astro).
-    Every number in it is illustrative, and `tag`, `note` and `scale` say so. */
+    An illustration with no figures: who does each step today (a person) and with an agent; `tag`, `note` and
+    `scale` say so. */
 export type Gain = {
   id: string;
   title: string;
@@ -62,14 +63,9 @@ export type Gain = {
   columns: [string, string, string];
   person: string;
   agent: string;
-  /** Minutes, e.g. "min" */
-  unit: string;
-  /** `before`: a person's minutes today. `after`: a person's minutes with an agent; none means the agent
-      does the step. */
-  steps: { task: string; before: number; after?: number }[];
-  /** What the two totals measure, e.g. "a person's time per order" */
-  total: string;
-  /** What the totals add up to over a day; illustrative and labelled so */
+  /** Today a person does every step; `withAgent`: who does it with an agent */
+  steps: { task: string; withAgent: "agent" | "person" }[];
+  /** What it adds up to over a day, in words: no invented figures */
   scale: string;
   note: string;
   /** The same split on other routines: what comes in, what the agent does, what is left to a person */
@@ -87,6 +83,8 @@ export type Page = {
   name: string;
   /** The service the page belongs to (the industry pages: AI): the header's button presets it in the dialog */
   area?: ServiceKey;
+  /** The page it sits under (the industry pages: /ai-reseni): the breadcrumb, visible and in the JSON-LD */
+  parent?: Link;
   metadata: { title: string; description: string };
   title: string;
   lead: string;

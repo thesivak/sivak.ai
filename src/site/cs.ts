@@ -28,7 +28,8 @@ import type { Section, Site } from "./types";
 
 const HOW_WE_WORK = { href: "/jak-pracujeme", label: "Jak pracujeme: od odhadu po provoz" };
 
-/** Co agent udělá místo vašich lidí: jedna běžná rutina krok po kroku (AgentGain.astro). Všechna čísla jsou ilustrační. */
+/** Co agent udělá místo vašich lidí: jedna běžná rutina krok po kroku (AgentGain.astro). Ilustrační příklad bez čísel:
+    jen kdo dělá který krok; skutečné časy spočítáme z objemů klienta. */
 const GAIN: Section = {
   kind: "gain",
   id: "co-agent-udela",
@@ -39,17 +40,15 @@ const GAIN: Section = {
   columns: ["Krok", "Dnes", "S agentem"],
   person: "Člověk",
   agent: "Agent",
-  unit: "min",
   steps: [
-    { task: "Přečíst e-mail a otevřít PDF s objednávkou", before: 3 },
-    { task: "Dohledat zákazníka a jeho ceny", before: 6 },
-    { task: "Přepsat položky do ERP", before: 13 },
-    { task: "Ověřit sklad a termín dodání", before: 5 },
-    { task: "Zkontrolovat a potvrdit objednávku", before: 3, after: 2 },
+    { task: "Přečíst e-mail a otevřít PDF s objednávkou", withAgent: "agent" },
+    { task: "Dohledat zákazníka a jeho ceny", withAgent: "agent" },
+    { task: "Přepsat položky do ERP", withAgent: "agent" },
+    { task: "Ověřit sklad a termín dodání", withAgent: "agent" },
+    { task: "Zkontrolovat a potvrdit objednávku", withAgent: "person" },
   ],
-  total: "čas člověka na jednu objednávku",
-  scale: "Při 20 objednávkách denně je to zhruba 9 hodin práce denně, kterou vaši lidé nemusí dělat ručně. Ilustrační výpočet.",
-  note: "Čísla jsou ilustrační. Skutečné časy ve vaší firmě změříme v odhadu návratnosti.",
+  scale: "Při větším počtu stejných objednávek denně jde o hodiny práce, které vaši lidé nemusí dělat ručně. Konkrétní čísla spočítáme z vašich objemů.",
+  note: "Ilustrační příklad: ukazuje, kdo dělá který krok, ne naměřené časy. Skutečné časy ve vaší firmě změříme v odhadu návratnosti.",
   more: {
     title: "Stejně to funguje i v jiné rutině",
     items: [
@@ -66,8 +65,8 @@ const SHEET_RELEASE = {
   caption: "Ukázka zprávy o vydání",
   title: "Verze 4.12",
   rows: [
-    ["Zadání a změny v kódu", "Zkontrolováno 6 kritérií"],
-    ["Test ve skutečném prohlížeči", "Prošlo 6 z 6"],
+    ["Zadání a změny v kódu", "Zkontrolována všechna kritéria"],
+    ["Test ve skutečném prohlížeči", "Všechny scénáře prošly"],
     ["Doklady", "Video a snímky obrazovky uloženy"],
     ["Kontrola kódu", "Schváleno"],
     ["Bezpečnostní kontrola", "Žádný otevřený nález"],
@@ -103,16 +102,16 @@ export const cs: Site = {
     ],
     footerCompany: [
       { href: "/jak-pracujeme", label: "Jak pracujeme" },
-      { href: "/vysledky", label: "Výsledky" },
+      { href: "/vysledky", label: "Jak měříme výsledek" },
       { href: "/o-nas", label: "O nás" },
       { href: "/duvera", label: "Jak chráníme vaše data" },
     ],
   },
   home: {
     metadata: {
-      title: "AI, software na míru a bezpečnost | sivak.ai",
+      title: "AI, software na míru a kyberbezpečnost | sivak.ai",
       description:
-        "AI agenti a automatizace, vývoj softwaru na míru a kybernetická bezpečnost pod jednou střechou. Začněte tou oblastí, která vaši firmu dnes nejvíc brzdí.",
+        "AI agenti a automatizace, vývoj softwaru na míru a kyberbezpečnost pod jednou střechou. Začněte tou oblastí, která vaši firmu dnes nejvíc brzdí.",
     },
     hero: {
       title: ["AI, software a kyberbezpečnost.", "Pod jednou střechou."],
@@ -142,7 +141,7 @@ export const cs: Site = {
     why: {
       id: "proc-sivak-ai",
       title: "Proč jedna firma na všechny tři",
-      lead: "Software i AI agenti mají přístup k vašim datům. Proto u nás vývoj a bezpečnost nejsou dvě oddělené zakázky.",
+      lead: "Software i AI agenti mají přístup k vašim datům. Proto u nás vývoj a kyberbezpečnost nejsou dvě oddělené zakázky.",
       items: [
         {
           title: "Co postavíme, sami prověříme",
@@ -161,7 +160,7 @@ export const cs: Site = {
     process: {
       id: "postup",
       title: "Jak spolupráce probíhá",
-      lead: "Stejný rámec pro AI, vývoj i bezpečnost. Na konci každého kroku rozhodujete vy, jestli pokračovat.",
+      lead: "Stejný rámec pro AI, vývoj i kyberbezpečnost. Na konci každého kroku rozhodujete vy, jestli pokračovat.",
       steps: PROCESS,
       link: { href: "/jak-pracujeme", label: "Jak pracujeme v jednotlivých oblastech" },
     },
@@ -292,14 +291,14 @@ export const cs: Site = {
         Q.mistake,
         Q.price,
         Q.noReturn,
-        { q: "Jak rychle uvidíme výsledek?", a: "Začínáme procesem, kde se agent zaplatí nejrychleji. Pilot trvá orientačně 4–8 týdnů; přesný termín závisí na dohodnutém zadání a dostupnosti podkladů. Od prvního dne provozu měříme, kolik práce agent odvedl a kolik času ušetřil." },
+        { q: "Jak rychle uvidíme výsledek?", a: "Začínáme procesem, kde se agent zaplatí nejrychleji. Pilot trvá zpravidla několik týdnů podle zadání a dostupnosti podkladů. Od prvního dne provozu měříme, kolik práce agent odvedl a kolik času ušetřil." },
         { q: "Jsou naše data v bezpečí?", a: "Agent má přístup jen k tomu, co ke své práci potřebuje, většinou jen ke čtení. Hesla nevidí a zkouší na kopii dat, ne v ostrém provozu. Než se k datům dostane, pokusíme se ho zneužít sami." },
         { q: "Musí agent běžet v cloudu?", a: "Nemusí. Agenty stavíme v cloudu i na vašem vlastním hardwaru s lokálními modely, které mohou běžet i v izolovaném prostředí bez přístupu k internetu. Kam smějí data, určí síťová pravidla a napojení, která dohodneme podle zakázky." },
         Q.people,
       ],
       contact: {
         title: "Ukažte nám práci, která vás zdržuje",
-        lead: "Ukažte nám práci, která vás zdržuje. Probereme proces a navrhneme, jestli má smysl jít dál.",
+        lead: "Probereme proces a navrhneme, jestli má smysl jít dál.",
       },
     },
     {
@@ -309,7 +308,7 @@ export const cs: Site = {
       metadata: {
         title: "Vývoj softwaru na míru: CRM, ERP, portály | sivak.ai",
         description:
-          "Software na míru vašemu procesu: CRM, interní systémy, e-shopy, portály a napojení na ERP. Od zadání přes prototyp a milníky po provoz.",
+          "Vývoj softwaru na míru vašemu procesu: CRM, interní systémy, e-shopy, portály a napojení na ERP. Od zadání přes prototyp a milníky po provoz.",
       },
       title: "Stavíme software na míru podle toho, jak vaše firma skutečně pracuje",
       lead: "Navrhujeme a vyvíjíme CRM, interní systémy, e-shopy a portály a napojujeme je na vaše ERP. Stavíme po milnících, každou verzi před nasazením otestujeme a software dál provozujeme.",
@@ -441,16 +440,16 @@ export const cs: Site = {
     {
       key: "security",
       path: "/bezpecnost",
-      name: "Bezpečnost",
+      name: "Kyberbezpečnost",
       metadata: {
         title: "Kyberbezpečnost: prověrka a penetrační testy | sivak.ai",
         description:
-          "Bezpečnostní prověrka, penetrační testy a ochrana proti útokům s AI. Ukážeme, kam by se útočník ve vaší firmě dostal, a pomůžeme slabá místa opravit.",
+          "Bezpečnostní prověrka, penetrační testy a ochrana proti útokům s AI. V dohodnutém rozsahu ukážeme, kam by se útočník dostal, a pomůžeme slabá místa zavřít.",
       },
       title: "Prověříme, kudy by se k vám mohl dostat útočník. Včetně útoků s AI.",
       lead: "Penetrační testy, simulované útoky a prověrka AI nástrojů. V dohodnutém rozsahu ukážeme, kam by se útočník dostal a co by to znamenalo pro provoz a data, a pomůžeme slabá místa zavřít. I u systémů od jiných dodavatelů.",
       cta: CTA_SECURITY,
-      summary: "Bezpečnostní prověrka, penetrační testy a ochrana proti útokům s AI. Ukážeme, kam by se útočník dostal, a pomůžeme slabá místa zavřít.",
+      summary: "Bezpečnostní prověrka, penetrační testy a ochrana proti útokům s AI. V dohodnutém rozsahu ukážeme, kam by se útočník dostal, a pomůžeme slabá místa zavřít.",
       sheet: {
         caption: "Ukázka nálezu ze zprávy z testu",
         title: "F-02 Export dat jiných zákazníků",

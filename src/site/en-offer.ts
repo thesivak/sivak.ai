@@ -21,7 +21,7 @@ export const METHOD = "Payback First";
 export const LADDER: Step[] = [
   {
     title: "Payback estimate",
-    text: "A 45-minute call and a one-page estimate of how much work can be saved. Then you decide whether it makes sense to go on.",
+    text: "A 45-minute introductory call and a one-page estimate of how much work can be saved. Then you decide whether it makes sense to go on.",
   },
   {
     title: "AI diagnostics",
@@ -29,7 +29,7 @@ export const LADDER: Step[] = [
   },
   {
     title: "Pilot",
-    text: "One process, roughly 4–8 weeks depending on the brief and on access to the data and documents it needs. We measure the result against the baseline and you decide whether the agent goes into operation.",
+    text: "One process, usually a few weeks, depending on the brief and on access to the data and documents it needs. We measure the result against the baseline and you decide whether the agent goes into operation.",
   },
   {
     title: "Operation",
@@ -145,13 +145,13 @@ export const DEPLOYMENT: Block = {
   columns: [
     {
       title: "Cloud",
-      text: "Agents use the most capable AI models in the cloud. You need no hardware of your own, so you start sooner.",
+      text: "Agents use capable AI models in the cloud. You need no hardware of your own, so you start sooner.",
       rows: [
-        ["Model", "Most capable cloud models"],
+        ["Model", "Cloud models"],
         ["Hardware", "None needed"],
         ["Start", "Fastest"],
       ],
-      fit: "For a fast start and top performance.",
+      fit: "For a fast start and strong performance.",
     },
     {
       title: "Your own hardware",
@@ -198,7 +198,7 @@ export const Q = {
 export const PROCESS: Step[] = [
   { title: "First call", text: "We go through what you are dealing with and what costs you the most time, money or risk. We tell you straight away whether and how we can help." },
   { title: "Scope and deliverables", text: "We agree in writing what the work includes, how we will both know it is done and when you decide on the next step." },
-  { title: "Delivery", text: "For AI and software, in milestones you see as we go. For security, a test within the agreed scope. Before anything goes live, we test it and review its security." },
+  { title: "Delivery", text: "For AI and software, in milestones you see as we go. For cybersecurity, a test within the agreed scope. Before anything goes live, we test it and review its security." },
   { title: "Handover and operation", text: "We hand over the deliverables and the agreed documentation. If we agree, we keep running and developing the system, or retest after the fixes." },
 ];
 

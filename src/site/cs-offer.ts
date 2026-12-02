@@ -19,7 +19,7 @@ export const METHOD = "Návratnost napřed";
 export const LADDER: Step[] = [
   {
     title: "Odhad návratnosti",
-    text: "45minutový hovor a jednostránkový odhad, kolik práce se dá ušetřit. Pak se rozhodnete, jestli má smysl jít dál.",
+    text: "45minutový úvodní hovor a jednostránkový odhad, kolik práce se dá ušetřit. Pak se rozhodnete, jestli má smysl jít dál.",
   },
   {
     title: "AI diagnostika",
@@ -27,7 +27,7 @@ export const LADDER: Step[] = [
   },
   {
     title: "Pilot",
-    text: "Jeden proces, orientačně 4–8 týdnů podle zadání a dostupnosti podkladů. Výsledek měříme proti výchozímu stavu a vy rozhodnete, jestli agent půjde do provozu.",
+    text: "Jeden proces, zpravidla několik týdnů podle zadání a dostupnosti podkladů. Výsledek měříme proti výchozímu stavu a vy rozhodnete, jestli agent půjde do provozu.",
   },
   {
     title: "Provoz",
@@ -177,13 +177,13 @@ export const DEPLOYMENT: Block = {
   columns: [
     {
       title: "Cloud",
-      text: "Agenti využívají nejvýkonnější AI modely v cloudu. Nepotřebujete vlastní hardware, takže začnete rychleji.",
+      text: "Agenti využívají výkonné AI modely v cloudu. Nepotřebujete vlastní hardware, takže začnete rychleji.",
       rows: [
-        ["Model", "Nejvýkonnější cloudové modely"],
+        ["Model", "Cloudové modely"],
         ["Hardware", "Není potřeba"],
         ["Start", "Nejrychlejší"],
       ],
-      fit: "Pro rychlý start a nejvyšší výkon.",
+      fit: "Pro rychlý start a vysoký výkon.",
     },
     {
       title: "Váš vlastní hardware",
@@ -234,7 +234,7 @@ export const Q = {
 export const PROCESS: Step[] = [
   { title: "Úvodní hovor", text: "Projdeme, co řešíte a co vás stojí nejvíc času, peněz nebo rizika. Řekneme vám rovnou, jestli a jak můžeme pomoct." },
   { title: "Rozsah a výstupy", text: "Písemně dohodneme, co je součástí zakázky, jak poznáme hotovou práci a kdy se rozhodujete o dalším kroku." },
-  { title: "Dodávka", text: "U AI a softwaru po milnících, které průběžně vidíte. U bezpečnosti test v dohodnutém rozsahu. Než cokoli nasadíme, otestujeme a prověříme to." },
+  { title: "Dodávka", text: "U AI a softwaru po milnících, které průběžně vidíte. U kyberbezpečnosti test v dohodnutém rozsahu. Než cokoli nasadíme, otestujeme a prověříme to." },
   { title: "Předání a provoz", text: "Předáme výstupy a dohodnutou dokumentaci. Pokud se dohodneme, systém dál provozujeme a rozvíjíme, nebo po opravách zopakujeme test." },
 ];
 

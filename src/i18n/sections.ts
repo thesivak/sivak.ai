@@ -27,7 +27,7 @@ export const PAGE_SECTION_IDS: readonly Record<Locale, string>[] = [
   { cs: "faze", en: "phases" },
   { cs: "zasady", en: "principles" },
   { cs: "co-nedelame", en: "what-we-dont-do" },
-  { cs: "bezpecnostni-proverka", en: "security-review" },
+  { cs: "tri-cesty", en: "three-paths" },
   // How we protect your data
   { cs: "pristupy", en: "access" },
   { cs: "kde-bezi-data", en: "where-data-lives" },
@@ -40,7 +40,7 @@ export const PAGE_SECTION_IDS: readonly Record<Locale, string>[] = [
   { cs: "co-agent-udela", en: "what-an-agent-does" },
   { cs: "pro-koho", en: "who-we-work-for" },
   { cs: "sluzby", en: "services" },
-  { cs: "z-praxe", en: "case-study" },
+  { cs: "z-praxe", en: "in-practice" },
   { cs: "co-dostanete", en: "what-you-get" },
   { cs: "mantinely", en: "guardrails" },
   { cs: "kde-agenti-bezi", en: "where-agents-run" },
@@ -57,17 +57,17 @@ export const SHARED_SECTION_IDS: readonly string[] = ["main", "steps", "question
 /** Home page sections that moved to another page with the three-pillar home page (December 2026), in both
     languages: a link in circulation ("/#pro-koho", "/en#case-study") is sent on to the section's new place
     (the inline script in src/components/site/Home.astro). */
-const MOVED: { ids: Record<Locale, string>; page: Record<Locale, string> }[] = [
+const MOVED: { ids: Record<Locale, string>; page: Record<Locale, string>; aliases?: string[] }[] = [
   { ids: { cs: "co-agent-udela", en: "what-an-agent-does" }, page: { cs: "/ai-reseni", en: "/en/ai-solutions" } },
   { ids: { cs: "pro-koho", en: "who-we-work-for" }, page: { cs: "/ai-reseni", en: "/en/ai-solutions" } },
   { ids: { cs: "sluzby", en: "services" }, page: { cs: "/ai-reseni", en: "/en/ai-solutions" } },
-  { ids: { cs: "z-praxe", en: "case-study" }, page: { cs: "/ai-reseni", en: "/en/ai-solutions" } },
+  { ids: { cs: "z-praxe", en: "in-practice" }, page: { cs: "/ai-reseni", en: "/en/ai-solutions" }, aliases: ["case-study"] },
   { ids: { cs: "co-nedelame", en: "what-we-dont-do" }, page: { cs: "/jak-pracujeme", en: "/en/how-we-work" } },
 ];
 /** For each home page: a moved section's id, in either language, → its new place in this language. */
 export const MOVED_SECTIONS: Record<Locale, Record<string, string>> = {
-  cs: Object.fromEntries(MOVED.flatMap(({ ids, page }) => [ids.cs, ids.en].map((id) => [id, `${page.cs}#${ids.cs}`]))),
-  en: Object.fromEntries(MOVED.flatMap(({ ids, page }) => [ids.cs, ids.en].map((id) => [id, `${page.en}#${ids.en}`]))),
+  cs: Object.fromEntries(MOVED.flatMap(({ ids, page, aliases = [] }) => [ids.cs, ids.en, ...aliases].map((id) => [id, `${page.cs}#${ids.cs}`]))),
+  en: Object.fromEntries(MOVED.flatMap(({ ids, page, aliases = [] }) => [ids.cs, ids.en, ...aliases].map((id) => [id, `${page.en}#${ids.en}`]))),
 };
 
 /** The heading ids the service pages had before December 2026 (#offers-title, #block-N-title, the same in both
@@ -81,11 +81,13 @@ export const LEGACY_SERVICE_ANCHORS: Record<"ai" | "software" | "security", Reco
     "offers-title": OFFER,
     "block-0-title": { cs: "kde-agenti-bezi", en: "where-agents-run" },
     "block-1-title": { cs: "mantinely", en: "guardrails" },
+    "case-study": { cs: "z-praxe", en: "in-practice" },
   },
   software: {
     "offers-title": OFFER,
     "block-0-title": OFFER,
-    "block-1-title": { cs: "z-praxe", en: "case-study" },
+    "block-1-title": { cs: "z-praxe", en: "in-practice" },
+    "case-study": { cs: "z-praxe", en: "in-practice" },
     "block-2-title": { cs: "jak-dodavame", en: "how-we-deliver" },
   },
   security: {
@@ -94,6 +96,14 @@ export const LEGACY_SERVICE_ANCHORS: Record<"ai" | "software" | "security", Reco
     "block-1-title": { cs: "utoky-s-ai", en: "ai-attacks" },
     "block-2-title": { cs: "regulace", en: "regulation" },
   },
+};
+
+/** Section ids renamed in December 2026 (each still names its section on any page that has it): the language switch
+    and the pages' inline scripts follow them to the new id. */
+export const RENAMED_SECTION_IDS: Record<string, Pair> = {
+  "case-study": { cs: "z-praxe", en: "in-practice" },
+  "bezpecnostni-proverka": { cs: "tri-cesty", en: "three-paths" },
+  "security-review": { cs: "tri-cesty", en: "three-paths" },
 };
 
 /** The fragment to carry to the page's version in `lang`: the section's id in that language, an id both
@@ -106,7 +116,7 @@ export function sectionHashIn(hash: string, lang: Locale): string {
   } catch {
     return "";
   }
-  const pair = [...SECTION_IDS, ...PAGE_SECTION_IDS].find((pair) => pair.cs === id || pair.en === id);
+  const pair = [...SECTION_IDS, ...PAGE_SECTION_IDS].find((pair) => pair.cs === id || pair.en === id) ?? RENAMED_SECTION_IDS[id];
   if (pair) return `#${pair[lang]}`;
   return SHARED_SECTION_IDS.includes(id) ? `#${id}` : "";
 }

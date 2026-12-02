@@ -1,13 +1,10 @@
 import { MIREK_LINKEDIN_URL, PRIVACY_POLICY_URL } from "../lib/site";
 import {
-  CASE,
-  CONTROL,
   CTA_DIAGNOSTICS,
   CTA_ENQUIRY,
   CTA_ESTIMATE,
   DEPLOYMENT,
   INDUSTRIES,
-  LADDER,
   METHOD,
   NOT_DOING,
   NOT_DOING_ID,
@@ -36,15 +33,20 @@ const otherIndustries = (current: keyof typeof INDUSTRIES): Section => ({
   items: Object.entries(INDUSTRIES).filter(([key]) => key !== current).map(([, item]) => item),
   link: { href: "/vysledky", label: "Jak měříme výsledek" },
 });
-/** Čtyři fáze spolupráce, na oborových stránkách stejné. */
-const LADDER_STEPS: Section = {
-  kind: "steps",
-  id: "postup",
-  title: "Od odhadu k agentovi v provozu",
-  lead: "Čtyři fáze. Na konci každé se rozhodujete vy, jestli pokračovat. Bez návratnosti nestavíme.",
-  from: 0,
-  items: LADDER,
-};
+/** Jak agent v oboru pracuje: jedna oborová věta a odkaz na /ai-reseni, kde jsou mantinely, nasazení a fáze
+    popsané jednou (oborové stránky je neopakují, aby se texty webu nepřekrývaly). */
+const howItWorks = (specific: string): Section => ({
+  kind: "prose",
+  id: "jak-to-funguje",
+  title: "Jak agent pracuje a kde běží",
+  text: [
+    specific,
+    "Mantinely agenta, nasazení v cloudu nebo na vašem serveru a postup od odhadu návratnosti po provoz popisujeme na stránce AI řešení.",
+  ],
+  link: { href: "/ai-reseni#mantinely", label: "AI řešení: jak agenti pracují" },
+});
+/** Oborové stránky patří k AI řešením (drobečková navigace) */
+const AI_PARENT = { href: "/ai-reseni", label: "AI řešení" };
 const HOW_WE_WORK = { href: "/jak-pracujeme", label: "Jak pracujeme: od odhadu po provoz" };
 /** Bolesti slovy klientů: typické situace v oboru, žádné citace konkrétních firem a žádná jména. */
 const voices = (who: string, items: string[]): Section => ({
@@ -59,6 +61,7 @@ export const pages = {
   manufacturing: {
     path: "/ai-pro-vyrobni-firmy",
     area: "ai",
+    parent: AI_PARENT,
     name: "AI pro výrobní firmy",
     metadata: {
       title: "AI pro výrobní firmy: agenti přímo ve vašem ERP | sivak.ai",
@@ -117,19 +120,21 @@ export const pages = {
           "Nebavíme se s vámi o modelech a technologiích. Bavíme se o tom, kolik práce a peněz ušetříte a kdy se investice vrátí. Proto s námi obvykle jedná majitel nebo generální, finanční či provozní ředitel.",
         ],
       },
-      CONTROL,
-      DEPLOYMENT,
-      LADDER_STEPS,
+      howItWorks("Agent pracuje přímo ve vašem ERP, ať je to Helios, K2, ABRA, Money, SAP Business One, nebo jiný systém; kde chybí napojení, ovládá ho přes obrazovku. Do ERP připraví jen návrh, objednávku nebo zaúčtování potvrzuje váš člověk."),
       {
         kind: "questions",
         id: "otazky",
         title: "Na co se výrobní firmy ptají",
         items: [
           Q.erp,
-          Q.mistake,
-          Q.price,
-          Q.noReturn,
-          Q.where,
+          {
+            q: "Zvládne agent objednávky v PDF i v Excelu?",
+            a: "Ano, to je typická práce: agent přečte objednávku z e-mailu, PDF nebo Excelu, dohledá zákazníka a položky a připraví ji v ERP. Nejasnosti označí ke kontrole a objednávku potvrzuje váš člověk.",
+          },
+          {
+            q: "Vyplatí se agent i u malých objednávek?",
+            a: "Malá objednávka dá na vyřízení stejně práce jako velká, takže právě u nich bývá rutina nejdražší. Jestli se agent vyplatí, ukáže odhad návratnosti z vašich objemů.",
+          },
           Q.people,
         ],
       },
@@ -145,6 +150,7 @@ export const pages = {
   software: {
     path: "/ai-pro-softwarove-firmy",
     area: "ai",
+    parent: AI_PARENT,
     name: "AI pro softwarové firmy",
     metadata: {
       title: "AI agenti pro softwarové a SaaS firmy | sivak.ai",
@@ -194,15 +200,6 @@ export const pages = {
         link: HOW_WE_WORK,
       },
       {
-        kind: "work",
-        id: "z-praxe",
-        title: "Ilustrační scénář: tým AI agentů v softwarové firmě",
-        lead: "Jaké úlohy mohou agenti v softwarové firmě převzít vedle lidí z podpory, testování a vývoje a jak jsou nastavení. Jde o ilustrační scénář, ne o popis konkrétní zakázky.",
-        columns: CASE.columns,
-        rows: CASE.agents,
-        facts: CASE.facts,
-      },
-      {
         kind: "prose",
         id: "pro-koho",
         title: "Pro koho pracujeme",
@@ -212,9 +209,7 @@ export const pages = {
           "Nebavíme se s vámi o modelech. Bavíme se o tom, kolik času vašim lidem ušetříme a kdy se investice vrátí.",
         ],
       },
-      CONTROL,
-      DEPLOYMENT,
-      LADDER_STEPS,
+      howItWorks("Agenti pro testování a vývoj pracují mimo ostrý provoz, ve vašem testovacím prostředí. Do firemních systémů mají přístup jen ke čtení a změnu v kódu schvaluje a nasazuje člověk."),
       {
         kind: "questions",
         id: "otazky",
@@ -232,10 +227,10 @@ export const pages = {
             q: "Jak poznáme, co agent při testu opravdu ověřil?",
             a: "Každý test doloží snímky obrazovky a videem. Výsledek je prošlo, neprošlo, nebo nelze ověřit, takže nejasný případ nevydává za úspěch.",
           },
-          Q.mistake,
-          Q.price,
-          Q.noReturn,
-          Q.where,
+          {
+            q: "Jak často se bezpečnost aplikace prověřuje?",
+            a: "Podle toho, jak často vydáváte. Po změnách testy opakujeme a u AI funkcí zkoušíme prompt injection, únik dat a příliš široká oprávnění. Rytmus testů dohodneme podle vašeho vývoje.",
+          },
         ],
       },
       otherIndustries("software"),
@@ -250,6 +245,7 @@ export const pages = {
   commerce: {
     path: "/ai-pro-obchod-a-eshopy",
     area: "ai",
+    parent: AI_PARENT,
     name: "AI pro obchod a e-shopy",
     metadata: {
       title: "AI agenti pro obchodní firmy a e-shopy | sivak.ai",
@@ -308,9 +304,7 @@ export const pages = {
           "Nebavíme se s vámi o modelech a technologiích. Bavíme se o tom, kolik práce a peněz ušetříte a kdy se investice vrátí.",
         ],
       },
-      CONTROL,
-      DEPLOYMENT,
-      LADDER_STEPS,
+      howItWorks("Agent čte objednávky a dotazy ze sdílené schránky a dohledává data v e-shopu, skladu a historii zákazníka. Zákazníkům sám neodpovídá: odpověď připraví a odesílá ji váš člověk."),
       {
         kind: "questions",
         id: "otazky",
@@ -324,10 +318,10 @@ export const pages = {
             q: "Odpovídá agent zákazníkům sám?",
             a: "Ne. Agent dotaz prošetří a odpověď připraví. Odesílá ji váš člověk.",
           },
-          Q.mistake,
-          Q.price,
-          Q.noReturn,
-          Q.where,
+          {
+            q: "Zvládne agent produktová data od různých dodavatelů?",
+            a: "Ano. Agent přečte ceník nebo katalogový list dodavatele, doplní parametry a připraví produktové karty ve vašem systému. Chybějící údaje označí a karty zveřejňuje váš člověk.",
+          },
           Q.people,
         ],
       },
@@ -344,14 +338,14 @@ export const pages = {
     path: "/jak-pracujeme",
     name: "Jak pracujeme",
     metadata: {
-      title: "Jak pracujeme: AI, vývoj softwaru i bezpečnost | sivak.ai",
+      title: "Jak pracujeme: AI, software a kyberbezpečnost | sivak.ai",
       description:
         "Jak u nás probíhá zakázka: úvodní hovor, písemný rozsah, dodávka po milnících a předání. U AI navíc metoda Návratnost napřed: bez návratnosti nestavíme.",
     },
     title: "Postup, který znáte předem",
     lead: "Podle zadání jdeme jednou ze tří cest: AI agenti, software na míru, nebo bezpečnostní prověrka. U každé víte, co je výstupem, a na konci kroku se rozhodujete vy, jestli pokračovat.",
     sheet: {
-      caption: "Ukázka jednostránkového odhadu návratnosti",
+      caption: "Ukázka jednostránkového odhadu návratnosti – postup pro AI agenty",
       title: "Proces: příjem objednávek z e-mailu",
       rows: [
         ["Dnes", "Ruční přepis z e-mailu a PDF do ERP"],
@@ -368,12 +362,12 @@ export const pages = {
         kind: "steps",
         id: "spolecny-postup",
         title: "Společný postup pro všechny tři oblasti",
-        lead: "Stejný rámec pro AI, vývoj softwaru i bezpečnost. Na konci každého kroku rozhodujete vy, jestli pokračovat.",
+        lead: "Stejný rámec pro AI, vývoj softwaru i kyberbezpečnost. Na konci každého kroku rozhodujete vy, jestli pokračovat.",
         items: PROCESS,
       },
       {
         kind: "index",
-        id: "bezpecnostni-proverka",
+        id: "tri-cesty",
         title: "Tři cesty podle zadání",
         lead: "U každé víte, co je výstupem. Podrobný postup najdete na stránce každé oblasti.",
         items: [
@@ -406,8 +400,8 @@ export const pages = {
         items: [
           {
             title: "0 · Odhad návratnosti",
-            text: "V 45minutovém hovoru projdeme proces, který vás stojí nejvíc práce. Potom dostanete jednostránkový odhad. Rozhodnete se, jestli chcete diagnostiku.",
-            points: ["45minutový hovor", "Jednostránkový odhad návratnosti", "K ničemu vás nezavazuje"],
+            text: "V 45minutovém úvodním hovoru projdeme proces, který vás stojí nejvíc práce. Potom dostanete jednostránkový odhad. Rozhodnete se, jestli chcete diagnostiku.",
+            points: ["Krátký úvodní hovor", "Jednostránkový odhad návratnosti", "K ničemu vás nezavazuje"],
           },
           {
             title: "1 · AI diagnostika",
@@ -416,8 +410,8 @@ export const pages = {
           },
           {
             title: "2 · Pilot",
-            text: "Postavíme agenta na jeden proces. Trvá orientačně 4–8 týdnů podle zadání a dostupnosti podkladů, má dohodnutý rozsah a výsledek měříme proti výchozímu stavu, který spolu změříme před startem. Rozhodnete se, jestli agent půjde do provozu.",
-            points: ["Jeden proces", "Orientačně 4–8 týdnů", "Měřeno proti výchozímu stavu"],
+            text: "Postavíme agenta na jeden proces. Trvá zpravidla několik týdnů podle zadání a dostupnosti podkladů, má dohodnutý rozsah a výsledek měříme proti výchozímu stavu, který spolu změříme před startem. Rozhodnete se, jestli agent půjde do provozu.",
+            points: ["Jeden proces", "Zpravidla několik týdnů", "Měřeno proti výchozímu stavu"],
           },
           {
             title: "3 · Provoz",
@@ -451,7 +445,7 @@ export const pages = {
           },
           {
             q: "Jak vypadá pilot a provoz?",
-            a: "Pilot je jeden proces, orientačně 4–8 týdnů podle zadání a dostupnosti podkladů; výsledek měříme proti výchozímu stavu. Provoz zahrnuje monitoring, úpravy a opakované bezpečnostní testy a jeho rozsah a podmínky máte písemně.",
+            a: "Pilot je jeden proces, zpravidla několik týdnů podle zadání a dostupnosti podkladů; výsledek měříme proti výchozímu stavu. Provoz zahrnuje monitoring, úpravy a opakované bezpečnostní testy a jeho rozsah a podmínky máte písemně.",
           },
           {
             q: "Co když se pilot neosvědčí?",
@@ -475,24 +469,24 @@ export const pages = {
   results: {
     path: "/vysledky",
     area: "ai",
-    name: "Výsledky",
+    name: "Jak měříme výsledek",
     metadata: {
       title: "Jak měříme výsledek | sivak.ai",
       description:
         "Co AI agenti dělají, jak jsou nastavení a jak jejich práci měříme proti výchozímu stavu: odvedená práce, ušetřený čas a záznam každého kroku.",
     },
     title: "Výsledek měříme proti výchozímu stavu",
-    lead: "Co agenti dělají, jak jsou nastavení a jak jejich práci měříme. Scénář níže je ilustrační a klienty nejmenujeme.",
+    lead: "Jak u AI agentů měříme výsledek: proti výchozímu stavu, který spolu změříme před startem, a od prvního dne provozu. Klienty nejmenujeme.",
     cta: [CTA_ESTIMATE, CTA_DIAGNOSTICS],
     sections: [
       {
-        kind: "work",
+        kind: "prose",
         id: "softwarova-firma",
         title: "Ilustrační scénář: tým AI agentů v softwarové firmě",
-        lead: "Jaké úlohy mohou agenti v softwarové firmě převzít vedle lidí z podpory, testování a vývoje a jak jsou nastavení. Jde o ilustrační scénář, ne o popis konkrétní zakázky.",
-        columns: CASE.columns,
-        rows: CASE.agents,
-        facts: CASE.facts,
+        text: [
+          "Jaké úlohy mohou agenti převzít vedle lidí z podpory, testování a vývoje a jak jsou nastavení, ukazujeme jako ilustrační scénář na stránce AI řešení. Tady popisujeme, jak u každého projektu měříme výsledek.",
+        ],
+        link: { href: "/ai-reseni#z-praxe", label: "Ilustrační scénář na stránce AI řešení" },
       },
       {
         kind: "points",
@@ -516,7 +510,7 @@ export const pages = {
     ],
     contact: {
       title: "Zjistěte, jaký výsledek by vyšel u vás",
-      lead: "V 45minutovém hovoru projdeme váš proces a pošleme jednostránkový odhad návratnosti.",
+      lead: "V krátkém úvodním hovoru projdeme váš proces a pošleme jednostránkový odhad návratnosti.",
       cta: [CTA_ESTIMATE, CTA_DIAGNOSTICS],
     },
   },
@@ -527,10 +521,10 @@ export const pages = {
     metadata: {
       title: "O nás | sivak.ai",
       description:
-        "Proč sivak.ai prodává výsledek, a ne technologii. Krátký manifest, který píše zakladatel Mirek Sivák: návratnost předem a rozhoduje člověk.",
+        "Kdo stojí za sivak.ai a čeho se držíme: AI agenti, software na míru a kyberbezpečnost pod jednou střechou. Text píše Mirek Sivák.",
     },
     title: "Firmy nepotřebují další systém. Potřebují, aby práce ubylo.",
-    lead: "Proč sivak.ai dělá to, co dělá, a čeho se držíme. Krátký manifest zakladatele. Píše Mirek Sivák.",
+    lead: "Proč sivak.ai dělá to, co dělá, a čeho se držíme. Píše Mirek Sivák.",
     cta: [CTA_ENQUIRY],
     sections: [
       {
@@ -619,7 +613,7 @@ export const pages = {
     metadata: {
       title: "Jak chráníme vaše data a přístupy | sivak.ai",
       description:
-        "Jak zacházíme s daty, přístupy a podklady klientů: jen nutná oprávnění, hesla mimo agenty, provoz v cloudu i u vás, bezpečnostní testy jen s písemným souhlasem.",
+        "Jak zacházíme s daty, přístupy a podklady klientů: jen nutná oprávnění, hesla mimo agenty, provoz v cloudu i u vás, testy jen s písemným souhlasem.",
     },
     title: "Jak chráníme vaše data a přístupy",
     lead: "Pracujeme s vašimi systémy a daty a při bezpečnostních prověrkách i s tím, kde jsou slabá místa. Tady popisujeme, jak s tím zacházíme: odpovědi pro vaše IT a vedení dřív, než nám cokoli svěříte.",

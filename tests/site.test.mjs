@@ -273,28 +273,23 @@ test("positioning: by problem, not by industry", () => {
 
 // What an agent does instead of people, on one routine (moved from the home page to the AI page), with no security talk in it
 for (const [lang, site, word] of [["cs", cs, /ilustrační/iu], ["en", en, /illustrative/iu]]) {
-  test(`${lang}: the AI page shows what an agent does instead of people, with illustrative numbers`, () => {
+  test(`${lang}: the AI page shows what an agent does instead of people, without invented figures`, () => {
     const gain = site.services.find((service) => service.key === "ai").blocks.find((block) => block.kind === "gain");
     assert.ok(!("gain" in site.home) && !("system" in site.home), "the home page is a signpost now");
     assert.doesNotMatch(JSON.stringify(gain), /bezpečn|útok|zaútoč|security|attack/iu);
-    // Every number in it is labelled: the figure, the note under it and the daily total
-    for (const text of [gain.tag, gain.note, gain.scale]) assert.match(text, word, text);
+    // No figures at all (December 2026): who does which step, the scale in words, the real numbers from the client
+    assert.doesNotMatch(JSON.stringify(gain), /\d/u);
+    assert.match(gain.tag, word);
+    assert.match(gain.note, word);
+    assert.match(gain.scale, lang === "cs" ? /Konkrétní čísla spočítáme z vašich objemů/u : /We calculate the real figures from your volumes/u);
     // The agent takes over steps, a person still confirms: the last step stays with a person
     assert.ok(gain.steps.length >= 4);
-    assert.ok(gain.steps.filter((step) => !step.after).length >= 3);
-    assert.ok(gain.steps.at(-1).after > 0);
-    // The routine: half an hour of a person's work today, two minutes with an agent
-    const before = gain.steps.reduce((sum, step) => sum + step.before, 0);
-    const person = gain.steps.reduce((sum, step) => sum + (step.after ?? 0), 0);
-    assert.equal(before, 30);
-    assert.equal(person, 2);
-    // The daily total matches the steps: orders a day times a person's minutes saved per order, roughly
-    const orders = Number(gain.scale.match(/\d+/)[0]);
-    const hours = (orders * (before - person)) / 60;
-    const stated = Number(gain.scale.match(/(\d+(?:[.,]\d+)?) (?:hodin|hours)/u)[1].replace(",", "."));
-    assert.ok(Math.abs(stated - hours) <= 0.5, `${gain.scale} (${hours} h)`);
+    assert.ok(gain.steps.filter((step) => step.withAgent === "agent").length >= 3);
+    assert.equal(gain.steps.at(-1).withAgent, "person");
     assert.equal(gain.more.items.length, 4);
     for (const item of gain.more.items) assert.ok(item.agent && item.person, item.area);
+    // The template draws no minutes and no totals any more
+    assert.doesNotMatch(read("src/components/site/AgentGain.astro"), /gain-min|gain-total|minutes\(/u);
   });
 }
 

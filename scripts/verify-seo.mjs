@@ -94,6 +94,20 @@ const headAlternates = (h) =>
 const switches = (h) => [...h.matchAll(/<a [^>]*data-lang-switch="[^"]+"[^>]*>/g)].map((m) => m[0].match(/href="([^"]+)"/)?.[1]);
 const meta = (h, attr, name) => h.match(new RegExp(`<meta ${attr}="${name}" content="([^"]+)"`))?.[1];
 const builtHtml = readdirSync(dist, { recursive: true }).filter((file) => file.endsWith(".html")).map((file) => file.replaceAll("\\", "/"));
+
+console.log("== home page URL");
+// One address for the Czech home page everywhere: canonical, hreflang, og:url, JSON-LD, breadcrumbs and the sitemap
+{
+  const h = html("/");
+  const en = html("/en");
+  const alternates = (page) => [...page.slice(0, page.indexOf("</head>")).matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => [m[1], m[2]]);
+  ok(canonical(h) === `${SITE}/` && meta(h, "property", "og:url") === `${SITE}/`, `/: canonical and og:url are ${SITE}/ (${canonical(h)}, ${meta(h, "property", "og:url")})`);
+  ok(JSON.stringify(alternates(h)) === JSON.stringify([["cs", `${SITE}/`], ["en", `${SITE}/en`], ["x-default", `${SITE}/`]]) && JSON.stringify(alternates(en)) === JSON.stringify(alternates(h)), "/ and /en: hreflang cs and x-default point at the home page with its slash");
+  ok(canonical(en) === `${SITE}/en`, `/en: canonical ${canonical(en)}`);
+  const everyBuilt = builtHtml.map((file) => readFileSync(`${dist}/${file}`, "utf8"));
+  ok(everyBuilt.every((page) => !/"https:\/\/www\.sivak\.ai"(?!\/)|href="https:\/\/www\.sivak\.ai"|content="https:\/\/www\.sivak\.ai"/.test(page)), `no page names ${SITE} without the slash (canonical, hreflang, og:url, JSON-LD)`);
+}
+
 for (const path of REMOVED) {
   const stem = path.slice(1);
   ok(!builtHtml.some((file) => file === `${stem}.html` || file.startsWith(`${stem}/`)), `${path}: no page is built (the Worker redirects it)`);
@@ -259,6 +273,10 @@ const FORBIDDEN = [
   [/\d[\d\s\u00a0.,]*(?:Kč|CZK|EUR)\b|€\s*\d/u, "prices"],
   // Price terms without an amount: free, fixed price, deductions, fees (the client gets them in the proposal)
   [/zdarma|bezplatn|pevn\p{L}* cen|(?<!\p{L})cen(?:a|u|ou)(?!\p{L})|odečt|odečí|odpoč|poplat|(?<!\p{L})placen|\bfree\b|fixed[- ]price|\bfees?\b|deduct|\bpricing\b|\bprice (?:of|you)\b/iu, "price terms"],
+  // Invented figures (December 2026): no delivery ranges in weeks, no counts of orders, hours or minutes, no "6 of 6";
+  // 45 minutes only as the length of the introductory call
+  [/\d+\s*[–-]\s*\d+\s*(?:týdn|weeks?)|\b\d+\s+(?:objednáv\p{L}*|orders?|hodin\p{L}*|hours?|min(?:ut\p{L}*)?)(?!\p{L})|\b\d+ z \d+\b|\b\d+ of \d+\b|\b\d+\s+(?:kritéri|criteria)/iu, "invented figures"],
+  [/45\s?-?\s?minut\p{L}*(?!\p{L})(?!\s+(?:úvodn|introductory))/iu, "45 minutes other than the introductory call"],
   // Case studies: the site shows illustrative scenarios
   [/případov\p{L}* studi|case stud/iu, "case studies"],
   // Promises the work cannot guarantee: no disruption, "we stand behind", "before an attacker does"
@@ -279,7 +297,9 @@ for (const file of builtHtml) {
   const text = raw.replace(/<script(?![^>]*application\/ld\+json)\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, "");
   // Everything is checked; only the exact contact name in its card and contactPoint is let through
   const checked = exemptContacts(text);
-  const hits = FORBIDDEN.filter(([rule]) => rule.test(checked)).map(([, why]) => why);
+  // The privacy policy states real periods and limits (24 hours, submissions per 10 minutes): not invented figures
+  const rules = file === "ochrana-osobnich-udaju.html" ? FORBIDDEN.filter(([, why]) => why !== "invented figures") : FORBIDDEN;
+  const hits = rules.filter(([rule]) => rule.test(checked)).map(([, why]) => why);
   // Former projects and years: the whole published page, only #zakladatel on /o-nas left out
   const rest = file === "o-nas.html" ? text.replace(founderSection, "") : text;
   // Names in the head (title, description, og/twitter) are spelled "Mirek Sivák", never declined

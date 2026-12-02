@@ -30,7 +30,8 @@ import type { Section, Site } from "./types";
 
 const HOW_WE_WORK = { href: HOW_WE_WORK_PATH, label: "How we work: from estimate to operation" };
 
-/** What an agent does instead of your people, shown on one routine (AgentGain.astro). Every number is illustrative. */
+/** What an agent does instead of your people, shown on one routine (AgentGain.astro). An illustration without
+    figures: only who does which step; the real times come from the client's volumes. */
 const GAIN: Section = {
   kind: "gain",
   id: "what-an-agent-does",
@@ -41,17 +42,15 @@ const GAIN: Section = {
   columns: ["Step", "Today", "With an agent"],
   person: "Person",
   agent: "Agent",
-  unit: "min",
   steps: [
-    { task: "Read the email and open the order PDF", before: 3 },
-    { task: "Look up the customer and their prices", before: 6 },
-    { task: "Retype the items into the ERP", before: 13 },
-    { task: "Check stock and the delivery date", before: 5 },
-    { task: "Check and confirm the order", before: 3, after: 2 },
+    { task: "Read the email and open the order PDF", withAgent: "agent" },
+    { task: "Look up the customer and their prices", withAgent: "agent" },
+    { task: "Retype the items into the ERP", withAgent: "agent" },
+    { task: "Check stock and the delivery date", withAgent: "agent" },
+    { task: "Check and confirm the order", withAgent: "person" },
   ],
-  total: "a person's time per order",
-  scale: "At 20 orders a day, that is roughly 9 hours of work a day your people no longer do by hand. An illustrative calculation.",
-  note: "The numbers are illustrative. We measure the real times in your company in the payback estimate.",
+  scale: "At a higher volume of the same orders each day, that is hours of work your people would not have to do by hand. We calculate the real figures from your volumes.",
+  note: "An illustrative example: it shows who does which step, not measured times. We measure the real times in your company in the payback estimate.",
   more: {
     title: "The same split works in other routines",
     items: [
@@ -68,8 +67,8 @@ const SHEET_RELEASE = {
   caption: "Example of a release report",
   title: "Release 4.12",
   rows: [
-    ["Spec and code changes", "6 criteria reviewed"],
-    ["Test in a real browser", "6 of 6 passed"],
+    ["Spec and code changes", "All criteria reviewed"],
+    ["Test in a real browser", "All scenarios passed"],
     ["Evidence", "Video and screenshots saved"],
     ["Code review", "Approved"],
     ["Security check", "No open findings"],
@@ -108,7 +107,7 @@ export const en: Site = {
   },
   home: {
     metadata: {
-      title: "AI, custom software and security | sivak.ai",
+      title: "AI, custom software and cybersecurity | sivak.ai",
       description:
         "AI agents and automation, custom software development and cybersecurity under one roof. Start with whatever holds your company back the most.",
     },
@@ -140,7 +139,7 @@ export const en: Site = {
     why: {
       id: "why-sivak-ai",
       title: "Why one company for all three",
-      lead: "Software and AI agents both get access to your data. That is why development and security are not two separate jobs for us.",
+      lead: "Software and AI agents both get access to your data. That is why development and cybersecurity are not two separate jobs for us.",
       items: [
         {
           title: "We test what we build",
@@ -159,7 +158,7 @@ export const en: Site = {
     process: {
       id: "process",
       title: "How we work with you",
-      lead: "The same framework for AI, software and security. At the end of each step, you decide whether to go on.",
+      lead: "The same framework for AI, software and cybersecurity. At the end of each step, you decide whether to go on.",
       steps: PROCESS,
       link: { href: HOW_WE_WORK_PATH, label: "How we work in each area" },
     },
@@ -270,7 +269,7 @@ export const en: Site = {
         { ...DEPLOYMENT, id: "where-agents-run" },
         {
           kind: "work",
-          id: "case-study",
+          id: "in-practice",
           title: "An illustrative scenario: a team of AI agents at a software company",
           lead: "The tasks agents can take on at a software company alongside the people in support, testing and development, and how they are set up. An illustrative scenario, not a description of a specific project.",
           columns: CASE.columns,
@@ -289,14 +288,14 @@ export const en: Site = {
         Q.mistake,
         Q.price,
         Q.noReturn,
-        { q: "How soon will we see results?", a: "We start with the process where an agent pays off fastest. A pilot takes roughly 4–8 weeks; the exact timing depends on the agreed brief and on access to the data and documents. From the first day of operation we measure how much work the agent does and how much time it saves." },
+        { q: "How soon will we see results?", a: "We start with the process where an agent pays off fastest. A pilot usually takes a few weeks, depending on the brief and on access to the data and documents. From the first day of operation we measure how much work the agent does and how much time it saves." },
         { q: "Is our data safe?", a: "The agent only gets access to what its job requires, usually read-only. It never sees passwords and tries things out on a copy of your data, not in live operations. Before it reaches your data, we try to misuse it ourselves." },
         { q: "Does the agent have to run in the cloud?", a: "No. We build agents in the cloud and on your own hardware with local models, which can also run in an isolated environment without internet access. The network rules and integrations we agree for the project decide where data may go." },
         Q.people,
       ],
       contact: {
         title: "Show us the work that slows you down",
-        lead: "Show us the work that slows you down. We will go through the process and suggest whether it makes sense to go further.",
+        lead: "We will go through the process and suggest whether it makes sense to go further.",
       },
     },
     {
@@ -386,7 +385,7 @@ export const en: Site = {
         },
         {
           kind: "compare",
-          id: "case-study",
+          id: "in-practice",
           title: "Typical briefs",
           lead: "Illustrative scenarios of the briefs companies come to us with. They do not describe specific projects.",
           columns: [
@@ -438,16 +437,16 @@ export const en: Site = {
     {
       key: "security",
       path: "/en/security",
-      name: "Security",
+      name: "Cybersecurity",
       metadata: {
         title: "Cybersecurity: security review and pen testing | sivak.ai",
         description:
-          "Security reviews, penetration tests and protection against AI-driven attacks. We show how far an attacker would get in your company and help fix the gaps.",
+          "Security reviews, penetration tests and protection against AI-driven attacks. Within an agreed scope, we show how far an attacker would get and help fix it.",
       },
       title: "We test how an attacker could get into your company. AI-driven attacks included.",
       lead: "Penetration tests, simulated attacks and reviews of AI tools. Within an agreed scope, we show how far an attacker would get and what it would mean for your operations and data, then help close the gaps. Systems built by other suppliers included.",
       cta: CTA_SECURITY,
-      summary: "Security reviews, penetration tests and protection against AI-driven attacks. We show how far an attacker would get and help close the gaps.",
+      summary: "Security reviews, penetration tests and protection against AI-driven attacks. Within an agreed scope, we show how far an attacker would get and help close the gaps.",
       sheet: {
         caption: "Example of a finding from a test report",
         title: "F-02 Exporting other customers' data",
@@ -482,7 +481,7 @@ export const en: Site = {
           },
           {
             title: "Penetration tests",
-            text: "We look for weaknesses that lead to your data or can stop your operations, and show how far they reach. Whoever built the system.",
+            text: "We look for weaknesses that lead to your data or can stop your operations, and show how far they reach — regardless of who built the system.",
             points: ["Web and mobile applications", "APIs", "Networks and cloud"],
           },
           {

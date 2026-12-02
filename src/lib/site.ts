@@ -18,6 +18,8 @@ export const GA_MEASUREMENT_ID = "G-S98V3B32ZL";
 
 export const COMPANY = {
   brand: "sivak.ai",
+  // The brand as people write it in words (search queries, speech); the JSON-LD's alternateName
+  alternateName: "Sivak AI",
   // Name and seat (sídlo) as recorded in the commercial register on 20 November 2026. Register entry:
   // Krajský soud v Ostravě, oddíl C, vložka 98925 (the footer copy in src/site/{cs,en}.ts and the privacy
   // policy). Name and seat are shown in the footer's legal line, the privacy policy (controller), the
@@ -64,6 +66,9 @@ export const PEOPLE: Person[] = [
 
 /** The founder's job title in the structured data (Organization.founder, the Person node on /o-nas) */
 const FOUNDER_JOB_TITLE = "Founder";
+/** The page that introduces him, and his node there: Organization.founder points at the same @id */
+const ABOUT_PATH = "/o-nas";
+const FOUNDER_ID = `${SITE_URL}${ABOUT_PATH}#founder`;
 
 const [FOUNDER, ACCOUNT_MANAGER] = PEOPLE;
 
@@ -94,6 +99,7 @@ function organization() {
     "@type": "Organization",
     "@id": ORGANIZATION_ID,
     name: COMPANY.brand,
+    alternateName: COMPANY.alternateName,
     legalName: COMPANY.legalName,
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/brand/logo.svg`,
@@ -106,11 +112,15 @@ function organization() {
       postalCode: COMPANY.seat.postalCode,
       addressCountry: "CZ",
     },
+    // The same person as the Person node on /o-nas (FOUNDER_ID). No sameAs on the organisation itself: it has no
+    // profile of its own yet, and his personal LinkedIn belongs to him
     founder: {
       "@type": "Person",
+      "@id": FOUNDER_ID,
       name: FOUNDER.name,
       jobTitle: FOUNDER_JOB_TITLE,
       email: FOUNDER.email,
+      url: `${SITE_URL}${ABOUT_PATH}`,
       ...(FOUNDER.linkedin ? { sameAs: [FOUNDER.linkedin] } : {}),
     },
     contactPoint: {
@@ -134,7 +144,7 @@ export function homeJsonLd(lang: Locale, services: ServiceInfo[]) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "WebSite", "@id": `${home}#website`, url: home, name: COMPANY.brand, inLanguage: lang, publisher: { "@id": ORGANIZATION_ID } },
+      { "@type": "WebSite", "@id": `${home}#website`, url: home, name: COMPANY.brand, alternateName: COMPANY.alternateName, inLanguage: lang, publisher: { "@id": ORGANIZATION_ID } },
       organization(),
       ...services.map((service) => ({
         "@type": "Service",

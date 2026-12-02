@@ -55,6 +55,10 @@ FORBIDDEN.push([/zdarma|bezplatn|pevn\p{L}* cen|(?<!\p{L})cen(?:a|u|ou)(?!\p{L})
 // "Kolik to stojí?" / "How much does it cost?" stays as a question; its answer names no price, no price term
 // Case studies: the site shows illustrative scenarios, never a "case study"
 FORBIDDEN.push([/případov\p{L}* studi|case stud/iu, "case studies"]);
+// Invented figures (December 2026): no delivery ranges in weeks, no counts of orders, hours or minutes, no "6 of 6";
+// 45 minutes only as the length of the introductory call
+FORBIDDEN.push([/\d+\s*[–-]\s*\d+\s*(?:týdn|weeks?)|\b\d+\s+(?:objednáv\p{L}*|orders?|hodin\p{L}*|hours?|min(?:ut\p{L}*)?)(?!\p{L})|\b\d+ z \d+\b|\b\d+ of \d+\b|\b\d+\s+(?:kritéri|criteria)/iu, "invented figures"]);
+FORBIDDEN.push([/45\s?-?\s?minut\p{L}*(?!\p{L})(?!\s+(?:úvodn|introductory))/iu, "45 minutes other than the introductory call"]);
 // Promises the work cannot guarantee
 FORBIDDEN.push([/nenaruš|bez narušení|no disruption|without disrupting|doesn't disrupt|ručíme|stand behind|dřív než (?:skutečný )?útočník|before (?:a real )?attacker does|nikdo nezneuž|no one can (?:misuse|exploit)|nikdy neopust|neopustí (?:firmu|síť|vaši)|firmu neopustí|never leaves?|hledáme dřív, než je najde/iu, "absolute promises (no disruption, we stand behind, before an attacker does)"]);
 // Every amount of money, e.g. "80 000 Kč" or "€ 500"
@@ -122,4 +126,13 @@ test("the vCards: Mirek Sivák and the account manager, exactly as on the contac
     const vcard = read(`public${person.vcard}`);
     assert.match(vcard, new RegExp(`^FN:${person.name}$`, "mu"), person.vcard);
   }
+});
+
+test("the regexes for invented figures catch what they should, and only that", () => {
+  const figures = FORBIDDEN.find(([, why]) => why === "invented figures")[0];
+  const minutes = FORBIDDEN.find(([, why]) => why === "45 minutes other than the introductory call")[0];
+  for (const text of ["Pilot trvá 4–8 týdnů", "roughly 4-8 weeks", "Při 20 objednávkách denně", "zhruba 9 hodin práce", "13 min", "Prošlo 6 z 6", "6 of 6 passed", "6 criteria reviewed"]) assert.match(text, figures, text);
+  for (const text of ["uchováváme ji 24 měsíců", "Verze 4.12", "F-03 Agent", "NIS2"]) assert.doesNotMatch(text, figures, text);
+  for (const text of ["45minutový hovor a jednostránkový odhad", "In a 45-minute call", "V 45minutovém hovoru"]) assert.match(text, minutes, text);
+  for (const text of ["45minutový úvodní hovor", "V 45minutovém úvodním hovoru", "A 45-minute introductory call"]) assert.doesNotMatch(text, minutes, text);
 });

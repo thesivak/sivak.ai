@@ -25,7 +25,8 @@ interface Props {
 const { lang, title, description, path, twinPath, jsonLd = [], area } = Astro.props;
 const t = getSite(lang);
 const other: Locale = lang === "cs" ? "en" : "cs";
-const absolute = (p: string) => (p === "/" ? SITE_URL : `${SITE_URL}${p}`);
+// Absolute URLs as in the sitemap: the Czech home page with its slash ("https://www.sivak.ai/"), every other page without one
+const absolute = (p: string) => `${SITE_URL}${p}`;
 const paths: Record<Locale, string> | null = twinPath ? (lang === "cs" ? { cs: path, en: twinPath } : { cs: twinPath, en: path }) : null;
 const homeHref = localePath(lang);
 const switchHref = twinPath ?? localePath(other);
