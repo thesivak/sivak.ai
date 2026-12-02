@@ -115,7 +115,7 @@ export const en: Site = {
         "AI agents and automation, custom software development and cybersecurity for mid-sized companies. Start with whatever holds your company back the most.",
     },
     hero: {
-      title: ["Software, AI and cybersecurity.", "Under one roof."],
+      title: ["AI, software and cybersecurity.", "Under one roof."],
       lead: "For mid-sized companies. Start with any one area; we agree the scope and deliverables in writing before we begin. What we build, we test ourselves.",
       cta: CTA_ENQUIRY,
       secondary: { href: "#what-we-do", label: "Choose an area" },

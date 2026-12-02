@@ -127,7 +127,7 @@ for (const [lang, site] of [["cs", cs], ["en", en]]) {
     }
     // The heading names all three pillars, not one only, and stays short
     assert.equal(hero.title.length, 2);
-    assert.match(hero.title.join(" "), lang === "cs" ? /software.*AI.*kyberbezpečnost/isu : /software.*AI.*cybersecurity/isu);
+    assert.match(hero.title.join(" "), lang === "cs" ? /^AI, software a kyberbezpečnost\./u : /^AI, software and cybersecurity\./u);
     assert.ok(hero.title.join(" ").length <= 55, hero.title.join(" "));
     // The home page is a signpost: the samples are on the pillar pages, not here
     assert.ok(!("samples" in site.home));

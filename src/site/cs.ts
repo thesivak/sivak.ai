@@ -118,7 +118,7 @@ export const cs: Site = {
         "AI agenti a automatizace, vývoj softwaru na míru a kybernetická bezpečnost pro středně velké firmy. Začněte tou oblastí, která vás dnes nejvíc brzdí.",
     },
     hero: {
-      title: ["Software, AI a kyberbezpečnost.", "Pod jednou střechou."],
+      title: ["AI, software a kyberbezpečnost.", "Pod jednou střechou."],
       lead: "Pro středně velké firmy. Začít můžete kteroukoli oblastí; rozsah a výstupy domluvíme předem a písemně. Co postavíme, sami prověříme.",
       cta: CTA_ENQUIRY,
       secondary: { href: "#co-delame", label: "Vyberte oblast" },
