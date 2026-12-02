@@ -278,7 +278,22 @@ if (RELEASE) {
   ok(unfinished.length === 0, `no stand-in text or preview tag on any built page (${unfinished.join(", ") || "none"})`);
 }
 const everyPage = [...new Set(["/", "/en", ...Object.keys(PAGES)])].map((p) => html(p));
-ok(everyPage.every((h) => !/dotac|subsid|Miroslav|\+420/i.test(h)), "no dotace, Miroslav or phone number in any page's HTML");
+// One phone number on the site: Matouš Čep's, on his contact card (Mirek's request, December 2026); Mirek's card has none
+const MATOUS_PHONE_LINK = '<a href="tel:+420731504378"><span class="sr-only">';
+const MATOUS_PHONE_TEXT = "</span>+420 731 504 378</a>";
+const cards = (h) => [...h.matchAll(/<li><h3 class="h3">([^<]+)<\/h3>[\s\S]*?<\/ul><\/li>/g)];
+const withoutMatousPhone = (h) =>
+  cards(h).reduce((page, [card, name]) => (name === "Matouš Čep" ? page.replace(card, card.replace(/<a href="tel:\+420731504378">[\s\S]*?<\/a>/, "")) : page), h);
+ok(everyPage.every((h) => !/dotac|subsid|Miroslav/i.test(h)), "no dotace or Miroslav in any page's HTML");
+ok(everyPage.every((h) => !/\+420|tel:/i.test(withoutMatousPhone(h))), "no phone number in any page's HTML but Matouš Čep's on his card");
+const pagesWithCards = everyPage.filter((h) => cards(h).length > 0);
+ok(
+  pagesWithCards.length > 0 &&
+    pagesWithCards.every((h) =>
+      cards(h).every(([card, name]) => (name === "Matouš Čep" ? card.includes(MATOUS_PHONE_LINK) && card.includes(MATOUS_PHONE_TEXT) : !card.includes("tel:"))),
+    ),
+  `Matouš Čep's card links +420 731 504 378 on all ${pagesWithCards.length} pages with the contact cards, the other card no phone`,
+);
 
 console.log("== forbidden on every built page");
 // What the public website must never say (tests/public-copy.test.mjs checks the same in the copy). Every

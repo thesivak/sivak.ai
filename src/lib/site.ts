@@ -63,10 +63,11 @@ export type Person = {
 
 // The contact cards shared by both language versions: the only people the website names besides the founder
 // section of /o-nas (tests/public-copy.test.mjs). Mirek's card shows his name alone, never a title the company
-// cannot back up; Matouš Čep's card stays at Mirek's request (2 December 2026), "obchodní kontakt" in Czech.
+// cannot back up; Matouš Čep's card stays at Mirek's request (2 December 2026), "obchodní kontakt" in Czech,
+// with his phone number (Mirek's request, December 2026): the only phone number on the website.
 export const PEOPLE: Person[] = [
   { name: "Mirek Sivák", email: "mirek@sivak.ai", linkedin: MIREK_LINKEDIN ?? undefined, vcard: "/mirek-sivak.vcf" },
-  { name: "Matouš Čep", role: { cs: "obchodní kontakt", en: "Key account manager" }, email: "matous@sivak.ai", vcard: "/matous-cep.vcf" },
+  { name: "Matouš Čep", role: { cs: "obchodní kontakt", en: "Key account manager" }, email: "matous@sivak.ai", phone: "+420 731 504 378", vcard: "/matous-cep.vcf" },
 ];
 
 /** The founder's job title in the structured data (Organization.founder, the Person node on /o-nas) */

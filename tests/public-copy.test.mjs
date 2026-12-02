@@ -18,7 +18,7 @@ const { cs } = await bundle("src/site/cs.ts");
 const { en } = await bundle("src/site/en.ts");
 const { pages } = await bundle("src/site/pages.ts");
 const { pagesEn } = await bundle("src/site/pages-en.ts");
-const { PEOPLE } = await bundle("src/lib/site.ts");
+const { PEOPLE, telHref } = await bundle("src/lib/site.ts");
 const read = (path) => readFileSync(`${root}${path}`, "utf8");
 
 // The founder section on /o-nas is the one place that may name his former projects and his years of experience
@@ -193,6 +193,24 @@ test("the vCards: Mirek Sivák and the account manager, exactly as on the contac
     const vcard = read(`public${person.vcard}`);
     assert.match(vcard, new RegExp(`^FN:${person.name}$`, "mu"), person.vcard);
   }
+});
+
+// Matouš Čep's phone number (Mirek's request, December 2026): the only phone number on the website, on his
+// contact card and in his vCard; Mirek's card and vCard have none, and the copy itself names no number
+const MATOUS_PHONE = "+420 731 504 378";
+test("the contact cards: Matouš Čep's phone number, on his card and in his vCard only", () => {
+  assert.deepEqual(PEOPLE.map((person) => person.phone), [undefined, MATOUS_PHONE]);
+  assert.equal(telHref(MATOUS_PHONE), "tel:+420731504378");
+  // The card links it, labelled for screen readers
+  assert.match(read("src/components/site/ContactBlock.astro"), /\{person\.phone && <li><a href=\{telHref\(person\.phone\)\}><span class="sr-only">\{t\.shared\.phoneLabel\}: <\/span>\{person\.phone\}<\/a><\/li>\}/u);
+  // The copy of both languages names no phone number of its own
+  assert.doesNotMatch(everything, /\+420|tel:/u);
+  const matous = read("public/matous-cep.vcf");
+  assert.match(matous, /\r\nTEL;TYPE=WORK,VOICE:\+420731504378\r\n/u);
+  assert.equal(matous.match(/^TEL/gmu).length, 1);
+  // vCard 3.0: every line ends with CRLF
+  assert.doesNotMatch(matous.replaceAll("\r\n", ""), /[\r\n]/u);
+  assert.doesNotMatch(read("public/mirek-sivak.vcf"), /^TEL|\+420/mu);
 });
 
 test("the regexes for invented figures catch what they should, and only that", () => {
