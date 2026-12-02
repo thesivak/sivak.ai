@@ -28,6 +28,16 @@ export const PAGE_SECTION_IDS: readonly Record<Locale, string>[] = [
   { cs: "zasady", en: "principles" },
   { cs: "co-nedelame", en: "what-we-dont-do" },
   { cs: "tri-cesty", en: "three-paths" },
+  // About us and how we measure results
+  { cs: "vysledek", en: "result" },
+  { cs: "navratnost", en: "payback" },
+  { cs: "clovek-rozhoduje", en: "a-person-decides" },
+  { cs: "sami-napadneme", en: "we-attack-it-first" },
+  { cs: "provoz-po-spusteni", en: "operation-after-launch" },
+  { cs: "zakladatel", en: "founder" },
+  { cs: "softwarova-firma", en: "illustrative-scenario" },
+  { cs: "co-merime", en: "what-we-measure" },
+  { cs: "obory", en: "industries" },
   // How we protect your data
   { cs: "pristupy", en: "access" },
   { cs: "kde-bezi-data", en: "where-data-lives" },

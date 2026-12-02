@@ -23,11 +23,14 @@ const read = (path) => readFileSync(`${root}${path}`, "utf8");
 
 // The founder section on /o-nas is the one place that may name his former projects and his years of experience
 const { about, ...otherPages } = pages;
+const { about: aboutEn, ...otherPagesEn } = pagesEn;
 const founder = about.sections.find((section) => section.kind === "founder");
-const aboutWithoutFounder = { ...about, sections: about.sections.filter((section) => section.kind !== "founder") };
+const founderEn = aboutEn.sections.find((section) => section.kind === "founder");
+const withoutFounder = (page) => ({ ...page, sections: page.sections.filter((section) => section.kind !== "founder") });
+const aboutWithoutFounder = withoutFounder(about);
 // The contact cards (PEOPLE) are the one place that names people besides the founder section
 const everything = JSON.stringify([cs, en, pages, pagesEn]);
-const outsideFounder = JSON.stringify([cs, en, otherPages, aboutWithoutFounder, pagesEn, PEOPLE]);
+const outsideFounder = JSON.stringify([cs, en, otherPages, aboutWithoutFounder, otherPagesEn, withoutFounder(aboutEn), PEOPLE]);
 
 /** Each rule: what it forbids and why. Shared in spirit with scripts/verify-seo.mjs (FORBIDDEN). */
 const FORBIDDEN = [
@@ -69,12 +72,26 @@ test("the copy says nothing the company cannot back up", () => {
   assert.doesNotMatch(everything, PRICE, "prices");
 });
 
-test("former projects and years of experience: only in the founder section on /o-nas", () => {
+test("former projects and years of experience: only in the founder section on /o-nas and /en/about", () => {
   assert.doesNotMatch(outsideFounder, /Zapfloor|Phrase|Manboxeo/u);
   assert.doesNotMatch(outsideFounder, /dvacet let|\b20 let|twenty years|\b20 years/iu);
-  // The founder section keeps the three names Mirek asked for, and nothing else of that kind
-  const text = founder.text.join(" ");
-  for (const name of ["Zapfloor", "Phrase", "Manboxeo"]) assert.ok(text.includes(name), name);
+  // The founder section keeps the three names Mirek asked for in both languages, and nothing else of that kind
+  for (const section of [founder, founderEn]) {
+    const text = section.text.join(" ");
+    for (const name of ["Zapfloor", "Phrase", "Manboxeo"]) assert.ok(text.includes(name), name);
+  }
+  // The English sentence about Zapfloor matches the Czech one
+  assert.match(founder.text[1], /^Jako Senior AI Engineer jsem vytvářel platformu Zapfloor, která patří ke špičce mezi softwary pro office management\./u);
+  assert.match(founderEn.text[1], /^As a Senior AI Engineer, I built the Zapfloor platform, which ranks among the leading office management software\./u);
+});
+
+test("training: no mention anywhere on the public site, the privacy policy in both languages included", () => {
+  assert.doesNotMatch(everything, /školen|skolen|školic|\btrainings?\b/iu);
+  for (const file of ["src/pages/ochrana-osobnich-udaju.astro", "src/pages/en/privacy.astro"]) {
+    // The visible text only (the page's code comments are not published)
+    const html = read(file).split("const html = `")[1].split("`;")[0];
+    assert.doesNotMatch(html, /školen|skolen|školic|\btrainings?\b|počet účastníků|number of participants/iu, file);
+  }
 });
 
 test("the contact cards: Mirek Sivák by name alone and Matouš Čep, no one else", () => {

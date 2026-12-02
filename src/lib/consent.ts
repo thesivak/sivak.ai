@@ -79,7 +79,7 @@ export const CONSENT_TEXT = {
     title: "Cookies on sivak.ai",
     text: "We would like to measure visits to the site (Google Analytics). We only use analytics cookies with your consent. We use no advertising or marketing cookies.",
     change: "You can change your choice at any time via Cookie settings in the footer.",
-    policy: "Privacy policy (in Czech)",
+    policy: "Privacy policy",
     accept: "Accept",
     reject: "Reject",
     settings: "Settings",

@@ -2,7 +2,7 @@
 import BrandLogo from "../BrandLogo.astro";
 import type { Locale } from "@/i18n/config";
 import { CONSENT_TEXT } from "@/lib/consent";
-import { COMPANY, CONTACT_EMAILS, PRIVACY_POLICY_URL, seatAddress } from "@/lib/site";
+import { COMPANY, CONTACT_EMAILS, privacyPolicyPath, seatAddress } from "@/lib/site";
 import { getSite } from "@/site";
 
 interface Props {
@@ -34,7 +34,7 @@ const f = t.footer;
         <p class="foot-title">{f.companyLabel}</p>
         <ul>
           {t.menu.footerCompany.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
-          <li><a href={PRIVACY_POLICY_URL} hreflang="cs">{f.privacy}</a></li>
+          <li><a href={privacyPolicyPath(lang)}>{f.privacy}</a></li>
           <li><a href={switchHref} hreflang={switchLang} lang={switchLang} data-lang-switch={switchLang} data-lang-home={switchToHome ? "" : undefined}>{t.langSwitch.label}</a></li>
         </ul>
       </nav>

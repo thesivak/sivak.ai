@@ -25,8 +25,8 @@ import type { Section, Site } from "./types";
 // Content rules as in cs.ts: "we", but nothing we cannot back up; no names outside the contact cards and the founder section of /o-nas (Czech
 // only), no headcounts or client counts, no certificates, prices, guaranteed response times or SLAs, no client
 // names. Sample deliverables are always labelled as illustrations. Roles describe the way we work, not a team.
-// The industry pages, results and the founder's page are in Czech only; "how we work" and "how we protect
-// your data" are in pages-en.ts.
+// The industry pages are in Czech only; how we work, how we protect your data, how we measure results and about
+// us are in pages-en.ts.
 
 const HOW_WE_WORK = { href: HOW_WE_WORK_PATH, label: "How we work: from estimate to operation" };
 
@@ -93,7 +93,7 @@ export const en: Site = {
       { href: "/en/software-development", label: "Custom software" },
       { href: "/en/security", label: "Security" },
       { href: HOW_WE_WORK_PATH, label: "How we work" },
-      { href: "/en#contact", label: "Contact" },
+      { href: "/en/about", label: "About us" },
     ],
     footerServices: [
       { href: "/en/ai-solutions", label: "AI solutions" },
@@ -102,6 +102,8 @@ export const en: Site = {
     ],
     footerCompany: [
       { href: HOW_WE_WORK_PATH, label: "How we work" },
+      { href: "/en/results", label: "How we measure results" },
+      { href: "/en/about", label: "About us" },
       { href: "/en/trust", label: "How we protect your data" },
     ],
   },
@@ -594,7 +596,7 @@ export const en: Site = {
     servicesLabel: "Services",
     companyLabel: "Company",
     contactLabel: "Contact",
-    privacy: "Privacy policy (in Czech)",
+    privacy: "Privacy policy",
     seatLabel: "registered office",
     idLabel: "Company ID",
     registry: "Registered in the Commercial Register kept by the Regional Court in Ostrava, Section C, Insert 98925.",

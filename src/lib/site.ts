@@ -10,8 +10,13 @@ export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const MIREK_LINKEDIN_URL = "https://www.linkedin.com/in/mireksivak/";
 export const MIREK_LINKEDIN: string | null = MIREK_LINKEDIN_URL.includes("/in/TODO") ? null : MIREK_LINKEDIN_URL;
 
-// Draft privacy policy, waiting for the legal check (see the comment in the page)
+// Draft privacy policy, waiting for the legal check (see the comment in the page); the English twin is a translation
 export const PRIVACY_POLICY_URL = "/ochrana-osobnich-udaju";
+export const PRIVACY_POLICY_URL_EN = "/en/privacy";
+/** The privacy policy in the page's language */
+export function privacyPolicyPath(lang: Locale): string {
+  return lang === "cs" ? PRIVACY_POLICY_URL : PRIVACY_POLICY_URL_EN;
+}
 
 // Google Analytics 4, on every page as on the Next.js site
 export const GA_MEASUREMENT_ID = "G-S98V3B32ZL";
@@ -166,7 +171,8 @@ export function founderJsonLd(page: string, image: string) {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
-    "@id": `${SITE_URL}${page}#founder`,
+    // One node for him wherever he is introduced (/o-nas, /en/about), the same one Organization.founder points at
+    "@id": FOUNDER_ID,
     name: FOUNDER.name,
     jobTitle: FOUNDER_JOB_TITLE,
     worksFor: { "@type": "Organization", "@id": ORGANIZATION_ID, name: COMPANY.brand, url: `${SITE_URL}/` },

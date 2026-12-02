@@ -529,6 +529,7 @@ export const pages = {
     sections: [
       {
         kind: "prose",
+        id: "vysledek",
         title: "Prodávám výsledek",
         text: [
           "Majitele firmy nezajímá, jaký model běží na pozadí. Zajímá ho, kolik lidí dnes přepisuje objednávky, třídí požadavky zákazníků nebo ručně testuje každou verzi a co by ti lidé mohli dělat místo toho.",
@@ -537,6 +538,7 @@ export const pages = {
       },
       {
         kind: "prose",
+        id: "navratnost",
         title: "Bez návratnosti nestavíme",
         text: [
           "Než cokoli postavíme, spočítám, kdy se to vrátí. Když to nevychází, řeknu vám to a nestavíme. Raději přijdu o zakázku než o důvěru.",
@@ -545,6 +547,7 @@ export const pages = {
       },
       {
         kind: "prose",
+        id: "clovek-rozhoduje",
         title: "Agent připraví, člověk rozhodne",
         text: [
           "Nevěřím AI, která rozhoduje sama a nikdo neví proč. Naši agenti práci připraví, váš člověk ji schválí a každý krok je zaznamenaný. Když se něco pokazí, víte kdy, kde a proč.",
@@ -552,6 +555,7 @@ export const pages = {
       },
       {
         kind: "prose",
+        id: "sami-napadneme",
         title: "Co postavíme, to sami napadneme",
         text: [
           "Agent má přístup do vašich systémů a k vašim datům. Kdo ho nasadí bez bezpečnostních testů, otevírá do firmy nové dveře.",
@@ -561,24 +565,15 @@ export const pages = {
       },
       {
         kind: "prose",
+        id: "provoz-po-spusteni",
         title: "Provoz po spuštění",
         text: [
           "Agenta vám nepředám s přáním hodně štěstí. Pokud se dohodneme, provozujeme ho, hlídáme a upravujeme, když se váš proces změní. Rozsah provozní podpory je ve smlouvě.",
           "Kde data nemají opouštět firmu, může agent běžet na vašem vlastním hardwaru, i v izolovaném prostředí bez internetu. Nastavení sítě a napojení dohodneme podle zakázky.",
         ],
       },
-      // Zapfloor is named here at Mirek's request and nowhere else (tests/site.test.mjs).
-      // The page is Czech only (src/i18n/pages.ts → CZECH_ONLY_PAGES). The English copy, ready for a twin:
-      //   Label: Founder. Heading: Who is behind it. Caption and alt: Mirek Sivák, founder of sivak.ai.
-      //   Link: Mirek Sivák on LinkedIn.
-      //   I'm Mirek Sivák. I founded sivak.ai to bring experience from international software projects to Czech
-      //   companies. I have been building software for more than twenty years and have worked on projects such
-      //   as the Phrase localization platform and the Manboxeo e-shop.
-      //   As a Senior AI Engineer, I built Zapfloor, one of the leading office management platforms. I have
-      //   worked with language models since before ChatGPT, and in recent years I have designed and run agentic
-      //   AI systems for multinational companies, for example for technical support and automated testing.
-      //   I lead every project personally, from the first analysis to operations. We build AI agents, custom
-      //   software and security to fit together and be secure from the start.
+      // Zapfloor, Phrase and Manboxeo are named here at Mirek's request and nowhere else but in the English twin of
+      // this section (src/site/pages-en.ts → about, /en/about) (tests/public-copy.test.mjs).
       {
         kind: "founder",
         id: "zakladatel",

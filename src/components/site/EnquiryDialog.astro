@@ -2,7 +2,7 @@
 import Icon from "../Icon.astro";
 import type { Locale } from "@/i18n/config";
 import { AREAS, AREA_LABELS, CONSENT, FIELD, LIMITS } from "@/lib/enquiry/fields";
-import { PRIVACY_POLICY_URL, SALES_EMAIL } from "@/lib/site";
+import { SALES_EMAIL, privacyPolicyPath } from "@/lib/site";
 
 // The enquiry dialog: one per page (Shell.astro), opened by every call to action (EnquiryButton.astro).
 // A native modal <dialog>: the rest of the page is inert while it is open (focus stays inside), Escape
@@ -60,8 +60,7 @@ const TEXT = {
     },
     required: "Fields marked * are required.",
     details: "Details:",
-    // The privacy policy exists in Czech only
-    privacy: "Privacy policy (in Czech)",
+    privacy: "Privacy policy",
     submit: "Send enquiry",
     close: "Close",
     successTitle: "Thank you, we have received your enquiry",
@@ -148,7 +147,7 @@ const fields = [
 
           <div class="enq-consent">
             <input id="enq-consent" name={FIELD.consent} type="checkbox" value="on" required aria-describedby="enq-consent-error" />
-            <label for="enq-consent">{consent.text} {TEXT.details} <a href={PRIVACY_POLICY_URL} target="_blank" rel="noopener" hreflang={lang === "cs" ? undefined : "cs"}>{TEXT.privacy}</a><span aria-hidden="true"> *</span></label>
+            <label for="enq-consent">{consent.text} {TEXT.details} <a href={privacyPolicyPath(lang)} target="_blank" rel="noopener">{TEXT.privacy}</a><span aria-hidden="true"> *</span></label>
             <p class="enq-error" id="enq-consent-error"></p>
           </div>
 

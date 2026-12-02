@@ -12,7 +12,7 @@ const bundle = async (entry) => {
   const out = await build({ entryPoints: [`${root}${entry}`], bundle: true, write: false, format: "esm", platform: "neutral", alias: { "@": `${root}src` } });
   return import(`data:text/javascript,${encodeURIComponent(out.outputFiles[0].text)}`);
 };
-const { TWIN_PAGES, SITEMAP_PAGES, MOVED_PAGES, CZECH_ONLY_PAGES, pageIn } = await bundle("src/i18n/pages.ts");
+const { TWIN_PAGES, SITEMAP_PAGES, MOVED_PAGES, CZECH_ONLY_PAGES, NOINDEX_PAGES, pageIn } = await bundle("src/i18n/pages.ts");
 const { pages } = await bundle("src/site/pages.ts");
 const { pagesEn } = await bundle("src/site/pages-en.ts");
 const { canonicalRedirect } = await bundle("src/lib/routing.ts");
@@ -197,12 +197,14 @@ test("the English content pages: route, twin, metadata, links and content rules"
     assert.ok(length >= 120 && length <= 160, `${page.metadata.description} (${length})`);
     assert.ok(page.cta.length >= 1 && page.contact.cta.length >= 1, page.path);
   }
-  // Every internal link of the English site leads to an English page that exists (the privacy policy is Czech only)
+  // Every internal link of the English site leads to an English page that exists
   const copy = JSON.stringify([en, pagesEn]);
   const internal = [...copy.matchAll(/"href":"(\/[^"#]*)/g)].map((m) => m[1]);
   assert.ok(internal.length > 0);
-  for (const href of internal) assert.ok(TWIN_PAGES.some((pair) => pair.en === href) || href === "/ochrana-osobnich-udaju", href);
-  assert.doesNotMatch(JSON.stringify(pagesEn), RULES);
+  for (const href of internal) assert.ok(TWIN_PAGES.some((pair) => pair.en === href), href);
+  // Zapfloor is named in the founder section of /en/about only, as on /o-nas
+  const { about, ...others } = pagesEn;
+  assert.doesNotMatch(JSON.stringify([others, { ...about, sections: about.sections.filter((section) => section.kind !== "founder") }]), RULES);
   assert.deepEqual(pricesIn(JSON.stringify(pagesEn)), []);
   assert.doesNotMatch(JSON.stringify(pagesEn), /\btrainings?\b/iu);
 });
@@ -331,4 +333,62 @@ test("about: the founder's Person node says Founder, never Founder & CEO", async
   assert.equal(person.worksFor["@id"], "https://www.sivak.ai/#organization");
   assert.equal(person.image, "https://www.sivak.ai/about/mirek-sivak.jpg");
   assert.deepEqual(person.sameAs, ["https://www.linkedin.com/in/mireksivak/"]);
+});
+
+test("English twins of about us, how we measure results and the privacy policy", () => {
+  // Pairs, the language switch and the sitemap; the draft privacy policy stays out of the sitemap (noindex)
+  for (const [cs, en] of [["/o-nas", "/en/about"], ["/vysledky", "/en/results"], ["/ochrana-osobnich-udaju", "/en/privacy"]]) {
+    assert.equal(pageIn(cs, "en"), en);
+    assert.equal(pageIn(en, "cs"), cs);
+    assert.ok(!CZECH_ONLY_PAGES.includes(cs), cs);
+  }
+  assert.deepEqual(NOINDEX_PAGES, ["/ochrana-osobnich-udaju", "/en/privacy"]);
+  for (const path of ["/en/about", "/en/results", "/o-nas", "/vysledky"]) assert.ok(SITEMAP_PAGES.includes(path), path);
+  for (const path of NOINDEX_PAGES) assert.ok(!SITEMAP_PAGES.includes(path), path);
+  assert.deepEqual(CZECH_ONLY_PAGES, ["/ai-pro-vyrobni-firmy", "/ai-pro-softwarove-firmy", "/ai-pro-obchod-a-eshopy"]);
+  // Routes
+  assert.ok(read("src/pages/en/about.astro").includes('page="about" lang="en"'));
+  assert.ok(read("src/pages/en/results.astro").includes('page="results" lang="en"'));
+  const privacy = read("src/pages/en/privacy.astro");
+  assert.match(privacy, /lang="en"[\s\S]*robots="noindex"/u);
+  assert.match(privacy, /<h1 class="h2">Privacy policy<\/h1>/u);
+  assert.match(read("src/pages/ochrana-osobnich-udaju.astro"), /hreflang: "en", href: `\$\{SITE_URL\}\$\{PRIVACY_POLICY_URL_EN\}`/u);
+  // Headings
+  assert.equal(pagesEn.about.title, "Companies don't need another system. They need less work.");
+  assert.equal(pagesEn.results.title, "We measure the result against the baseline");
+  // The same sections as the Czech pages, in the same order
+  assert.equal(pagesEn.about.sections.length, pages.about.sections.length);
+  assert.equal(pagesEn.results.sections.length, pages.results.sections.length);
+  // English navigation and footer
+  assert.ok(en.menu.main.some((link) => link.href === "/en/about" && link.label === "About us"));
+  assert.ok(!en.menu.main.some((link) => link.href === "/en#contact"));
+  for (const href of ["/en/results", "/en/about", "/en/trust"]) assert.ok(en.menu.footerCompany.some((link) => link.href === href), href);
+  assert.equal(en.footer.privacy, "Privacy policy");
+  assert.match(read("src/components/site/Footer.astro"), /href=\{privacyPolicyPath\(lang\)\}/u);
+  assert.match(read("src/components/site/EnquiryDialog.astro"), /href=\{privacyPolicyPath\(lang\)\}/u);
+  assert.match(read("src/components/CookieConsent.astro"), /href=\{privacyPolicyPath\(lang\)\}/u);
+});
+
+test("en/about: the founder section, as on /o-nas", () => {
+  const founder = pagesEn.about.sections.at(-1);
+  const czech = pages.about.sections.at(-1);
+  assert.equal(founder.kind, "founder");
+  assert.equal(founder.id, "founder");
+  assert.equal(founder.label, "Founder");
+  assert.equal(founder.title, "Who is behind it");
+  assert.equal(founder.photo.alt, "Mirek Sivák, founder of sivak.ai");
+  assert.deepEqual({ ...founder.photo, alt: "", caption: "" }, { ...czech.photo, alt: "", caption: "" });
+  assert.deepEqual(founder.link, { href: "https://www.linkedin.com/in/mireksivak/", label: "Mirek Sivák on LinkedIn" });
+  assert.equal(founder.text.length, czech.text.length);
+  assert.match(founder.text[0], /^I'm Mirek Sivák, /u);
+  assert.doesNotMatch(JSON.stringify(founder), /CEO/u);
+});
+
+test("the founder is one Person node: /o-nas, /en/about and the organisation point at the same @id", async () => {
+  const { founderJsonLd } = await bundle("src/lib/site.ts");
+  assert.equal(founderJsonLd("/o-nas", "/about/mirek-sivak.jpg")["@id"], "https://www.sivak.ai/o-nas#founder");
+  const en = founderJsonLd("/en/about", "/about/mirek-sivak.jpg");
+  assert.equal(en["@id"], "https://www.sivak.ai/o-nas#founder");
+  assert.equal(en.url, "https://www.sivak.ai/en/about");
+  assert.equal(en.jobTitle, "Founder");
 });

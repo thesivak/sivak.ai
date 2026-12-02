@@ -1,10 +1,10 @@
-import { PRIVACY_POLICY_URL } from "../lib/site";
-import { CTA_ENQUIRY, CTA_ESTIMATE, DEPLOYMENT, HOW_WE_WORK_PATH, METHOD, NOT_DOING, NOT_DOING_ID, PROCESS, Q, ROLES } from "./en-offer";
+import { MIREK_LINKEDIN_URL, privacyPolicyPath } from "../lib/site";
+import { CTA_DIAGNOSTICS, CTA_ENQUIRY, CTA_ESTIMATE, DEPLOYMENT, HOW_WE_WORK_PATH, INDUSTRIES, METHOD, NOT_DOING, NOT_DOING_ID, PROCESS, Q, ROLES } from "./en-offer";
 import type { Page } from "./types";
 
 // The content pages that also exist in English, by the same key as their Czech twin in pages.ts
-// (src/i18n/pages.ts → TWIN_PAGES): how we work and how we protect your data; the industry pages, results
-// and the founder's manifesto are in Czech only. Content rules as in en.ts.
+// (src/i18n/pages.ts → TWIN_PAGES): how we work, how we protect your data, how we measure results and about us,
+// each a faithful translation of the Czech page; only the industry pages are in Czech only. Content rules as in en.ts.
 export const pagesEn = {
   process: {
     path: HOW_WE_WORK_PATH,
@@ -207,7 +207,7 @@ export const pagesEn = {
           "We store an enquiry from the form and email it to the people who handle it. It stays in the form's database for 24 months and is then deleted automatically.",
           "We don't store your IP address, only a one-way fingerprint of it that protects the form against spam. Traffic measurement runs only with your consent in the cookie bar.",
         ],
-        link: { href: PRIVACY_POLICY_URL, label: "Privacy policy (in Czech)" },
+        link: { href: privacyPolicyPath("en"), label: "Privacy policy" },
       },
       {
         kind: "questions",
@@ -224,6 +224,142 @@ export const pagesEn = {
     contact: {
       title: "Does your IT team need to know more?",
       lead: "Tell us what your IT team or management would like to ask. We will answer, and if it helps, set up a meeting with your IT team too.",
+      cta: [CTA_ENQUIRY],
+    },
+  },
+
+  results: {
+    path: "/en/results",
+    area: "ai",
+    name: "How we measure results",
+    metadata: {
+      title: "How we measure results | sivak.ai",
+      description:
+        "What AI agents do, how they are set up and how we measure their work against the baseline: the work done, the time saved and a record of every step.",
+    },
+    title: "We measure the result against the baseline",
+    lead: "How we measure the results of AI agents: against a baseline we measure together before the start, and from the first day of operation. We don't name our clients.",
+    cta: [CTA_ESTIMATE, CTA_DIAGNOSTICS],
+    sections: [
+      {
+        kind: "prose",
+        id: "illustrative-scenario",
+        title: "An illustrative scenario: a team of AI agents at a software company",
+        text: [
+          "The tasks agents can take on alongside the people in support, testing and development, and how they are set up, are shown as an illustrative scenario on the AI solutions page. Here we describe how we measure the result on every project.",
+        ],
+        link: { href: "/en/ai-solutions#in-practice", label: "The illustrative scenario on the AI solutions page" },
+      },
+      {
+        kind: "points",
+        id: "what-we-measure",
+        title: "What we measure on every project",
+        items: [
+          { title: "The baseline", text: "Before the pilot starts, we measure together how much work the process takes today. The result is calculated against it." },
+          { title: "Work done", text: "From the first day of operation, you see how much work the agent has done." },
+          { title: "Time saved", text: "How much time the agent has saved your people and when the investment pays back." },
+          { title: "Every step", text: "Every action of the agent is recorded. You know what it did and why." },
+        ],
+      },
+      {
+        kind: "index",
+        id: "industries",
+        title: "Where agents help",
+        lead: "The same approach, a different routine. Pick the industry closest to yours.",
+        items: INDUSTRIES,
+        link: { href: HOW_WE_WORK_PATH, label: "How we work: from estimate to operation" },
+      },
+    ],
+    contact: {
+      title: "Find out what result you could get",
+      lead: "In a short introductory call we go through your process and send you a one-page payback estimate.",
+      cta: [CTA_ESTIMATE, CTA_DIAGNOSTICS],
+    },
+  },
+
+  about: {
+    path: "/en/about",
+    name: "About us",
+    metadata: {
+      title: "About us | sivak.ai",
+      description:
+        "Who is behind sivak.ai and what we hold to: AI agents, custom software and cybersecurity under one roof. Written by Mirek Sivák.",
+    },
+    title: "Companies don't need another system. They need less work.",
+    lead: "Why sivak.ai does what it does, and what we hold to. Written by Mirek Sivák.",
+    cta: [CTA_ENQUIRY],
+    sections: [
+      {
+        kind: "prose",
+        id: "result",
+        title: "I sell a result",
+        text: [
+          "A company owner doesn't care which model runs in the background. What matters is how many people retype orders, sort customer requests or test every release by hand today, and what those people could be doing instead.",
+          "That is why I don't start with the technology. I start with the work that needlessly eats up a company's people and money.",
+        ],
+      },
+      {
+        kind: "prose",
+        id: "payback",
+        title: "No payback, no build",
+        text: [
+          "Before we build anything, I work out when it will pay back. If it doesn't add up, I tell you and we don't build. I would rather lose a job than lose your trust.",
+        ],
+        link: { href: HOW_WE_WORK_PATH, label: "How we work" },
+      },
+      {
+        kind: "prose",
+        id: "a-person-decides",
+        title: "The agent prepares, a person decides",
+        text: [
+          "I don't trust AI that decides on its own without anyone knowing why. Our agents prepare the work, your person approves it and every step is recorded. If something goes wrong, you know when, where and why.",
+        ],
+      },
+      {
+        kind: "prose",
+        id: "we-attack-it-first",
+        title: "What we build, we attack ourselves",
+        text: [
+          "An agent has access to your systems and your data. Whoever deploys it without security testing opens a new door into the company.",
+          "That is why every agent goes through a security review before it is deployed: we try to misuse it the way an attacker would. We look for weak points before deployment, not after an incident.",
+        ],
+        link: { href: "/en/security", label: "Security" },
+      },
+      {
+        kind: "prose",
+        id: "operation-after-launch",
+        title: "Operation after launch",
+        text: [
+          "I won't hand you the agent and wish you good luck. If we agree, we run it, watch over it and adjust it when your process changes. The scope of operational support is set out in the contract.",
+          "Where data should stay inside the company, the agent can run on your own hardware, even in an isolated environment without internet access. We agree the network setup and integrations for each project.",
+        ],
+      },
+      // A faithful translation of the Czech founder section (src/site/pages.ts → about, #zakladatel): Zapfloor,
+      // Phrase and Manboxeo are named here and in the Czech section only (tests/public-copy.test.mjs)
+      {
+        kind: "founder",
+        id: "founder",
+        label: "Founder",
+        title: "Who is behind it",
+        text: [
+          "I'm Mirek Sivák, and I founded sivak.ai to bring experience from international software projects to Czech businesses. I have been building software for more than twenty years and have worked on projects such as the Phrase localization platform and the Manboxeo e-shop.",
+          "As a Senior AI Engineer, I built the Zapfloor platform, which ranks among the leading office management software. I have worked with language models since before ChatGPT, and in recent years I have designed and run agentic AI systems for multinational companies, for example for technical support and automated testing.",
+          "I lead every project personally, from the first analysis to operations. We build AI agents, custom software and security to fit together and be secure from the start.",
+        ],
+        photo: {
+          src: "/about/mirek-sivak.webp",
+          fallback: "/about/mirek-sivak.jpg",
+          width: 800,
+          height: 1000,
+          alt: "Mirek Sivák, founder of sivak.ai",
+          caption: "Mirek Sivák, founder of sivak.ai",
+        },
+        link: { href: MIREK_LINKEDIN_URL, label: "Mirek Sivák on LinkedIn" },
+      },
+    ],
+    contact: {
+      title: "Tell us what is slowing your company down",
+      lead: "We will discuss which of our three areas is the right place to start.",
       cta: [CTA_ENQUIRY],
     },
   },

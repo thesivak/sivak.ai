@@ -52,6 +52,8 @@ const SOURCES = {
   "/en/how-we-work": contentEn("src/pages/en/how-we-work.astro"),
   "/duvera": content("src/pages/duvera.astro"),
   "/en/trust": contentEn("src/pages/en/trust.astro"),
+  "/en/results": contentEn("src/pages/en/results.astro"),
+  "/en/about": contentEn("src/pages/en/about.astro"),
   "/vysledky": content("src/pages/vysledky.astro"),
   "/o-nas": content("src/pages/o-nas.astro"),
 };

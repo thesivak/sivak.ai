@@ -132,7 +132,10 @@ test('content pages in both languages: every section maps to its twin, both ways
   assert.equal(new Set(all).size, all.length);
   assert.ok(SHARED_SECTION_IDS.every(id => !all.includes(id)));
   // The sections of a Czech-only page have no twin: the fragment is dropped
-  for (const id of ['co-slychame', 'startovni-nabidky', 'kde-mizi-penize', 'softwarova-firma']) assert.equal(sectionHashIn(`#${id}`, 'en'), '');
+  for (const id of ['co-slychame', 'startovni-nabidky', 'kde-mizi-penize', 'jak-to-funguje']) assert.equal(sectionHashIn(`#${id}`, 'en'), '');
+  // About us and how we measure results have twins since December 2026
+  assert.equal(sectionHashIn('#zakladatel', 'en'), '#founder');
+  assert.equal(sectionHashIn('#softwarova-firma', 'en'), '#illustrative-scenario');
   // How we protect your data
   assert.equal(sectionHashIn('#pristupy', 'en'), '#access');
   assert.equal(sectionHashIn('#where-data-lives', 'cs'), '#kde-bezi-data');

@@ -3,11 +3,12 @@ import type { Block, Cta, IndexItem, Question, Step } from "./types";
 // The English offer, the twin of cs-offer.ts: what repeats on more than one English page (en.ts,
 // pages-en.ts) is here once. No prices and no price terms (free, fixed price, deductions, fees): the client
 // gets them in the proposal (tests/public-copy.test.mjs).
-// The industry pages, the results page and the founder's manifesto exist in Czech only, so the three
-// industries and the starter offers are plain rows here, without links.
+// The industry pages exist in Czech only, so the three industries and the starter offers are plain rows here,
+// without links.
 
 /** The site's calls to action. Each opens the enquiry dialog with its area preset; its label is stored with the enquiry. */
 export const CTA_ENQUIRY: Cta = { label: "Contact us", area: "unsure" };
+export const CTA_DIAGNOSTICS: Cta = { label: "Order AI diagnostics", area: "ai" };
 export const CTA_ESTIMATE: Cta = { label: "Book a payback estimate", area: "ai" };
 export const CTA_SOFTWARE: Cta = { label: "Book a meeting", area: "software" };
 export const CTA_SECURITY: Cta = { label: "Arrange a security review", area: "security" };

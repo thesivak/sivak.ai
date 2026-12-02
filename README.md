@@ -1,8 +1,8 @@
 # sivak.ai
 
 Company website of sivak.ai (sivak.ai s.r.o.): Czech at `/`, English at `/en`, with three service
-pages (AI solutions, software development, security) and, in Czech, the industry pages, how we work,
-results and about us. AI training is not offered: its pages `/ai-skoleni` and `/en/ai-training` were
+pages (AI solutions, software development, security), how we work, how we protect your data, how we measure
+results, about us and the privacy policy in both languages, and in Czech the three industry pages. AI training is not offered: its pages `/ai-skoleni` and `/en/ai-training` were
 removed in November 2026 and redirect to the home page (see "Removed pages").
 
 Built with [Astro](https://astro.build) and deployed to **Cloudflare Workers with static assets**.
@@ -38,8 +38,8 @@ Content pages are prerendered at build time (`output: "static"`); only `src/page
 Czech lives at `/`, English at `/en`. Pages that exist in both languages are listed in
 `src/i18n/pages.ts`: `/` ↔ `/en`, `/ai-reseni` ↔ `/en/ai-solutions`, `/vyvoj-softwaru` ↔
 `/en/software-development`, `/bezpecnost` ↔ `/en/security`, `/jak-pracujeme` ↔ `/en/how-we-work`, `/duvera` ↔
-`/en/trust`. That list
-drives the sitemap and the `?lang=` compatibility redirect. The service pages of the earlier site
+`/en/trust`, `/vysledky` ↔ `/en/results`, `/o-nas` ↔ `/en/about`, `/ochrana-osobnich-udaju` ↔ `/en/privacy`. That
+list drives the sitemap (without `NOINDEX_PAGES`: the draft privacy policy) and the `?lang=` compatibility redirect. The service pages of the earlier site
 (`/ai-agenti`, `/ai-automatizace`, `/pilotni-projekt`, `/ai-bezpecnost` and their English twins) answer
 with a 308 to the page that replaced them (`MOVED_PAGES` in the same file); pages removed without a
 replacement answer with a 301 to the home page (`REMOVED_PAGES`).
@@ -116,9 +116,10 @@ The site is positioned by problem, not by industry, and never states the size of
 four-phase AI ladder, the named starter offers, the three industries, the shared process and the roles; no
 prices) lives once in `src/site/cs-offer.ts` and is reused by `src/site/cs.ts` and by the Czech-only pages in
 `src/site/pages.ts` (the industry pages `/ai-pro-vyrobni-firmy`, `/ai-pro-softwarove-firmy` and
-`/ai-pro-obchod-a-eshopy`, then `/vysledky`, `/o-nas`; template `ContentPage.astro`, listed in
-`CZECH_ONLY_PAGES`: no hreflang, the language link leads to `/en`; `/jak-pracujeme` and `/duvera` are the
-exceptions, with their English twins in `src/site/pages-en.ts`). The header and footer links are `menu` in
+`/ai-pro-obchod-a-eshopy`, listed in `CZECH_ONLY_PAGES`: no hreflang, the language link leads to `/en`), then
+`/jak-pracujeme`, `/duvera`, `/vysledky` and `/o-nas` (template `ContentPage.astro`), whose English twins are in
+`src/site/pages-en.ts`. The privacy policy is `src/pages/ochrana-osobnich-udaju.astro` with its translation
+`src/pages/en/privacy.astro`. The header and footer links are `menu` in
 `cs.ts` and `en.ts`; the menu item "AI řešení" is marked on the industry pages too (`covers`), and `/ai-reseni`
 links to them. The English site follows the same structure (`src/site/en-offer.ts`, `en.ts`); its industry
 rows have no links, because the industry pages exist in Czech only.

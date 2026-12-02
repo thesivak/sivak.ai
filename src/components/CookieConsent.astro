@@ -2,7 +2,7 @@
 import type { Locale } from "@/i18n/config";
 import { CONSENT_TEXT } from "@/lib/consent";
 import { czechSpacing } from "@/lib/czech";
-import { PRIVACY_POLICY_URL } from "@/lib/site";
+import { privacyPolicyPath } from "@/lib/site";
 
 // Cookie banner, on every page that uses Base. Rendered hidden; cookie-consent.ts shows it when there is
 // no current choice or when the footer link "Nastavení cookies" asks for it. Fixed to the bottom of the
@@ -16,7 +16,7 @@ const t = lang === "cs" ? czechSpacing(CONSENT_TEXT.cs) : CONSENT_TEXT[lang];
 <div class="cc" role="dialog" aria-modal="false" aria-labelledby="cc-title" aria-describedby="cc-text cc-change" tabindex="-1" hidden data-cookie-consent>
   <p class="cc-title" id="cc-title">{t.title}</p>
   <p class="cc-text" id="cc-text">{t.text}</p>
-  <p class="cc-text" id="cc-change">{t.change} <a href={PRIVACY_POLICY_URL}>{t.policy}</a></p>
+  <p class="cc-text" id="cc-change">{t.change} <a href={privacyPolicyPath(lang)}>{t.policy}</a></p>
   <fieldset class="cc-settings" id="cc-settings" hidden data-cc-settings>
     <legend class="sr-only">{t.categories}</legend>
     <div class="cc-option">

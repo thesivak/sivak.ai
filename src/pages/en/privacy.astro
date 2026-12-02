@@ -1,0 +1,210 @@
+---
+import "@/styles/site-fonts.css";
+import "@/styles/site.css";
+import Document from "@/layouts/Document.astro";
+import BrandLogo from "@/components/BrandLogo.astro";
+import { COOKIE_CONSENT_KEY, COOKIE_CONSENT_MONTHS } from "@/lib/consent";
+import { COMPANY, GA_MEASUREMENT_ID, PRIVACY_CONTACT_EMAIL, PRIVACY_POLICY_URL, PRIVACY_POLICY_URL_EN, SITE_URL, seatAddress } from "@/lib/site";
+import { LIMIT, WINDOW_MS } from "@/lib/server/rate-limit";
+import { ENQUIRY_RETENTION_MONTHS } from "@/lib/server/store";
+
+// The English privacy policy: a faithful translation of src/pages/ochrana-osobnich-udaju.astro, which it follows
+// section by section; nothing added, nothing softened. Change both together. A DRAFT like the Czech page, waiting
+// for Mirek's legal check, and kept out of search engines (noindex) until then.
+const contact = PRIVACY_CONTACT_EMAIL;
+const windowMinutes = WINDOW_MS / 60_000;
+const mail = `<a href="mailto:${contact}">${contact}</a>`;
+
+const html = `
+<p>This policy describes how we process the personal data of visitors to www.sivak.ai, above all the data
+from the enquiry form. The form opens when you click an enquiry button (for example “Contact us”). It is the
+same on the Czech and the English pages, and we process the data from it in the same way.</p>
+
+<h2>Who processes the data</h2>
+<p>The controller of personal data is ${COMPANY.legalName}, Company ID ${COMPANY.ico}, with its registered office at
+${seatAddress("en")}, registered in the Commercial Register kept by the Regional Court in Ostrava, Section C,
+Insert 98925, which operates under the brand sivak.ai (“we”).</p>
+<p>Please send questions about the processing of personal data, and requests to exercise your rights, to ${mail}.</p>
+
+<h2>What data we process</h2>
+<h3>Data from the enquiry form</h3>
+<ul>
+  <li>your full name, email address and the text of your message (required),</li>
+  <li>your company name (optional),</li>
+  <li>the time of submission and the version of the checkbox wording you confirmed,</li>
+  <li>the area you chose in the form (for example Custom software or Security),</li>
+  <li>the page and the button from which you opened the form, and the language version of the site (Czech or
+    English).</li>
+</ul>
+<h3>Where you came to the site from</h3>
+<ul>
+  <li>campaign parameters from the page address (utm_source, utm_medium, utm_campaign, utm_term, utm_content),</li>
+  <li>the Google ad click identifier (gclid), if the address contains it,</li>
+  <li>the address of the page on which you arrived at the site (path and parameters, without the domain).</li>
+</ul>
+<p>We read these from the address of the page on which you submitted the form; your browser sends it together
+with the form.</p>
+<h3>Technical data</h3>
+<ul>
+  <li>browser identification (user agent), stored with the enquiry;</li>
+  <li>a fingerprint of your IP address: we do not store the IP address itself, only a fingerprint created with a keyed
+    hash function (HMAC-SHA256 with a secret key), from which the IP address cannot be derived without the key. We
+    store it with the enquiry and, to limit the number of submissions, with the time of each attempt to submit
+    the form;</li>
+  <li>data processed by the form protection Cloudflare Turnstile: technical data about the browser and device and
+    the IP address, from which the service recognises automated submissions. We pass the verification token and
+    the IP address to Cloudflare for verification; we do not store the result.</li>
+</ul>
+<h3>Traffic measurement – only with your consent</h3>
+<p>The site's pages carry the Google Analytics 4 tag (${GA_MEASUREMENT_ID}). It stores cookies and measures your visit
+only if you consent to analytics cookies in the cookie bar. Google then processes data about the visit – for
+example the pages viewed, the type of device and browser, and an approximate location derived from the IP address.
+Without consent, the tag runs in Google Consent Mode: it neither stores nor reads cookies, and Google can receive
+from it only basic technical data about the page view, without identifiers from cookies. We use no advertising
+systems (such as Google Ads) and no marketing cookies on the site.</p>
+
+<h2>Why, and on what legal basis</h2>
+<ul>
+  <li><strong>Handling your enquiry</strong> – we get back to you, agree on the next steps and prepare a proposal. The
+    legal basis is Article 6(1)(b) GDPR: steps taken at your request before entering into a contract. You provide
+    the data voluntarily; without your name, email address and message, however, we cannot handle the enquiry.</li>
+  <li><strong>Evaluating where enquiries come from</strong> (campaign parameters, gclid, landing page) – our
+    legitimate interest in evaluating our promotion, Article 6(1)(f) GDPR.</li>
+  <li><strong>Protecting the form against misuse and spam</strong> (Turnstile, the limit on submissions, the
+    IP address fingerprint, browser identification) – our legitimate interest in running the site securely,
+    Article 6(1)(f) GDPR.</li>
+  <li><strong>Remembering the language you chose</strong> (the lang cookie) – our legitimate interest in a working
+    language switch, Article 6(1)(f) GDPR.</li>
+  <li><strong>Traffic measurement</strong> (analytics cookies, Google Analytics) – your consent under Section 89(3)
+    of Act No. 127/2005 Coll., on Electronic Communications, and Article 6(1)(a) GDPR. You give consent in the
+    cookie bar and can withdraw it at any time (see Cookies and browser storage). Withdrawal does not affect
+    processing before it.</li>
+  <li><strong>Storing your choice in the cookie bar</strong> – necessary for the bar to work, stored only in your
+    browser (Section 89(3) of the Act on Electronic Communications, the exemption for strictly necessary
+    storage).</li>
+</ul>
+<p>The checkbox in the form confirms that you have read this policy; it is not consent to processing. You can
+object to processing based on legitimate interest (see Your rights). We carry out no automated decision-making
+or profiling.</p>
+
+<h2>How long we keep the data</h2>
+<ul>
+  <li><strong>Enquiries</strong> in the form's database (Cloudflare D1) are kept for ${ENQUIRY_RETENTION_MONTHS} months from
+    submission and then deleted automatically. We delete the email notifications about the enquiry from the
+    mailboxes within the same period. If an enquiry leads to a contract, we transfer the data needed to perform it
+    into the contract records and keep it for the duration of the contract and for the period required by law
+    (for example accounting and tax law).</li>
+  <li><strong>Records for limiting submissions</strong> (the IP address fingerprint and the time of the attempt) are
+    deleted after 24 hours at the latest. The form accepts at most ${LIMIT} submissions from one IP address in
+    ${windowMinutes} minutes.</li>
+  <li><strong>Cookies and browser storage</strong>: as in the table below.</li>
+  <li><strong>Visit data in Google Analytics</strong>: for as long as necessary for traffic analysis, according to
+    the settings of the Google Analytics service.</li>
+</ul>
+
+<h2>Cookies and browser storage</h2>
+<p>We store strictly necessary items without consent and everything else only with it. On your first visit we
+ask you in the cookie bar; both choices – accept and reject – are equally easy. Consent is valid for
+${COOKIE_CONSENT_MONTHS} months, after which we ask again.</p>
+<div class="privacy-table"><table>
+  <thead><tr><th scope="col">Name</th><th scope="col">Purpose</th><th scope="col">Provider</th><th scope="col">Duration</th><th scope="col">When</th></tr></thead>
+  <tbody>
+    <tr><td>${COOKIE_CONSENT_KEY} (localStorage)</td><td>your choice in the cookie bar: categories, the version of the bar and the time of the choice</td><td>sivak.ai</td><td>${COOKIE_CONSENT_MONTHS} months</td><td>always, necessary</td></tr>
+    <tr><td>lang (cookie)</td><td>the language you chose for the site</td><td>sivak.ai</td><td>1 year</td><td>only after you switch the language or close the suggestion of the other language, necessary</td></tr>
+    <tr><td>_ga</td><td>distinguishing visitors in Google Analytics</td><td>Google</td><td>2 years</td><td>only with consent to analytics cookies</td></tr>
+    <tr><td>_ga_${GA_MEASUREMENT_ID.replace(/^G-/, "")}</td><td>the state of the visit in Google Analytics</td><td>Google</td><td>2 years</td><td>only with consent to analytics cookies</td></tr>
+  </tbody>
+</table></div>
+<p><strong>How to change or withdraw consent:</strong> via Cookie settings in the site's footer<span
+class="privacy-cookies-here" data-cookie-settings-wrap hidden>, or here: <button type="button" class="privacy-cookies" data-cookie-settings>open cookie settings</button></span>.
+After you withdraw consent, we no longer use analytics cookies and we delete the _ga and _ga_* cookies from your
+browser. The Google Analytics tag stays on the pages and keeps running in a limited mode without cookies (Google
+Consent Mode), just as before consent was given: Google can receive from it only basic technical data about
+the page view, without identifiers from cookies.</p>
+
+<h2>Who has access to the data</h2>
+<p>Only our staff who handle enquiries see them. We do not sell the data and do not pass it on to anyone else,
+except to these processors and recipients:</p>
+<ul>
+  <li><strong>Cloudflare, Inc.</strong> – running the site (Cloudflare Workers), the enquiry database (Cloudflare D1,
+    created in the Western Europe region), form protection (Cloudflare Turnstile) and sending email notifications
+    about a new enquiry (Cloudflare Email Service). The notifications are sent from web@sivak.ai to our staff's
+    mailboxes and contain the data from the form, the page and the button from which you submitted it, and a
+    summary of the campaign parameters;</li>
+  <li><strong>Google (Google Workspace)</strong> – our staff's email mailboxes, to which the enquiry notifications
+    arrive;</li>
+  <li><strong>Google Ireland Limited and Google LLC</strong> – Google Analytics.</li>
+</ul>
+
+<h2>Transfers outside the EU</h2>
+<p>Cloudflare and Google belong to groups based in the USA, so data may also be processed outside the European
+Union and the European Economic Area. Such transfers rely on the European Commission's adequacy decision for
+companies participating in the EU-U.S. Data Privacy Framework or, where applicable, on standard contractual
+clauses approved by the European Commission.</p>
+
+<h2>Your rights</h2>
+<p>Under the GDPR, you have the right:</p>
+<ul>
+  <li>of access to your personal data (Article 15),</li>
+  <li>to rectification of inaccurate data (Article 16),</li>
+  <li>to erasure (Article 17),</li>
+  <li>to restriction of processing (Article 18),</li>
+  <li>to data portability (Article 20),</li>
+  <li>to object to processing based on legitimate interest (Article 21),</li>
+  <li>to withdraw your consent to analytics cookies at any time (Article 7(3)), via Cookie settings in the footer,</li>
+  <li>to lodge a complaint with the Office for Personal Data Protection (<a href="https://www.uoou.cz/" rel="noopener">www.uoou.cz</a>).</li>
+</ul>
+<p>You can exercise your rights by email at ${mail}. We will reply without undue delay and within one month at the
+latest.</p>
+
+<h2>Effective date</h2>
+<p>This policy is effective from 1 November 2026.</p>
+`;
+---
+<Document
+  lang="en"
+  title="Privacy policy – sivak.ai"
+  description="How sivak.ai processes the personal data of the site's visitors and from the enquiry form."
+  canonical={`${SITE_URL}${PRIVACY_POLICY_URL_EN}`}
+  alternates={[
+    { hreflang: "cs", href: `${SITE_URL}${PRIVACY_POLICY_URL}` },
+    { hreflang: "en", href: `${SITE_URL}${PRIVACY_POLICY_URL_EN}` },
+    { hreflang: "x-default", href: `${SITE_URL}${PRIVACY_POLICY_URL}` },
+  ]}
+  ogImage={{ path: "/og/en.png?v=5", alt: "sivak.ai" }}
+  robots="noindex"
+  preloadFonts={["archivo-latin-wdth-normal", "archivo-latin-ext-wdth-normal"]}
+  themeColor="#F4F5F2"
+>
+  <main id="main" class="band privacy">
+    <div class="wrap">
+      <div class="privacy-top">
+        <a class="privacy-logo" href="/en" aria-label="sivak.ai, home"><BrandLogo /></a>
+        <a class="top-lang" href={PRIVACY_POLICY_URL} hreflang="cs" lang="cs" title="Přepnout do češtiny">Česky</a>
+      </div>
+      <h1 class="h2">Privacy policy</h1>
+      <div class="privacy-body" set:html={html} />
+    </div>
+  </main>
+</Document>
+
+<style>
+  .privacy { min-height: 100svh; }
+  .privacy-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 48px; }
+  .privacy-logo { display: inline-flex; color: var(--ink); }
+  .privacy-logo :global(svg) { height: 28px; width: auto; }
+  .privacy-body { max-width: 760px; margin-top: 32px; font-size: 17px; line-height: 1.65; color: var(--ink-2); }
+  .privacy-body :global(h2) { margin: 48px 0 12px; font-size: 25px; font-weight: 620; font-stretch: 86%; line-height: 1.2; color: var(--ink); }
+  .privacy-body :global(h3) { margin: 28px 0 8px; font-size: 19px; font-weight: 620; font-stretch: 88%; color: var(--ink); }
+  .privacy-body :global(p), .privacy-body :global(ul) { margin: 0 0 14px; }
+  .privacy-body :global(ul) { padding-left: 22px; list-style: disc; }
+  .privacy-body :global(li) { margin: 6px 0; }
+  .privacy-body :global(a) { color: var(--ink); text-underline-offset: 3px; }
+  .privacy-body :global(strong) { font-weight: 600; color: var(--ink); }
+  .privacy-body :global(.privacy-table) { overflow-x: auto; margin: 0 0 14px; }
+  .privacy-body :global(table) { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+  .privacy-body :global(th), .privacy-body :global(td) { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+  .privacy-body :global(th) { font-weight: 600; color: var(--ink); }
+  .privacy-body :global(.privacy-cookies) { padding: 0; border: 0; background: none; font: inherit; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .privacy-body :global(.privacy-cookies-here[hidden]) { display: none; }
+</style>

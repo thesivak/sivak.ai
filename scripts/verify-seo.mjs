@@ -48,11 +48,13 @@ const PAGES = {
   "/en/trust": "/en",
   "/vysledky": "/",
   "/o-nas": "/",
+  "/en/results": "/en",
+  "/en/about": "/en",
 };
 // Czech only (src/site/pages.ts)
 // The industry pages: reached from the home page's "Pro koho" section, which the main menu links to
 const INDUSTRY = ["/ai-pro-vyrobni-firmy", "/ai-pro-softwarove-firmy", "/ai-pro-obchod-a-eshopy"];
-const CZECH_ONLY = [...INDUSTRY, "/vysledky", "/o-nas"];
+const CZECH_ONLY = [...INDUSTRY];
 // Removed without a replacement: the Worker answers them with a 301 to the home page (src/lib/routing.ts)
 const REMOVED = ["/ai-skoleni", "/en/ai-training"];
 for (const [path, home] of Object.entries(PAGES)) {
@@ -117,10 +119,8 @@ for (const path of REMOVED) {
 const REMOVED_RE = /školen|skolen|školic|\btrainings?\b|"Course"/i;
 for (const file of builtHtml) {
   const raw = readFileSync(`${dist}/${file}`, "utf8");
-  // The privacy policy keeps its one sentence about data from the former training form (Mirek decides when it
-  // goes); no other mention of the offer anywhere
-  const text = file === "ochrana-osobnich-udaju.html" ? raw.replace(/U[\s\u00a0]poptávek odeslaných dříve formulářem ke školení, který jsme z[\s\u00a0]webu odstranili,/, "") : raw;
-  ok(!REMOVED_RE.test(text) && REMOVED.every((path) => !raw.includes(`"${path}`)), `${file}: no link to a removed page, no mention of it`);
+  // No exception anywhere, the privacy policy in both languages included (its sentence on the former form is gone)
+  ok(!REMOVED_RE.test(raw) && REMOVED.every((path) => !raw.includes(`"${path}`)), `${file}: no link to a removed page, no mention of it`);
 }
 ok(!existsSync(`${dist}/og/ai-skoleni.png`) && !existsSync(`${dist}/og/en-ai-training.png`), "the removed pages' share images are gone");
 
@@ -141,7 +141,9 @@ ok(/Mirek Sivák/.test(visible(html("/"))) && /Mirek Sivák/.test(visible(html("
 console.log("== service pages");
 const SERVICE_TWINS = [["/ai-reseni", "/en/ai-solutions"], ["/vyvoj-softwaru", "/en/software-development"], ["/bezpecnost", "/en/security"]];
 // A content page in both languages (src/site/pages.ts, pages-en.ts): the same checks, without Service data
-const CONTENT_TWINS = [["/jak-pracujeme", "/en/how-we-work"], ["/duvera", "/en/trust"]];
+// Content twins without an FAQ section, so without FAQPage data
+const NO_FAQ = ["/vysledky", "/en/results", "/o-nas", "/en/about"];
+const CONTENT_TWINS = [["/jak-pracujeme", "/en/how-we-work"], ["/duvera", "/en/trust"], ["/vysledky", "/en/results"], ["/o-nas", "/en/about"]];
 for (const [cz, eng] of [...SERVICE_TWINS, ...CONTENT_TWINS]) {
   const isService = SERVICE_TWINS.some((pair) => pair[0] === cz);
   const alternates = { cs: `${SITE}${cz}`, en: `${SITE}${eng}`, "x-default": `${SITE}${cz}` };
@@ -150,9 +152,9 @@ for (const [cz, eng] of [...SERVICE_TWINS, ...CONTENT_TWINS]) {
     ok(canonical(h) === `${SITE}${path}`, `${path} canonical`);
     ok(JSON.stringify(headAlternates(h)) === JSON.stringify(alternates), `${path} hreflang`);
     ok(switches(h).length >= 2 && switches(h).every((href) => href === twin), `${path} language switch`);
-    ok((!isService || jsonLd(h).some((b) => b["@type"] === "Service")) && jsonLd(h).some((b) => b["@type"] === "FAQPage" && b.mainEntity.length >= 3), `${path} ${isService ? "Service and " : ""}FAQ data`);
+    ok((!isService || jsonLd(h).some((b) => b["@type"] === "Service")) && (NO_FAQ.includes(path) || jsonLd(h).some((b) => b["@type"] === "FAQPage" && b.mainEntity.length >= 3)), `${path} ${isService ? "Service and " : ""}FAQ data`);
     // How we work is in the main menu; how we protect your data in the footer
-    const inMenu = /how-we-work|jak-pracujeme/.test(path);
+    const inMenu = /how-we-work|jak-pracujeme|o-nas|en\/about/.test(path);
     if (!isService) ok((inMenu ? new RegExp(`href="${path}"[^>]*aria-current="page"`).test(h) : h.slice(h.indexOf('class="foot"')).includes(`href="${path}"`)) && new RegExp(`<html lang="${lang}"`).test(h), `${path} is ${inMenu ? "marked in the main menu" : "in the footer"}, lang ${lang}`);
     ok(meta(h, "property", "og:image") === `${SITE}/og/${lang}.png?v=5` && meta(h, "name", "twitter:image") === `${SITE}/og/${lang}.png?v=5`, `${path} share image`);
     ok(h.includes("mailto:"), `${path} has the contact`);
@@ -192,7 +194,7 @@ ok(!/výrobní/i.test(visible(home.slice(home.indexOf('class="hero"'), home.inde
 console.log("== three pillars");
 const copy = await loadCopy();
 const section = (h, id) => h.slice(h.indexOf(`id="${id}"`), h.indexOf("</section>", h.indexOf(`id="${id}"`)));
-const h1 = (h) => [...h.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => visible(`<body>${m[1]}`).replace(/\s+/g, " ").trim());
+const h1 = (h) => [...h.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => visible(`<body>${m[1]}`).replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim());
 const NB = /\u00a0/g;
 for (const [site, homePath] of [[copy.cs, "/"], [copy.en, "/en"]]) {
   const h = html(homePath);
@@ -231,11 +233,11 @@ for (const [site, homePath] of [[copy.cs, "/"], [copy.en, "/en"]]) {
     const keys = [...new Set(builtHtml.flatMap((file) => [...readFileSync(`${dist}/${file}`, "utf8").matchAll(/data-turnstile-sitekey="([^"]*)"/g)].map((m) => m[1])))];
     ok(keys.length > 0 && keys.every((key) => !/^[123]x0{20}[A-Z]{2}$/.test(key)), `release: the Turnstile site key is not a public test key (${keys.join(", ") || "none"})`);
   }
-  if (RELEASE && homePath === "/") ok(builtHtml.filter((file) => !["404.html", "ochrana-osobnich-udaju.html"].includes(file)).every((file) => readFileSync(`${dist}/${file}`, "utf8").includes("data-enquiry-form")), "release: every page's dialog has the form (PUBLIC_TURNSTILE_SITE_KEY set)");
+  if (RELEASE && homePath === "/") ok(builtHtml.filter((file) => !["404.html", "ochrana-osobnich-udaju.html", "en/privacy.html"].includes(file)).every((file) => readFileSync(`${dist}/${file}`, "utf8").includes("data-enquiry-form")), "release: every page's dialog has the form (PUBLIC_TURNSTILE_SITE_KEY set)");
   ok((!RELEASE || form) && (!form || JSON.stringify(options) === '["ai","software","security","unsure"]'), `${homePath}: the dialog's area field (${form ? options.join(", ") : "form not built: no Turnstile site key"})`);
 }
 
-console.log("== the founder on /o-nas");
+console.log("== the founder on /o-nas and /en/about");
 {
   const about = html("/o-nas");
   ok(meta(about, "name", "description")?.includes("Mirek Sivák"), `/o-nas: the meta description names "Mirek Sivák" (${meta(about, "name", "description")})`);
@@ -245,6 +247,27 @@ console.log("== the founder on /o-nas");
   ok(/Jmenuji se Mirek Sivák/.test(visible(`<body>${founder}`)) && /Kdo za tím stojí/.test(founder), "/o-nas: the section's heading and text");
   const person = jsonLd(about).find((b) => b["@type"] === "Person");
   ok(person?.name === "Mirek Sivák" && person.jobTitle === "Founder" && person.sameAs?.[0] === "https://www.linkedin.com/in/mireksivak/" && person.image === `${SITE}/about/mirek-sivak.jpg` && person.worksFor?.["@id"] === `${SITE}/#organization`, "/o-nas: the Person JSON-LD node (Founder, LinkedIn, photo, works for the organisation)");
+  const aboutEn = html("/en/about");
+  ok(meta(aboutEn, "name", "description")?.includes("Mirek Sivák"), `/en/about: the meta description names "Mirek Sivák"`);
+  const founderEn = section(aboutEn, "founder");
+  ok(/<source type="image\/webp" srcset="\/about\/mirek-sivak\.webp"/.test(founderEn) && /<img src="\/about\/mirek-sivak\.jpg" width="800" height="1000" alt="Mirek Sivák, founder of sivak\.ai"/.test(founderEn), "/en/about: the founder's photo (WebP, JPG fallback, 800 × 1000, alt)");
+  ok(/href="https:\/\/www\.linkedin\.com\/in\/mireksivak\/" target="_blank" rel="noopener noreferrer"/.test(founderEn) && /I&#39;m Mirek Sivák|I'm Mirek Sivák/.test(founderEn) && /Who is behind it/.test(founderEn), "/en/about: heading, text and LinkedIn link");
+  const personEn = jsonLd(aboutEn).find((b) => b["@type"] === "Person");
+  ok(personEn?.["@id"] === person?.["@id"] && personEn.jobTitle === "Founder" && personEn.url === `${SITE}/en/about`, "/en/about: the same Person node as /o-nas");
+  ok(h1(aboutEn)[0] === "Companies don't need another system. They need less work." && h1(html("/en/results"))[0] === "We measure the result against the baseline", "/en/about and /en/results: H1");
+}
+
+console.log("== the privacy policy in both languages");
+{
+  for (const [path, file, lang] of [["/ochrana-osobnich-udaju", "ochrana-osobnich-udaju", "cs"], ["/en/privacy", "en/privacy", "en"]]) {
+    const h = readFileSync(`${dist}/${file}.html`, "utf8");
+    ok(canonical(h) === `${SITE}${path}` && /<meta name="robots" content="noindex"/.test(h) && new RegExp(`<html lang="${lang}"`).test(h), `${path}: canonical, noindex, lang ${lang}`);
+    ok(JSON.stringify(headAlternates(h)) === JSON.stringify({ cs: `${SITE}/ochrana-osobnich-udaju`, en: `${SITE}/en/privacy`, "x-default": `${SITE}/ochrana-osobnich-udaju` }), `${path}: hreflang cs/en/x-default`);
+    ok(!sitemap.includes(`${SITE}${path}<`), `${path}: not in the sitemap (a draft, noindex)`);
+  }
+  // Every page links the privacy policy of its own language
+  ok(html("/en").includes('href="/en/privacy"') && html("/en/about").includes('href="/en/privacy"') && html("/").includes('href="/ochrana-osobnich-udaju"'), "the footer links the privacy policy in the page's language");
+  ok(builtHtml.every((file) => !/in Czech\)/.test(readFileSync(`${dist}/${file}`, "utf8"))), 'no "(in Czech)" link labels left');
 }
 
 // No prices and no amounts of money on the site
@@ -277,6 +300,8 @@ const FORBIDDEN = [
   // 45 minutes only as the length of the introductory call
   [/\d+\s*[–-]\s*\d+\s*(?:týdn|weeks?)|\b\d+\s+(?:objednáv\p{L}*|orders?|hodin\p{L}*|hours?|min(?:ut\p{L}*)?)(?!\p{L})|\b\d+ z \d+\b|\b\d+ of \d+\b|\b\d+\s+(?:kritéri|criteria)/iu, "invented figures"],
   [/45\s?-?\s?minut\p{L}*(?!\p{L})(?!\s+(?:úvodn|introductory))/iu, "45 minutes other than the introductory call"],
+  // Training is not offered: no mention anywhere, the privacy policy included
+  [/školen|skolen|školic|\btrainings?\b/iu, "training"],
   // Case studies: the site shows illustrative scenarios
   [/případov\p{L}* studi|case stud/iu, "case studies"],
   // Promises the work cannot guarantee: no disruption, "we stand behind", "before an attacker does"
@@ -291,6 +316,7 @@ const exemptContacts = (h) =>
 // Mirek's former projects and his years of experience: the founder section of /o-nas (#zakladatel) only
 const FOUNDER_ONLY = /Zapfloor|Phrase|Manboxeo|dvacet let|\b20 let|twenty years|\b20 years/iu;
 const founderSection = /<section[^>]*id="zakladatel"[\s\S]*?<\/section>/;
+const founderSectionEn = /<section[^>]*id="founder"[\s\S]*?<\/section>/;
 for (const file of builtHtml) {
   const raw = readFileSync(`${dist}/${file}`, "utf8");
   // The page's text without the scripts that do not render (the inline JSON-LD stays: it is published)
@@ -298,17 +324,17 @@ for (const file of builtHtml) {
   // Everything is checked; only the exact contact name in its card and contactPoint is let through
   const checked = exemptContacts(text);
   // The privacy policy states real periods and limits (24 hours, submissions per 10 minutes): not invented figures
-  const rules = file === "ochrana-osobnich-udaju.html" ? FORBIDDEN.filter(([, why]) => why !== "invented figures") : FORBIDDEN;
+  const rules = ["ochrana-osobnich-udaju.html", "en/privacy.html"].includes(file) ? FORBIDDEN.filter(([, why]) => why !== "invented figures") : FORBIDDEN;
   const hits = rules.filter(([rule]) => rule.test(checked)).map(([, why]) => why);
   // Former projects and years: the whole published page, only #zakladatel on /o-nas left out
-  const rest = file === "o-nas.html" ? text.replace(founderSection, "") : text;
+  const rest = file === "o-nas.html" ? text.replace(founderSection, "") : file === "en/about.html" ? text.replace(founderSectionEn, "") : text;
   // Names in the head (title, description, og/twitter) are spelled "Mirek Sivák", never declined
   const head = raw.slice(0, raw.indexOf("</head>"));
   if ([...head.matchAll(/Mir\p{L}+ Siv\p{L}+/gu)].some((m) => m[0] !== "Mirek Sivák")) hits.push('a name in the head other than exactly "Mirek Sivák"');
-  if (FOUNDER_ONLY.test(rest)) hits.push("Zapfloor / Phrase / Manboxeo / years outside the founder section of /o-nas");
+  if (FOUNDER_ONLY.test(rest)) hits.push("Zapfloor / Phrase / Manboxeo / years outside the founder section of /o-nas and /en/about");
   ok(hits.length === 0, `${file}: nothing forbidden${hits.length ? ` (${hits.join("; ")})` : ""}`);
 }
-ok(FOUNDER_ONLY.test(html("/o-nas").match(founderSection)?.[0] ?? ""), "/o-nas: the founder section keeps the names Mirek asked for");
+ok(FOUNDER_ONLY.test(html("/o-nas").match(founderSection)?.[0] ?? "") && FOUNDER_ONLY.test(html("/en/about").match(founderSectionEn)?.[0] ?? ""), "/o-nas and /en/about: the founder section keeps the names Mirek asked for");
 // The vCards next to the pages: no title the company cannot back up
 for (const file of readdirSync(dist).filter((name) => name.endsWith(".vcf"))) {
   ok(!/Founder\s*&\s*CEO|\bCEO\b/.test(readFileSync(`${dist}/${file}`, "utf8")), `${file}: no "Founder & CEO"`);
