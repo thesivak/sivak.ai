@@ -22,7 +22,7 @@ export const METHOD = "Payback First";
 export const LADDER: Step[] = [
   {
     title: "Payback estimate",
-    text: "A 45-minute introductory call and a one-page estimate of how much work can be saved. Then you decide whether it makes sense to go on.",
+    text: "A 30-minute introductory call and a one-page estimate of how much work can be saved. Then you decide whether it makes sense to go on.",
   },
   {
     title: "AI diagnostics",

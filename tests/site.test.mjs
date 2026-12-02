@@ -301,7 +301,9 @@ test("about: the founder section with his photo replaces the closing prose", () 
   assert.equal(founder.title, "Kdo za tím stojí");
   assert.equal(founder.label, "Zakladatel");
   assert.equal(founder.photo.alt, "Mirek Sivák, zakladatel sivak.ai");
-  assert.equal(founder.photo.caption, "Mirek Sivák, zakladatel sivak.ai");
+  // The caption in two lines: his name, then the role (no comma between them)
+  assert.deepEqual(founder.photo.caption, { name: "Mirek Sivák", role: "Zakladatel sivak.ai" });
+  assert.match(read("src/components/site/Section.astro"), /<span class="founder-caption-name">\{section\.photo\.caption\.name\}<\/span>\s*<span class="founder-caption-role">\{section\.photo\.caption\.role\}<\/span>/u);
   assert.deepEqual(founder.link, { href: "https://www.linkedin.com/in/mireksivak/", label: "Mirek Sivák na LinkedInu" });
   assert.ok(!pages.about.sections.some((section) => section.title === "Kdo to píše"));
   assert.doesNotMatch(JSON.stringify(founder), /CEO/u);
@@ -377,6 +379,7 @@ test("en/about: the founder section, as on /o-nas", () => {
   assert.equal(founder.label, "Founder");
   assert.equal(founder.title, "Who is behind it");
   assert.equal(founder.photo.alt, "Mirek Sivák, founder of sivak.ai");
+  assert.deepEqual(founder.photo.caption, { name: "Mirek Sivák", role: "Founder, sivak.ai" });
   assert.deepEqual({ ...founder.photo, alt: "", caption: "" }, { ...czech.photo, alt: "", caption: "" });
   assert.deepEqual(founder.link, { href: "https://www.linkedin.com/in/mireksivak/", label: "Mirek Sivák on LinkedIn" });
   assert.equal(founder.text.length, czech.text.length);

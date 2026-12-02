@@ -32,6 +32,16 @@ const aboutWithoutFounder = withoutFounder(about);
 const everything = JSON.stringify([cs, en, pages, pagesEn]);
 const outsideFounder = JSON.stringify([cs, en, otherPages, aboutWithoutFounder, otherPagesEn, withoutFounder(aboutEn), PEOPLE]);
 
+// The company speaks in the first person plural (December 2026): "Prodáváme výsledek", "We sell a result". Only the
+// founder section, his own introduction, speaks for him alone ("Jmenuji se…", "Každý projekt vedu osobně…").
+// Typical first person singular forms of the company voice; a customer's own words ("What do I get…?", "Zatím
+// nevím") are not on the list, nor are ordinary words such as "nám", "sám" or "sama".
+// Czech in any case; English case-sensitive, so that the Czech conjunction "i" is not taken for "I"
+const SINGULAR_CS = /(?<!\p{L})(?:prodávám|(?:ne)?začínám|(?:ne)?dělám|vedu|navrhuj[iu]|provozuj[iu]|pracuj[iu]|vyvíjím|spočítám|řeknu|přijdu|(?:ne)?věřím|(?:ne)?předám|(?:po)?stavím|nabízím|pomůžu|pomohu|(?:ne)?jsem|abych|jmenuji|můžu|mohu|chci|budu)(?!\p{L})/iu;
+const SINGULAR_EN = /\bI(?:'m|'ve|'ll|'d| am| sell| start| don't| won't| work| tell| would| will| build| built| lead| have| founded| design| run| offer)\b/u;
+/** The first singular form in the text, or null */
+const singular = (text) => text.match(SINGULAR_CS)?.[0] ?? text.match(SINGULAR_EN)?.[0] ?? null;
+
 /** Each rule: what it forbids and why. Shared in spirit with scripts/verify-seo.mjs (FORBIDDEN). */
 const FORBIDDEN = [
   [/Founder\s*&\s*CEO|\bCEO\b/u, "a title the company cannot back up (the role is Zakladatel / Founder)"],
@@ -59,9 +69,10 @@ FORBIDDEN.push([/zdarma|bezplatn|pevn\p{L}* cen|(?<!\p{L})cen(?:a|u|ou)(?!\p{L})
 // Case studies: the site shows illustrative scenarios, never a "case study"
 FORBIDDEN.push([/případov\p{L}* studi|case stud/iu, "case studies"]);
 // Invented figures (December 2026): no delivery ranges in weeks, no counts of orders, hours or minutes, no "6 of 6";
-// 45 minutes only as the length of the introductory call
+// 30 minutes only as the length of the introductory call (December 2026: it was 45, now 30 everywhere)
 FORBIDDEN.push([/\d+\s*[–-]\s*\d+\s*(?:týdn|weeks?)|\b\d+\s+(?:objednáv\p{L}*|orders?|hodin\p{L}*|hours?|min(?:ut\p{L}*)?)(?!\p{L})|\b\d+ z \d+\b|\b\d+ of \d+\b|\b\d+\s+(?:kritéri|criteria)/iu, "invented figures"]);
-FORBIDDEN.push([/45\s?-?\s?minut\p{L}*(?!\p{L})(?!\s+(?:úvodn|introductory))/iu, "45 minutes other than the introductory call"]);
+FORBIDDEN.push([/(?<!\d)30\s?-?\s?minut\p{L}*(?!\p{L})(?!\s+(?:úvodn|introductory))/iu, "30 minutes other than the introductory call"]);
+FORBIDDEN.push([/(?<!\d)45\s?-?\s?minut\p{L}*/iu, "45 minutes (the introductory call takes 30)"]);
 // Promises the work cannot guarantee
 FORBIDDEN.push([/nenaruš|bez narušení|no disruption|without disrupting|doesn't disrupt|ručíme|stand behind|dřív než (?:skutečný )?útočník|before (?:a real )?attacker does|nikdo nezneuž|no one can (?:misuse|exploit)|nikdy neopust|neopustí (?:firmu|síť|vaši)|firmu neopustí|never leaves?|hledáme dřív, než je najde/iu, "absolute promises (no disruption, we stand behind, before an attacker does)"]);
 // Every amount of money, e.g. "80 000 Kč" or "€ 500"
@@ -74,15 +85,45 @@ test("the copy says nothing the company cannot back up", () => {
 
 test("former projects and years of experience: only in the founder section on /o-nas and /en/about", () => {
   assert.doesNotMatch(outsideFounder, /Zapfloor|Phrase|Manboxeo/u);
-  assert.doesNotMatch(outsideFounder, /dvacet let|\b20 let|twenty years|\b20 years/iu);
+  // His twenty years in software and five years with AI are his own, in his bio
+  assert.doesNotMatch(outsideFounder, /dvacet let|\b20 let|twenty years|\b20 years|pět let|\b5 let|five years|\b5 years/iu);
   // The founder section keeps the three names Mirek asked for in both languages, and nothing else of that kind
   for (const section of [founder, founderEn]) {
     const text = section.text.join(" ");
     for (const name of ["Zapfloor", "Phrase", "Manboxeo"]) assert.ok(text.includes(name), name);
   }
-  // The English sentence about Zapfloor matches the Czech one
-  assert.match(founder.text[1], /^Jako Senior AI Engineer jsem vytvářel platformu Zapfloor, která patří ke špičce mezi softwary pro office management\./u);
-  assert.match(founderEn.text[1], /^As a Senior AI Engineer, I built the Zapfloor platform, which ranks among the leading office management software\./u);
+  // The second paragraph word for word as Mirek wrote it, the English as faithful as the Czech (not "I built")
+  assert.equal(
+    founder.text[1],
+    "Jako Senior AI Engineer jsem také vytvářel platformu Zapfloor, která patří ke špičce mezi softwary pro office management. S AI a jazykovými modely pracuji posledních pět let, ještě z doby před ChatGPT, a poslední roky navrhuji a provozuji AI agentní systémy pro nadnárodní firmy, například pro technickou podporu nebo automatizované testování.",
+  );
+  assert.equal(
+    founderEn.text[1],
+    "As a Senior AI Engineer, I also worked on building the Zapfloor platform, which ranks among the leading office management software. I have been working with AI and language models for the past five years, since before ChatGPT, and in recent years I have designed and run agentic AI systems for multinational companies, for example for technical support and automated testing.",
+  );
+  assert.doesNotMatch(founderEn.text.join(" "), /I built/u);
+});
+
+test("the company speaks as we: no first person singular outside the founder section, in either language", () => {
+  assert.equal(singular(outsideFounder), null);
+  // The privacy policy too, its visible text
+  for (const file of ["src/pages/ochrana-osobnich-udaju.astro", "src/pages/en/privacy.astro"]) {
+    assert.equal(singular(read(file).split("const html = `")[1].split("`;")[0]), null, file);
+  }
+  // The examples Mirek pointed out
+  assert.equal(about.sections.find((section) => section.id === "vysledek").title, "Prodáváme výsledek");
+  assert.ok(about.sections.find((section) => section.id === "vysledek").text.includes("Proto nezačínáme u technologie. Začínáme u práce, která firmě zbytečně žere lidi a peníze."));
+  assert.equal(aboutEn.sections.find((section) => section.id === "result").title, "We sell a result");
+  // The founder section stays his own, in the singular
+  assert.match(founder.text[0], /^Jmenuji se Mirek Sivák /u);
+  assert.match(founder.text[2], /^Každý projekt vedu osobně/u);
+  assert.match(founderEn.text[2], /^I lead every project personally/u);
+  assert.ok(singular(founder.text.join(" ")) && singular(founderEn.text.join(" ")));
+});
+
+test("the singular-voice rule catches the company speaking as I, and only that", () => {
+  for (const text of ["Prodávám výsledek", "Proto nezačínám u technologie.", "Začínám u práce", "spočítám, kdy se to vrátí", "Nevěřím AI", "Agenta vám nepředám", "Každý projekt vedu osobně", "I sell a result", "I don't start with the technology", "I'm Mirek", "I won't hand you the agent"]) assert.ok(singular(text), text);
+  for (const text of ["Prodáváme výsledek", "nezačínáme", "Napište nám", "Odpovídá agent zákazníkům sám?", "Zatím nevím", "What do I get from the diagnostics?", "AI agents", "Jsme tu", "vedoucí", "pracujeme", "budoucí", "i v izolovaném prostředí", "Wi-Fi"]) assert.equal(singular(text), null, text);
 });
 
 test("training: no mention anywhere on the public site, the privacy policy in both languages included", () => {
@@ -147,9 +188,12 @@ test("the vCards: Mirek Sivák and the account manager, exactly as on the contac
 
 test("the regexes for invented figures catch what they should, and only that", () => {
   const figures = FORBIDDEN.find(([, why]) => why === "invented figures")[0];
-  const minutes = FORBIDDEN.find(([, why]) => why === "45 minutes other than the introductory call")[0];
+  const minutes = FORBIDDEN.find(([, why]) => why === "30 minutes other than the introductory call")[0];
+  const old = FORBIDDEN.find(([, why]) => why === "45 minutes (the introductory call takes 30)")[0];
   for (const text of ["Pilot trvá 4–8 týdnů", "roughly 4-8 weeks", "Při 20 objednávkách denně", "zhruba 9 hodin práce", "13 min", "Prošlo 6 z 6", "6 of 6 passed", "6 criteria reviewed"]) assert.match(text, figures, text);
   for (const text of ["uchováváme ji 24 měsíců", "Verze 4.12", "F-03 Agent", "NIS2"]) assert.doesNotMatch(text, figures, text);
-  for (const text of ["45minutový hovor a jednostránkový odhad", "In a 45-minute call", "V 45minutovém hovoru"]) assert.match(text, minutes, text);
-  for (const text of ["45minutový úvodní hovor", "V 45minutovém úvodním hovoru", "A 45-minute introductory call"]) assert.doesNotMatch(text, minutes, text);
+  for (const text of ["30minutový hovor a jednostránkový odhad", "In a 30-minute call", "V 30minutovém hovoru"]) assert.match(text, minutes, text);
+  for (const text of ["30minutový úvodní hovor", "V 30minutovém úvodním hovoru", "A 30-minute introductory call", "za 10 minut"]) assert.doesNotMatch(text, minutes, text);
+  for (const text of ["45minutový úvodní hovor", "V 45minutovém úvodním hovoru", "A 45-minute introductory call", "45 minut"]) assert.match(text, old, text);
+  assert.doesNotMatch("za 145minut", old);
 });
