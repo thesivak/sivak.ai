@@ -6,5 +6,6 @@ ORG:sivak.ai s.r.o.
 ADR;TYPE=WORK:;;Václavské náměstí 2132/47;Nové Město\, Praha 1;;110 00;Česká republika
 TITLE:Key account manager
 EMAIL;TYPE=INTERNET,WORK:matous@sivak.ai
+TEL;TYPE=WORK,VOICE:+420731504378
 URL:https://www.sivak.ai
 END:VCARD
