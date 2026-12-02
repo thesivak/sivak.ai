@@ -46,28 +46,30 @@ export function seatAddress(lang: Locale): string {
 
 export type Person = {
   name: string;
-  role: string;
+  /** Shown on the contact card, in the page's language */
+  role: Record<Locale, string>;
   email: string;
   phone?: string;
   linkedin?: string;
   vcard: string;
 };
 
-// Contact details shared by both language versions.
+// The contact card shared by both language versions. The website names no one but Mirek Sivák
+// (tests/site.test.mjs). His role is "Zakladatel" / "Founder": never a title the company cannot back up.
 export const PEOPLE: Person[] = [
-  { name: "Mirek Sivák", role: "Founder & CEO", email: "mirek@sivak.ai", linkedin: MIREK_LINKEDIN ?? undefined, vcard: "/mirek-sivak.vcf" },
-  {
-    name: "Matouš Čep",
-    role: "Key account manager",
-    email: "matous@sivak.ai",
-    vcard: "/matous-cep.vcf",
-  },
+  { name: "Mirek Sivák", role: { cs: "Zakladatel", en: "Founder" }, email: "mirek@sivak.ai", linkedin: MIREK_LINKEDIN ?? undefined, vcard: "/mirek-sivak.vcf" },
 ];
 
-const [FOUNDER, ACCOUNT_MANAGER] = PEOPLE;
+const [FOUNDER] = PEOPLE;
+
+// The company's sales inbox: the enquiry dialog's fallback, the footer, the JSON-LD contact point and the
+// controller contact in the privacy policy. Enquiries are also e-mailed there (ENQUIRY_NOTIFY_TO).
+export const SALES_EMAIL = "matous@sivak.ai";
+/** The addresses in the footer's contact column */
+export const CONTACT_EMAILS = [FOUNDER.email, SALES_EMAIL];
 
 // The controller contact in the privacy policy.
-export const PRIVACY_CONTACT_EMAIL = ACCOUNT_MANAGER.email;
+export const PRIVACY_CONTACT_EMAIL = SALES_EMAIL;
 
 export function telHref(phone: string): string {
   return `tel:${phone.replaceAll(" ", "")}`;
@@ -80,8 +82,8 @@ export function initials(name: string): string {
     .join("");
 }
 
-// The organisation (plain Organization: schema.org deprecates ProfessionalService), with only what the site shows: the contact section lists both
-// e-mail addresses, the footer the legal name, seat and company ID.
+// The organisation (plain Organization: schema.org deprecates ProfessionalService), with only what the site shows: the footer lists both
+// e-mail addresses, the legal name, seat and company ID.
 function organization() {
   return {
     "@type": "Organization",
@@ -102,15 +104,14 @@ function organization() {
     founder: {
       "@type": "Person",
       name: FOUNDER.name,
-      jobTitle: FOUNDER.role,
+      jobTitle: FOUNDER.role.en,
       email: FOUNDER.email,
       ...(FOUNDER.linkedin ? { sameAs: [FOUNDER.linkedin] } : {}),
     },
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales",
-      name: ACCOUNT_MANAGER.name,
-      email: ACCOUNT_MANAGER.email,
+      email: SALES_EMAIL,
       availableLanguage: ["cs", "en"],
     },
   };
@@ -143,7 +144,7 @@ export function homeJsonLd(lang: Locale, services: ServiceInfo[]) {
 
 /**
  * The founder as a Person on the page that introduces him (/o-nas), with his photo. The job title is
- * "Founder" here, whatever PEOPLE says for the contact cards.
+ * "Founder", as on the contact card.
  */
 export function founderJsonLd(page: string, image: string) {
   return {
@@ -151,7 +152,7 @@ export function founderJsonLd(page: string, image: string) {
     "@type": "Person",
     "@id": `${SITE_URL}${page}#founder`,
     name: FOUNDER.name,
-    jobTitle: "Founder",
+    jobTitle: FOUNDER.role.en,
     worksFor: { "@type": "Organization", "@id": ORGANIZATION_ID, name: COMPANY.brand, url: `${SITE_URL}/` },
     image: `${SITE_URL}${image}`,
     url: `${SITE_URL}${page}`,
