@@ -119,19 +119,18 @@ for (const [lang, site] of [["cs", cs], ["en", en]]) {
     // The main menu starts with the three pillars, in order
     assert.deepEqual(site.menu.main.slice(0, 3).map((link) => link.href), site.services.map((service) => service.path));
     // The home page: right under the hero, one entry per pillar with the client's problem and three points
-    const { paths, samples, hero } = site.home;
+    const { paths, hero } = site.home;
     assert.deepEqual(Object.keys(paths.items), keys);
     for (const key of keys) {
       assert.ok(paths.items[key].text.length > 80, key);
       assert.equal(paths.items[key].points.length, 3, key);
     }
-    // The heading names software and AI as well as the attacker, not one pillar only
+    // The heading names software and AI as well as the attacker, not one pillar only, and stays short
     assert.equal(hero.title.length, 2);
-    assert.match(hero.title.join(" "), lang === "cs" ? /software.*AI.*útočník/su : /software.*AI.*attacker/su);
-    // One sample deliverable per pillar, each called an illustration in the lead
-    assert.deepEqual(Object.keys(samples.items), keys);
-    assert.match(samples.lead, lang === "cs" ? /ilustrační: nejde o výstupy z konkrétních zakázek/u : /illustrations, not output from a client project/u);
-    for (const key of keys) assert.ok(samples.items[key].sheet.rows.length >= 4, key);
+    assert.match(hero.title.join(" "), lang === "cs" ? /software.*AI.*útočník/isu : /software.*AI.*attacker/isu);
+    assert.ok(hero.title.join(" ").length <= 70, hero.title.join(" "));
+    // The home page is a signpost: the samples are on the pillar pages, not here
+    assert.ok(!("samples" in site.home));
     assert.equal(site.shared.sample, lang === "cs" ? "Ilustrační ukázka" : "Illustrative example");
     // The roles say what a role does, never how many people there are
     assert.match(site.home.roles.lead, lang === "cs" ? /ne kolik nás je/u : /not how many of us there are/u);

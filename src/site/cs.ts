@@ -61,18 +61,7 @@ const GAIN: Section = {
   },
 };
 
-/** Ukázky výstupů. Jsou ilustrační (vzory) a stránka to u každé říká; nejsou to výstupy z konkrétních zakázek. */
-const SHEET_AGENT = {
-  caption: "Ukázka přehledu oprávnění agenta",
-  title: "Agent: příjem objednávek",
-  rows: [
-    ["E-mail objednavky@", "Čtení"],
-    ["ERP", "Čtení, návrh objednávky"],
-    ["Potvrzuje", "Obchodní referent"],
-    ["Hesla", "Spravuje systém"],
-    ["Záznam", "Každý krok"],
-  ] as [string, string][],
-};
+/** Ukázka výstupu (stránka vývoje softwaru). Je ilustrační a stránka to říká; není to výstup z konkrétní zakázky. */
 const SHEET_RELEASE = {
   caption: "Ukázka zprávy o vydání",
   title: "Verze 4.12",
@@ -83,18 +72,6 @@ const SHEET_RELEASE = {
     ["Kontrola kódu", "Schváleno"],
     ["Bezpečnostní kontrola", "Žádný otevřený nález"],
     ["Nasazení", "Schválil člověk"],
-  ] as [string, string][],
-};
-const SHEET_FINDING_AI = {
-  caption: "Ukázka nálezu ze zprávy z testu",
-  title: "F-03 Agent plní pokyny ukryté v e-mailu",
-  severity: "Vysoká",
-  rows: [
-    ["Cíl", "Agent pro příjem objednávek, sdílená schránka"],
-    ["Útok", "Příchozí e-mail obsahuje ukryté pokyny. Agent je přečte jako zadání."],
-    ["Dopad na firmu", "Ceníky a údaje zákazníků z ERP mohou opustit firmu"],
-    ["Oprava", "Brát obsah e-mailu jako data, omezit přístup agenta do ERP, schvalovat odchozí poštu"],
-    ["Opakovaný test", "Po opravě prošel"],
   ] as [string, string][],
 };
 
@@ -141,7 +118,7 @@ export const cs: Site = {
         "AI agenti a automatizace, vývoj softwaru na míru a kybernetická bezpečnost pro středně velké firmy. Začněte tou oblastí, která vás dnes nejvíc brzdí.",
     },
     hero: {
-      title: ["Stavíme software a AI, které vašim lidem ušetří práci.", "A prověříme vaše systémy dřív, než to zkusí útočník."],
+      title: ["Software a AI, které odvedou práci.", "A prověříme je dřív než útočník."],
       lead: "AI agenti a automatizace, vývoj softwaru na míru a kybernetická bezpečnost pro středně velké firmy. Začít můžete kteroukoli z těchto oblastí. Rozsah a výstupy domluvíme předem a písemně.",
       cta: CTA_ENQUIRY,
       secondary: { href: "#co-delame", label: "Vyberte oblast" },
@@ -162,31 +139,6 @@ export const cs: Site = {
         security: {
           text: "Nevíte, kam by se útočník dostal, nebo po vás banka či odběratel chce doložit zabezpečení? Prověříme aplikace, infrastrukturu i lidi a seřadíme opravy podle dopadu na provoz.",
           points: ["Bezpečnostní prověrka", "Penetrační testy", "Ochrana proti útokům s AI"],
-        },
-      },
-    },
-    samples: {
-      id: "ukazky",
-      title: "Co dostanete do ruky",
-      lead: "Tři vzory výstupů, jak je od nás dostanete. Jsou ilustrační: nejde o výstupy z konkrétních zakázek.",
-      items: {
-        ai: {
-          title: "Přehled oprávnění agenta",
-          text: "Než agent začne pracovat, víte, k čemu má přístup a kdo jeho práci schvaluje.",
-          sheet: SHEET_AGENT,
-          link: "Více o AI řešeních",
-        },
-        software: {
-          title: "Zpráva o vydání",
-          text: "U každé nové verze vidíte, co se změnilo, co bylo otestováno a kdo nasazení schválil.",
-          sheet: SHEET_RELEASE,
-          link: "Více o vývoji softwaru",
-        },
-        security: {
-          title: "Nález ze zprávy z testu",
-          text: "Každý nález popisuje dopad na firmu, doporučenou opravu a výsledek opakovaného testu.",
-          sheet: SHEET_FINDING_AI,
-          link: "Více o kyberbezpečnosti",
         },
       },
     },

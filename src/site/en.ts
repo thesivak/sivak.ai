@@ -62,18 +62,7 @@ const GAIN: Section = {
   },
 };
 
-/** Sample deliverables. They are illustrations (templates) and the page says so on each; not output from a client project. */
-const SHEET_AGENT = {
-  caption: "Example of an agent's permissions",
-  title: "Agent: order intake",
-  rows: [
-    ["Inbox orders@", "Read"],
-    ["ERP", "Read, draft orders"],
-    ["Confirmed by", "Sales administrator"],
-    ["Passwords", "Managed by the system"],
-    ["Log", "Every step"],
-  ] as [string, string][],
-};
+/** A sample deliverable (the software page). It is an illustration and the page says so; not output from a client project. */
 const SHEET_RELEASE = {
   caption: "Example of a release report",
   title: "Release 4.12",
@@ -84,18 +73,6 @@ const SHEET_RELEASE = {
     ["Code review", "Approved"],
     ["Security check", "No open findings"],
     ["Deployment", "Approved by a person"],
-  ] as [string, string][],
-};
-const SHEET_FINDING_AI = {
-  caption: "Example of a finding from a test report",
-  title: "F-03 Agent follows instructions hidden in an email",
-  severity: "High",
-  rows: [
-    ["Target", "Order intake agent, shared inbox"],
-    ["Attack", "An incoming email carries hidden instructions. The agent reads them as a task."],
-    ["Business impact", "Price lists and customer data from the ERP can leave the company"],
-    ["Fix", "Treat email content as data, limit the agent's ERP access, approve outgoing mail"],
-    ["Retest", "Passed after the fix"],
   ] as [string, string][],
 };
 
@@ -138,7 +115,7 @@ export const en: Site = {
         "AI agents and automation, custom software development and cybersecurity for mid-sized companies. Start with whatever holds your company back the most.",
     },
     hero: {
-      title: ["We build software and AI that take work off your team’s hands.", "And we test your systems before an attacker does."],
+      title: ["Software and AI that do the work.", "Tested before an attacker tries."],
       lead: "AI agents and automation, custom software development and cybersecurity for mid-sized companies. You can start with any one of them. We agree the scope and deliverables in writing before we begin.",
       cta: CTA_ENQUIRY,
       secondary: { href: "#what-we-do", label: "Choose an area" },
@@ -159,31 +136,6 @@ export const en: Site = {
         security: {
           text: "Don't know how far an attacker would get, or does your bank or a major customer want proof of your security? We test applications, infrastructure and people, and rank the fixes by their impact on operations.",
           points: ["Security review", "Penetration tests", "Protection against AI-driven attacks"],
-        },
-      },
-    },
-    samples: {
-      id: "samples",
-      title: "What you get",
-      lead: "Three templates of the deliverables you get from us. They are illustrations, not output from a client project.",
-      items: {
-        ai: {
-          title: "An agent's permissions",
-          text: "Before an agent starts work, you know what it can access and who approves what it does.",
-          sheet: SHEET_AGENT,
-          link: "More about AI solutions",
-        },
-        software: {
-          title: "A release report",
-          text: "For every new release you see what changed, what was tested and who approved the deployment.",
-          sheet: SHEET_RELEASE,
-          link: "More about custom software",
-        },
-        security: {
-          title: "A finding from a test report",
-          text: "Each finding sets out the business impact, the recommended fix and the result of the retest.",
-          sheet: SHEET_FINDING_AI,
-          link: "More about cybersecurity",
         },
       },
     },

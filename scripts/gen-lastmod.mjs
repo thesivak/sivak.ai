@@ -29,7 +29,7 @@ const PARTS = ["src/components/site/Questions.astro", "src/components/site/Steps
 // The sections the service and content pages share (one renderer)
 const SECTION = "src/components/site/Section.astro";
 const copy = (lang) => [`src/site/${lang}.ts`, `src/site/${lang}-offer.ts`];
-const home = (route, lang) => [route, "src/components/site/Home.astro", "src/components/site/Sheet.astro", ...PARTS, ...copy(lang)];
+const home = (route, lang) => [route, "src/components/site/Home.astro", ...PARTS, ...copy(lang)];
 const service = (route, lang) => [route, "src/components/site/ServicePage.astro", "src/components/site/Sheet.astro", SECTION, "src/components/site/AgentGain.astro", ...PARTS, ...copy(lang)];
 // The Czech-only pages: one template, the copy in src/site/pages.ts and the offer shared with src/site/cs.ts
 const OFFER = "src/site/cs-offer.ts";

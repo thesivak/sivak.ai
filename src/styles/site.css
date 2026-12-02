@@ -474,12 +474,6 @@ html:has(.enq[open]) { overflow: hidden; }
 .sheet dd { font-weight: 500; }
 /* A finding is the reviewer's page: its frame is drawn in the redline colour */
 .is-security .sheet-body { border-color: var(--red); border-top-width: 4px; }
-/* The home page's three samples (#ukazky) sit in the points grid: the sheet keeps its own type and colours */
-.points .sheet { margin-top: 24px; }
-.points .sheet p { color: inherit; }
-.points .sheet .sheet-title { margin-top: 0; }
-.points .sheet .sheet-severity { color: #fff; }
-.points .sheet + p { margin-top: 18px; }
 
 .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(32px, 4vw, 56px); border-top: 2px solid var(--ink); }
 .compare > div { padding: 24px clamp(20px, 3vw, 40px) 8px 0; }

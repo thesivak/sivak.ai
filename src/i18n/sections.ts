@@ -3,7 +3,6 @@ import type { Locale } from "./config";
 /** Home page sections that exist in both languages (src/site/{cs,en}.ts), by their id in each. */
 export const SECTION_IDS: readonly Record<Locale, string>[] = [
   { cs: "co-delame", en: "what-we-do" },
-  { cs: "ukazky", en: "samples" },
   { cs: "proc-sivak-ai", en: "why-sivak-ai" },
   { cs: "postup", en: "process" },
   { cs: "kdo-za-co", en: "who-does-what" },

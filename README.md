@@ -89,7 +89,7 @@ hourly retention cron (see "The enquiry API"). Since late November 2026 the enqu
 **Three pillars (December 2026).** The site stands on three equal services: AI solutions (`/ai-reseni`),
 custom software (`/vyvoj-softwaru`) and cybersecurity (`/bezpecnost`), the first three items of the main menu
 in both languages. The home page is a signpost by the client's problem: the three entries right under the hero,
-one labelled sample deliverable per pillar, why one company for all three, the shared process, who is
+why one company for all three, the shared process, who is
 responsible for what (roles, never a headcount), questions and the enquiry. Each service page stands on its own,
 so a salesperson can send its link directly: its heading, a sample, typical situations, what we do, its own
 sections (`blocks`, rendered by `Section.astro` like the content pages), steps, questions and the enquiry. What

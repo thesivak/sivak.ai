@@ -12,7 +12,7 @@ const { SECTION_IDS, PAGE_SECTION_IDS, SHARED_SECTION_IDS, UNPAIRED_SECTION_IDS,
 const contentPages = { cs: (await bundle('src/site/pages.ts')).pages, en: (await bundle('src/site/pages-en.ts')).pagesEn };
 const sites = { cs: (await bundle('src/site/cs.ts')).cs, en: (await bundle('src/site/en.ts')).en };
 // The sections the home page really has (src/components/site/Home.astro renders exactly these ids)
-const HOME_KEYS = ['paths', 'samples', 'why', 'process', 'roles', 'questions', 'contact'];
+const HOME_KEYS = ['paths', 'why', 'process', 'roles', 'questions', 'contact'];
 const homeSections = (lang) => {
   const h = sites[lang].home;
   return HOME_KEYS.map(key => h[key].id);

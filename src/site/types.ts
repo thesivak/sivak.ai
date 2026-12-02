@@ -139,8 +139,6 @@ export type Site = {
     /** Right under the hero: the three pillars as equal entries, each described by the client's problem.
         The rows are the services themselves (name, path), `items` gives each its problem and points. */
     paths: { id: string; title: string; lead: string; items: Record<ServiceKey, { text: string; points: string[] }> };
-    /** One sample deliverable per pillar, each labelled as an illustration */
-    samples: { id: string; title: string; lead: string; items: Record<ServiceKey, { title: string; text: string; sheet: Sheet; link: string }> };
     why: { id: string; title: string; lead?: string; items: { title: string; text: string }[] };
     process: { id: string; title: string; lead: string; steps: Step[]; link?: Link };
     /** Who is responsible for what on a project: a description of the way we work, not of the team's size */

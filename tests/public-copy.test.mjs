@@ -88,7 +88,6 @@ test("sample deliverables are labelled as illustrations, never as a client's rea
     // Every sheet is drawn by Sheet.astro with this note next to its caption
     assert.equal(site.shared.sample, label);
     for (const service of site.services) assert.match(service.sheet.caption, site === cs ? /^Ukázka/u : /^Example/u, service.path);
-    for (const item of Object.values(site.home.samples.items)) assert.match(item.sheet.caption, site === cs ? /^Ukázka/u : /^Example/u);
   }
   for (const page of [...Object.values(pages), ...Object.values(pagesEn)]) {
     if (page.sheet) assert.match(page.sheet.caption, /^(?:Ukázka|Example)/u, page.path);

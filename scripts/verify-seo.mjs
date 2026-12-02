@@ -188,10 +188,9 @@ for (const [site, homePath] of [[copy.cs, "/"], [copy.en, "/en"]]) {
   ok(heading.length === 1 && heading[0].replace(NB, " ") === site.home.hero.title.join(" ").replace(NB, " "), `${homePath}: H1 "${heading[0]}"`);
   // Right under the hero, the three entries link to the three pillar pages
   const entries = section(h, site.home.paths.id);
-  ok(h.indexOf(`id="${site.home.paths.id}"`) < h.indexOf(`id="${site.home.samples.id}"`) && site.services.every((service) => entries.includes(`href="${service.path}"`)), `${homePath}: the three entries under the hero link to the pillar pages`);
-  // The samples are labelled as illustrations
-  const samples = section(h, site.home.samples.id);
-  ok((samples.match(/<figure class="sheet">/g) ?? []).length === 3 && (samples.match(new RegExp(site.shared.sample, "g")) ?? []).length === 3, `${homePath}: three sample deliverables, each labelled "${site.shared.sample}"`);
+  ok(h.indexOf(`id="${site.home.paths.id}"`) < h.indexOf(`id="${site.home.why.id}"`) && site.services.every((service) => entries.includes(`href="${service.path}"`)), `${homePath}: the three entries under the hero link to the pillar pages`);
+  // No sample sheets on the home page (each pillar page has its own, labelled as an illustration)
+  ok(!h.includes('<figure class="sheet">'), `${homePath}: no sample sheets on the home page`);
   // The hero's and the header's buttons open the dialog with "not sure yet"
   ok(/<button[^>]*data-enquiry-place="hero"[^>]*data-enquiry-area="unsure"/.test(h) && /<button[^>]*data-enquiry-place="header"[^>]*data-enquiry-area="unsure"/.test(h), `${homePath}: the hero's and the header's buttons preset "not sure yet"`);
   for (const service of site.services) {
