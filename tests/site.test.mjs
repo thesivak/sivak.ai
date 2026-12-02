@@ -125,10 +125,10 @@ for (const [lang, site] of [["cs", cs], ["en", en]]) {
       assert.ok(paths.items[key].text.length > 80, key);
       assert.equal(paths.items[key].points.length, 3, key);
     }
-    // The heading names software and AI as well as the attacker, not one pillar only, and stays short
+    // The heading names all three pillars, not one only, and stays short
     assert.equal(hero.title.length, 2);
-    assert.match(hero.title.join(" "), lang === "cs" ? /software.*AI.*útočník/isu : /software.*AI.*attacker/isu);
-    assert.ok(hero.title.join(" ").length <= 70, hero.title.join(" "));
+    assert.match(hero.title.join(" "), lang === "cs" ? /software.*AI.*kyberbezpečnost/isu : /software.*AI.*cybersecurity/isu);
+    assert.ok(hero.title.join(" ").length <= 55, hero.title.join(" "));
     // The home page is a signpost: the samples are on the pillar pages, not here
     assert.ok(!("samples" in site.home));
     assert.equal(site.shared.sample, lang === "cs" ? "Ilustrační ukázka" : "Illustrative example");

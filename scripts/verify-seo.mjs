@@ -239,7 +239,7 @@ const FORBIDDEN = [
   [/dotac|subsid/iu, "subsidies"],
   [/garantovan|guaranteed|reakční dob|response times?\b|(?<!\p{L})SLA(?!\p{L})/iu, "guaranteed response times, SLAs"],
   [/certifik|certific|ISO\s*27001/iu, "certificates"],
-  [/Matouš|(?<!\p{L})Čep(?!\p{L})|zf-factory/u, "people other than Mirek Sivák, zf-factory"],
+  [/Matouš|(?<!\p{L})Čep(?!\p{L})|zf-factory/u, "people named outside the contact cards, zf-factory"],
   [/náš bezpečnostní tým|our security team|v jednom týmu|in one team/iu, "the team's size or make-up"],
   [/20\s*(?:až|–|-|to)\s*500/u, "the 20–500 headcount range"],
   [/\d[\d\s\u00a0.,]*(?:Kč|CZK|EUR)\b|€\s*\d/u, "prices"],
@@ -251,8 +251,11 @@ for (const file of builtHtml) {
   const raw = readFileSync(`${dist}/${file}`, "utf8");
   // The page's text without the scripts that do not render (the inline JSON-LD stays: it is published)
   const text = raw.replace(/<script(?![^>]*application\/ld\+json)\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, "");
-  const hits = FORBIDDEN.filter(([rule]) => rule.test(text)).map(([, why]) => why);
-  const rest = file === "o-nas.html" ? text.replace(founderSection, "") : text;
+  // The contact cards (ContactBlock.astro, the end of a contact section) and the organisation's contact point
+  // name the people of src/lib/site.ts → PEOPLE; nothing else does
+  const checked = text.replace(/<ul class="people">[\s\S]*?<\/section>/g, "").replace(/"contactPoint":\{[^}]*\}/g, "");
+  const hits = FORBIDDEN.filter(([rule]) => rule.test(checked)).map(([, why]) => why);
+  const rest = file === "o-nas.html" ? checked.replace(founderSection, "") : checked;
   if (FOUNDER_ONLY.test(rest)) hits.push("Zapfloor / Phrase / Manboxeo / years outside the founder section of /o-nas");
   ok(hits.length === 0, `${file}: nothing forbidden${hits.length ? ` (${hits.join("; ")})` : ""}`);
 }

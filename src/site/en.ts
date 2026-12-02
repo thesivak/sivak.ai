@@ -21,7 +21,7 @@ import type { Section, Site } from "./types";
 // English copy, the twin of cs.ts: since December 2026 the site stands on three equal pillars (AI solutions,
 // custom software, cybersecurity), the home page is a signpost to them by the client's problem and every
 // service page stands on its own. For mid-sized companies, not only manufacturers and not only in Czechia.
-// Content rules as in cs.ts: "we", but nothing we cannot back up; no names but Mirek Sivák's on /o-nas (Czech
+// Content rules as in cs.ts: "we", but nothing we cannot back up; no names outside the contact cards and the founder section of /o-nas (Czech
 // only), no headcounts or client counts, no certificates, prices, guaranteed response times or SLAs, no client
 // names. Sample deliverables are always labelled as illustrations. Roles describe the way we work, not a team.
 // The industry pages, results and the founder's page are in Czech only; "how we work" and "how we protect
@@ -115,8 +115,8 @@ export const en: Site = {
         "AI agents and automation, custom software development and cybersecurity for mid-sized companies. Start with whatever holds your company back the most.",
     },
     hero: {
-      title: ["Software and AI that do the work.", "Tested before an attacker tries."],
-      lead: "AI agents and automation, custom software development and cybersecurity for mid-sized companies. You can start with any one of them. We agree the scope and deliverables in writing before we begin.",
+      title: ["Software, AI and cybersecurity.", "Under one roof."],
+      lead: "For mid-sized companies. Start with any one area; we agree the scope and deliverables in writing before we begin. What we build, we test ourselves.",
       cta: CTA_ENQUIRY,
       secondary: { href: "#what-we-do", label: "Choose an area" },
     },

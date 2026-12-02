@@ -25,7 +25,8 @@ const read = (path) => readFileSync(`${root}${path}`, "utf8");
 const { about, ...otherPages } = pages;
 const founder = about.sections.find((section) => section.kind === "founder");
 const aboutWithoutFounder = { ...about, sections: about.sections.filter((section) => section.kind !== "founder") };
-const everything = JSON.stringify([cs, en, pages, pagesEn, PEOPLE]);
+// The contact cards (PEOPLE) are the one place that names people besides the founder section
+const everything = JSON.stringify([cs, en, pages, pagesEn]);
 const outsideFounder = JSON.stringify([cs, en, otherPages, aboutWithoutFounder, pagesEn, PEOPLE]);
 
 /** Each rule: what it forbids and why. Shared in spirit with scripts/verify-seo.mjs (FORBIDDEN). */
@@ -40,7 +41,7 @@ const FORBIDDEN = [
   [/(?<!\p{L})SLA(?!\p{L})/u, "SLAs"],
   [/certifik|certific|ISO\s*27001/iu, "certificates"],
   [/školen|skolen|školic|\btrainings?\b/iu, "training, which is not offered"],
-  [/Matouš|(?<!\p{L})Čep(?!\p{L})|zf-factory/u, "people other than Mirek Sivák, or the client zf-factory by name"],
+  [/Matouš|(?<!\p{L})Čep(?!\p{L})|zf-factory/u, "people named in the copy (they belong on the contact cards only), or the client zf-factory by name"],
   [/náš bezpečnostní tým|our security team|v jednom týmu|in one team|specializovaný tým|specialist team/iu, "claims about the team's size or make-up"],
   [/agentů v provozu|agents running/iu, "a count of agents in operation"],
   // Lower case: "F-03 Agent…" is the title of a sample finding
@@ -63,9 +64,11 @@ test("former projects and years of experience: only in the founder section on /o
   for (const name of ["Zapfloor", "Phrase", "Manboxeo"]) assert.ok(text.includes(name), name);
 });
 
-test("the one person the site names is Mirek Sivák, as Zakladatel / Founder", () => {
-  assert.deepEqual(PEOPLE.map((person) => person.name), ["Mirek Sivák"]);
+test("the contact cards: Mirek Sivák as Zakladatel / Founder and Matouš Čep, no one else", () => {
+  assert.deepEqual(PEOPLE.map((person) => person.name), ["Mirek Sivák", "Matouš Čep"]);
   assert.deepEqual(PEOPLE[0].role, { cs: "Zakladatel", en: "Founder" });
+  assert.deepEqual(PEOPLE[1].role, { cs: "Key account manager", en: "Key account manager" });
+  for (const person of PEOPLE) assert.doesNotMatch(JSON.stringify(person), /Founder\s*&\s*CEO|\bCEO\b/u);
   // Spelled exactly so wherever the copy names him
   assert.doesNotMatch(everything, /Mirek Sivak\b|Miroslav/u);
   // His vCard says the same; no vCard on the site claims a title
@@ -75,7 +78,7 @@ test("the one person the site names is Mirek Sivák, as Zakladatel / Founder", (
   assert.match(read("public/mirek-sivak.vcf"), /^TITLE:Zakladatel$/mu);
 });
 
-test("the enquiry dialog and the contact block name no one and promise no response time", () => {
+test("the enquiry dialog and the contact block name no one in their own text and promise no response time", () => {
   for (const file of ["src/components/site/EnquiryDialog.astro", "src/components/site/ContactBlock.astro", "src/components/site/Footer.astro"]) {
     const source = read(file);
     assert.doesNotMatch(source, /Matouš|(?<!\p{L})Čep(?!\p{L})|Founder\s*&\s*CEO/u, file);

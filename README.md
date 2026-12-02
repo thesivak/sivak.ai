@@ -97,7 +97,7 @@ used to be on the AI-first home page (what an agent does, the starter offers, th
 is on `/ai-reseni`; old links to those sections (`/#pro-koho`, …) are sent on by the home page's inline script
 (`MOVED_SECTIONS` in `src/i18n/sections.ts`). How we protect your data is `/duvera` ↔ `/en/trust` (`trust` in
 `src/site/pages.ts`, `pages-en.ts`), in the footer. Every call to action presets the enquiry dialog's "Oblast"
-field (`Cta.area`; see "The enquiry API"). The content rules for every public page (no names but Mirek Sivák on
+field (`Cta.area`; see "The enquiry API"). The content rules for every public page (no names outside the contact cards and the founder section of
 `/o-nas`, no headcounts, certificates, prices, guaranteed response times or SLAs, no stand-in text, samples always
 labelled as illustrations; Zapfloor, Phrase and Manboxeo only in the founder section of `/o-nas`) are tested on
 the copy in `tests/public-copy.test.mjs` and on the built HTML in `npm run verify:seo`.

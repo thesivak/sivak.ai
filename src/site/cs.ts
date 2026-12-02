@@ -20,7 +20,7 @@ import type { Section, Site } from "./types";
 // služby obstojí sama (obchodník posílá rovnou její odkaz). Pro středně velké firmy, ne jen pro výrobu
 // a ne jen v Česku.
 // Pravidla obsahu (tests/site.test.mjs): mluvíme jako firma („my“), ale nic, co nejde doložit: žádná jména
-// kromě Mirka Siváka na /o-nas, žádné počty lidí, klientů ani projektů, žádné certifikace, ceny, garantované
+// mimo kontaktní karty a sekci zakladatele na /o-nas, žádné počty lidí, klientů ani projektů, žádné certifikace, ceny, garantované
 // reakční doby ani SLA, žádná jména klientů. Ukázky výstupů jsou vždy označené jako ilustrační (shared.sample)
 // a nevydáváme je za výstupy z konkrétních zakázek. Role na zakázce popisujeme jako postup, ne jako tým.
 // Oborové stránky (výroba, softwarové firmy, obchod), jak pracujeme, výsledky, o nás a důvěra jsou v pages.ts.
@@ -118,8 +118,8 @@ export const cs: Site = {
         "AI agenti a automatizace, vývoj softwaru na míru a kybernetická bezpečnost pro středně velké firmy. Začněte tou oblastí, která vás dnes nejvíc brzdí.",
     },
     hero: {
-      title: ["Software a AI, které odvedou práci.", "A prověříme je dřív než útočník."],
-      lead: "AI agenti a automatizace, vývoj softwaru na míru a kybernetická bezpečnost pro středně velké firmy. Začít můžete kteroukoli z těchto oblastí. Rozsah a výstupy domluvíme předem a písemně.",
+      title: ["Software, AI a kyberbezpečnost.", "Pod jednou střechou."],
+      lead: "Pro středně velké firmy. Začít můžete kteroukoli oblastí; rozsah a výstupy domluvíme předem a písemně. Co postavíme, sami prověříme.",
       cta: CTA_ENQUIRY,
       secondary: { href: "#co-delame", label: "Vyberte oblast" },
     },

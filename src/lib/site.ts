@@ -54,19 +54,21 @@ export type Person = {
   vcard: string;
 };
 
-// The contact card shared by both language versions. The website names no one but Mirek Sivák
-// (tests/site.test.mjs). His role is "Zakladatel" / "Founder": never a title the company cannot back up.
+// The contact cards shared by both language versions: the only people the website names besides the founder
+// section of /o-nas (tests/public-copy.test.mjs). Mirek's role is "Zakladatel" / "Founder", never a title the
+// company cannot back up. Matouš Čep's card stays at Mirek's request (2 December 2026).
 export const PEOPLE: Person[] = [
   { name: "Mirek Sivák", role: { cs: "Zakladatel", en: "Founder" }, email: "mirek@sivak.ai", linkedin: MIREK_LINKEDIN ?? undefined, vcard: "/mirek-sivak.vcf" },
+  { name: "Matouš Čep", role: { cs: "Key account manager", en: "Key account manager" }, email: "matous@sivak.ai", vcard: "/matous-cep.vcf" },
 ];
 
-const [FOUNDER] = PEOPLE;
+const [FOUNDER, ACCOUNT_MANAGER] = PEOPLE;
 
-// The company's sales inbox: the enquiry dialog's fallback, the footer, the JSON-LD contact point and the
+// The sales inbox (the account manager's): the enquiry dialog's fallback, the JSON-LD contact point and the
 // controller contact in the privacy policy. Enquiries are also e-mailed there (ENQUIRY_NOTIFY_TO).
-export const SALES_EMAIL = "matous@sivak.ai";
+export const SALES_EMAIL = ACCOUNT_MANAGER.email;
 /** The addresses in the footer's contact column */
-export const CONTACT_EMAILS = [FOUNDER.email, SALES_EMAIL];
+export const CONTACT_EMAILS = PEOPLE.map((person) => person.email);
 
 // The controller contact in the privacy policy.
 export const PRIVACY_CONTACT_EMAIL = SALES_EMAIL;
@@ -111,7 +113,8 @@ function organization() {
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales",
-      email: SALES_EMAIL,
+      name: ACCOUNT_MANAGER.name,
+      email: ACCOUNT_MANAGER.email,
       availableLanguage: ["cs", "en"],
     },
   };
