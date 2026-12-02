@@ -1,0 +1,97 @@
+/* global URL */
+// Run with `npm test`. What the public website must never say, checked on every piece of copy that reaches a
+// page (src/site/*, the contact card in src/lib/site.ts, the enquiry dialog, the vCards). The website is public
+// and speaks as a company, so it claims nothing that cannot be backed up. The same rules run on the built
+// HTML in `npm run verify:seo` (scripts/verify-seo.mjs → FORBIDDEN).
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { build } from "esbuild";
+
+const root = fileURLToPath(new URL("..", import.meta.url));
+const bundle = async (entry) => {
+  const out = await build({ entryPoints: [`${root}${entry}`], bundle: true, write: false, format: "esm", platform: "neutral", alias: { "@": `${root}src` } });
+  return import(`data:text/javascript,${encodeURIComponent(out.outputFiles[0].text)}`);
+};
+const { cs } = await bundle("src/site/cs.ts");
+const { en } = await bundle("src/site/en.ts");
+const { pages } = await bundle("src/site/pages.ts");
+const { pagesEn } = await bundle("src/site/pages-en.ts");
+const { PEOPLE } = await bundle("src/lib/site.ts");
+const read = (path) => readFileSync(`${root}${path}`, "utf8");
+
+// The founder section on /o-nas is the one place that may name his former projects and his years of experience
+const { about, ...otherPages } = pages;
+const founder = about.sections.find((section) => section.kind === "founder");
+const aboutWithoutFounder = { ...about, sections: about.sections.filter((section) => section.kind !== "founder") };
+const everything = JSON.stringify([cs, en, pages, pagesEn, PEOPLE]);
+const outsideFounder = JSON.stringify([cs, en, otherPages, aboutWithoutFounder, pagesEn, PEOPLE]);
+
+/** Each rule: what it forbids and why. Shared in spirit with scripts/verify-seo.mjs (FORBIDDEN). */
+const FORBIDDEN = [
+  [/Founder\s*&\s*CEO|\bCEO\b/u, "a title the company cannot back up (the role is Zakladatel / Founder)"],
+  [/placeholder|\bTODO\b|\[doplnit|lorem ipsum/iu, "stand-in text"],
+  // In capitals: the editorial marks of the proposals ("ověřit" itself is an ordinary word)
+  [/OVĚŘIT|DOPLNIT|UKÁZKA/u, "editorial marks"],
+  [/dotac|subsid|\bgrants?\b/iu, "subsidies"],
+  [/garantovan|guaranteed|reakční dob|response times?\b/iu, "guaranteed response times"],
+  // Case-sensitive, and with letter lookarounds: JavaScript's \b treats "í" in "čísla" as a boundary
+  [/(?<!\p{L})SLA(?!\p{L})/u, "SLAs"],
+  [/certifik|certific|ISO\s*27001/iu, "certificates"],
+  [/školen|skolen|školic|\btrainings?\b/iu, "training, which is not offered"],
+  [/Matouš|(?<!\p{L})Čep(?!\p{L})|zf-factory/u, "people other than Mirek Sivák, or the client zf-factory by name"],
+  [/náš bezpečnostní tým|our security team|v jednom týmu|in one team|specializovaný tým|specialist team/iu, "claims about the team's size or make-up"],
+  [/agentů v provozu|agents running/iu, "a count of agents in operation"],
+  // Lower case: "F-03 Agent…" is the title of a sample finding
+  [/\d+\s*(?:projekt|klient|client|project|lidí|people|agent|zaměstnan|employee)/u, "counts of projects, clients, people or agents"],
+  [/20\s*(?:až|–|-|to)\s*500/u, "the 20–500 headcount range as a claim about clients"],
+];
+// Every amount of money, e.g. "80 000 Kč" or "€ 500"
+const PRICE = /\b\d[\d\s.,]*\s*(?:Kč|CZK|EUR|USD)|[€$]\s*\d+/iu;
+
+test("the copy says nothing the company cannot back up", () => {
+  for (const [rule, why] of FORBIDDEN) assert.doesNotMatch(everything, rule, why);
+  assert.doesNotMatch(everything, PRICE, "prices");
+});
+
+test("former projects and years of experience: only in the founder section on /o-nas", () => {
+  assert.doesNotMatch(outsideFounder, /Zapfloor|Phrase|Manboxeo/u);
+  assert.doesNotMatch(outsideFounder, /dvacet let|\b20 let|twenty years|\b20 years/iu);
+  // The founder section keeps the three names Mirek asked for, and nothing else of that kind
+  const text = founder.text.join(" ");
+  for (const name of ["Zapfloor", "Phrase", "Manboxeo"]) assert.ok(text.includes(name), name);
+});
+
+test("the one person the site names is Mirek Sivák, as Zakladatel / Founder", () => {
+  assert.deepEqual(PEOPLE.map((person) => person.name), ["Mirek Sivák"]);
+  assert.deepEqual(PEOPLE[0].role, { cs: "Zakladatel", en: "Founder" });
+  // Spelled exactly so wherever the copy names him
+  assert.doesNotMatch(everything, /Mirek Sivak\b|Miroslav/u);
+  // His vCard says the same; no vCard on the site claims a title
+  for (const file of readdirSync(`${root}public`).filter((name) => name.endsWith(".vcf"))) {
+    assert.doesNotMatch(read(`public/${file}`), /Founder\s*&\s*CEO|\bCEO\b/u, file);
+  }
+  assert.match(read("public/mirek-sivak.vcf"), /^TITLE:Zakladatel$/mu);
+});
+
+test("the enquiry dialog and the contact block name no one and promise no response time", () => {
+  for (const file of ["src/components/site/EnquiryDialog.astro", "src/components/site/ContactBlock.astro", "src/components/site/Footer.astro"]) {
+    const source = read(file);
+    assert.doesNotMatch(source, /Matouš|(?<!\p{L})Čep(?!\p{L})|Founder\s*&\s*CEO/u, file);
+    assert.doesNotMatch(source, /do \d+ (?:hodin|dn)|within \d+ (?:hours|days)/iu, file);
+  }
+});
+
+test("sample deliverables are labelled as illustrations, never as a client's real output", () => {
+  for (const [site, label] of [[cs, "Ilustrační ukázka"], [en, "Illustrative example"]]) {
+    // Every sheet is drawn by Sheet.astro with this note next to its caption
+    assert.equal(site.shared.sample, label);
+    for (const service of site.services) assert.match(service.sheet.caption, site === cs ? /^Ukázka/u : /^Example/u, service.path);
+    for (const item of Object.values(site.home.samples.items)) assert.match(item.sheet.caption, site === cs ? /^Ukázka/u : /^Example/u);
+  }
+  for (const page of [...Object.values(pages), ...Object.values(pagesEn)]) {
+    if (page.sheet) assert.match(page.sheet.caption, /^(?:Ukázka|Example)/u, page.path);
+  }
+  assert.match(read("src/components/site/Sheet.astro"), /<figcaption>\{sheet\.caption\}<span>\{note\}<\/span><\/figcaption>/u);
+});

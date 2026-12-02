@@ -1,12 +1,14 @@
 /* global process, console, URL */
 // `npm run verify:seo`: checks the built site in dist/client (run `npm run build` first): JSON-LD,
 // sitemap lastmod, hreflang of the service pages, the removed pages (no file, no link, no mention),
-// no "agents running" badge and the content rules.
+// no "agents running" badge, the three pillars (menu, home page, headings, the enquiry's preset area), the
+// founder section on /o-nas and the content rules on every built page (FORBIDDEN).
 // Exits 1 when a check fails.
 // `npm run verify:release` (--release): the same, plus every built page, the privacy policy included, is
 // searched for stand-in text (the content checks above cover the sitemap pages only).
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { build } from "esbuild";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const dist = `${root}dist/client`;
@@ -42,6 +44,8 @@ const PAGES = {
   "/ai-pro-obchod-a-eshopy": "/",
   "/jak-pracujeme": "/",
   "/en/how-we-work": "/en",
+  "/duvera": "/",
+  "/en/trust": "/en",
   "/vysledky": "/",
   "/o-nas": "/",
 };
@@ -120,7 +124,7 @@ ok(/Mirek Sivák/.test(visible(html("/"))) && /Mirek Sivák/.test(visible(html("
 console.log("== service pages");
 const SERVICE_TWINS = [["/ai-reseni", "/en/ai-solutions"], ["/vyvoj-softwaru", "/en/software-development"], ["/bezpecnost", "/en/security"]];
 // A content page in both languages (src/site/pages.ts, pages-en.ts): the same checks, without Service data
-const CONTENT_TWINS = [["/jak-pracujeme", "/en/how-we-work"]];
+const CONTENT_TWINS = [["/jak-pracujeme", "/en/how-we-work"], ["/duvera", "/en/trust"]];
 for (const [cz, eng] of [...SERVICE_TWINS, ...CONTENT_TWINS]) {
   const isService = SERVICE_TWINS.some((pair) => pair[0] === cz);
   const alternates = { cs: `${SITE}${cz}`, en: `${SITE}${eng}`, "x-default": `${SITE}${cz}` };
@@ -130,7 +134,9 @@ for (const [cz, eng] of [...SERVICE_TWINS, ...CONTENT_TWINS]) {
     ok(JSON.stringify(headAlternates(h)) === JSON.stringify(alternates), `${path} hreflang`);
     ok(switches(h).length >= 2 && switches(h).every((href) => href === twin), `${path} language switch`);
     ok((!isService || jsonLd(h).some((b) => b["@type"] === "Service")) && jsonLd(h).some((b) => b["@type"] === "FAQPage" && b.mainEntity.length >= 3), `${path} ${isService ? "Service and " : ""}FAQ data`);
-    if (!isService) ok(new RegExp(`href="${path}"[^>]*aria-current="page"`).test(h) && new RegExp(`<html lang="${lang}"`).test(h), `${path} is marked in the main menu, lang ${lang}`);
+    // How we work is in the main menu; how we protect your data in the footer
+    const inMenu = /how-we-work|jak-pracujeme/.test(path);
+    if (!isService) ok((inMenu ? new RegExp(`href="${path}"[^>]*aria-current="page"`).test(h) : h.slice(h.indexOf('class="foot"')).includes(`href="${path}"`)) && new RegExp(`<html lang="${lang}"`).test(h), `${path} is ${inMenu ? "marked in the main menu" : "in the footer"}, lang ${lang}`);
     ok(meta(h, "property", "og:image") === `${SITE}/og/${lang}.png?v=4` && meta(h, "name", "twitter:image") === `${SITE}/og/${lang}.png?v=4`, `${path} share image`);
     ok(h.includes("mailto:"), `${path} has the contact`);
   }
@@ -148,25 +154,73 @@ for (const path of CZECH_ONLY) {
   ok(/<html lang="cs"/.test(h) && meta(h, "property", "og:image") === `${SITE}/og/cs.png?v=4`, `${path} lang cs, share image`);
   ok(h.includes("mailto:"), `${path} has the contact`);
   if (INDUSTRY.includes(path)) {
-    ok(/href="\/#pro-koho"[^>]*aria-current="true"/.test(h), `${path}: "Pro koho" is marked in the main menu`);
+    ok(/href="\/ai-reseni"[^>]*aria-current="true"/.test(h), `${path}: "AI řešení" is marked in the main menu`);
+    ok(/<button[^>]*data-enquiry-place="header"[^>]*data-enquiry-area="ai"/.test(h), `${path}: the header's button presets AI`);
     ok(INDUSTRY.every((other) => other === path || h.includes(`href="${other}"`)) && h.includes('href="/jak-pracujeme"') && h.includes('href="/vysledky"'), `${path} links to the other industry pages, /jak-pracujeme and /vysledky`);
-    ok(!/\d[\d\s\u00a0.,]*(?:mil\.|mld\.)|obrat/i.test(visible(h)), `${path} states no turnover`);
-  } else ok(new RegExp(`href="${path}"[^>]*aria-current="page"`).test(h), `${path} is marked in the main menu`);
+    ok(!/\d[\d\s\u00a0.,]*(?:mil\.|mld\.)|\bobrat/i.test(visible(h)), `${path} states no turnover`);
+  } else if (path === "/o-nas") ok(new RegExp(`href="${path}"[^>]*aria-current="page"`).test(h), `${path} is marked in the main menu`);
+  else ok(new RegExp(`href="${path}"`).test(h.slice(h.indexOf('class="foot"'))), `${path} is in the footer`);
 }
 // The links themselves: the header's script, inlined in the page, names the attribute in a selector
 ok(["/", "/bezpecnost", "/en"].every((p) => [...html(p).matchAll(/<a [^>]*data-lang-switch="[^"]+"[^>]*>/g)].every((m) => !m[0].includes("data-lang-home"))), "twin pages: the language switch keeps the #section");
 const enHome = html("/en");
-ok(!/software|develop/i.test(visible(enHome.slice(enHome.indexOf('class="hero"'), enHome.indexOf("</section>", enHome.indexOf('class="hero"'))))), 'English home hero: no "software" or "development"');
 const home = html("/");
-ok(!/software|vývoj/i.test(visible(home.slice(home.indexOf('class="hero"'), home.indexOf("</section>", home.indexOf('class="hero"'))))), 'home hero: no "software" or "vývoj"');
-ok([...CZECH_ONLY, "/jak-pracujeme"].every((p) => home.includes(`href="${p}"`)), "home links to every Czech-only page and to /jak-pracujeme");
-ok(enHome.includes('href="/en/how-we-work"') && CZECH_ONLY.every((p) => !enHome.includes(`href="${p}"`)), "English home links to /en/how-we-work and to no Czech-only page");
-const audience = home.slice(home.indexOf('id="pro-koho"'), home.indexOf("</section>", home.indexOf('id="pro-koho"')));
-ok(home.includes('id="pro-koho"') && INDUSTRY.every((p) => audience.includes(`href="${p}"`)), 'home: the "Pro koho" section links to the three industry pages');
+ok([...CZECH_ONLY, "/jak-pracujeme", "/duvera"].every((p) => home.includes(`href="${p}"`)), "home links to every Czech-only page, /jak-pracujeme and /duvera");
+ok(enHome.includes('href="/en/how-we-work"') && enHome.includes('href="/en/trust"') && CZECH_ONLY.every((p) => !enHome.includes(`href="${p}"`)), "English home links to /en/how-we-work and /en/trust and to no Czech-only page");
+const aiPage = html("/ai-reseni");
+const industries = aiPage.slice(aiPage.indexOf('id="pro-koho"'), aiPage.indexOf("</section>", aiPage.indexOf('id="pro-koho"')));
+ok(aiPage.includes('id="pro-koho"') && INDUSTRY.every((p) => industries.includes(`href="${p}"`)), '/ai-reseni: the "AI podle oboru" section links to the three industry pages');
 ok(!/výrobní/i.test(visible(home.slice(home.indexOf('class="hero"'), home.indexOf("</section>", home.indexOf('class="hero"'))))), "home hero: not for manufacturing companies only");
-const topNav = home.slice(home.indexOf('class="top-links"'), home.indexOf("</ul>", home.indexOf('class="top-links"')));
-ok(!/vyvoj-softwaru/.test(topNav) && /href="\/vyvoj-softwaru"/.test(home), "software development: out of the main menu, still linked (footer)");
-ok(/subject=Objedn%C3%A1vka%3A%20AI%20diagnostika/.test(home) && /subject=Odhad%20n%C3%A1vratnosti%20zdarma/.test(home), "home: both enquiry types (AI diagnostics, free estimate)");
+
+console.log("== three pillars");
+const copy = await loadCopy();
+const section = (h, id) => h.slice(h.indexOf(`id="${id}"`), h.indexOf("</section>", h.indexOf(`id="${id}"`)));
+const h1 = (h) => [...h.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => visible(`<body>${m[1]}`).replace(/\s+/g, " ").trim());
+const NB = /\u00a0/g;
+for (const [site, homePath] of [[copy.cs, "/"], [copy.en, "/en"]]) {
+  const h = html(homePath);
+  // The main menu: the three pillars first, in order
+  const nav = h.slice(h.indexOf('class="top-links"'), h.indexOf("</ul>", h.indexOf('class="top-links"')));
+  const navHrefs = [...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+  ok(JSON.stringify(navHrefs.slice(0, 3)) === JSON.stringify(site.services.map((service) => service.path)), `${homePath}: the main menu starts with the three pillars (${navHrefs.slice(0, 3).join(", ")})`);
+  // One H1: the copy's two sentences
+  const heading = h1(h);
+  ok(heading.length === 1 && heading[0].replace(NB, " ") === site.home.hero.title.join(" ").replace(NB, " "), `${homePath}: H1 "${heading[0]}"`);
+  // Right under the hero, the three entries link to the three pillar pages
+  const entries = section(h, site.home.paths.id);
+  ok(h.indexOf(`id="${site.home.paths.id}"`) < h.indexOf(`id="${site.home.samples.id}"`) && site.services.every((service) => entries.includes(`href="${service.path}"`)), `${homePath}: the three entries under the hero link to the pillar pages`);
+  // The samples are labelled as illustrations
+  const samples = section(h, site.home.samples.id);
+  ok((samples.match(/<figure class="sheet">/g) ?? []).length === 3 && (samples.match(new RegExp(site.shared.sample, "g")) ?? []).length === 3, `${homePath}: three sample deliverables, each labelled "${site.shared.sample}"`);
+  // The hero's and the header's buttons open the dialog with "not sure yet"
+  ok(/<button[^>]*data-enquiry-place="hero"[^>]*data-enquiry-area="unsure"/.test(h) && /<button[^>]*data-enquiry-place="header"[^>]*data-enquiry-area="unsure"/.test(h), `${homePath}: the hero's and the header's buttons preset "not sure yet"`);
+  for (const service of site.services) {
+    const page = html(service.path);
+    const title = h1(page);
+    ok(title.length === 1 && title[0].replace(NB, " ") === service.title.replace(NB, " "), `${service.path}: H1 "${title[0]}"`);
+    // Every call to action on the page presets this pillar: hero, header, contact
+    const buttons = [...page.matchAll(/<button[^>]*data-enquiry-open[^>]*>/g)].map((m) => m[0]);
+    ok(buttons.length >= 3 && buttons.every((button) => button.includes(`data-enquiry-area="${service.key}"`)), `${service.path}: all ${buttons.length} calls to action preset "${service.key}"`);
+    ok(new RegExp(`href="${service.path}"[^>]*aria-current="page"`).test(page), `${service.path} is marked in the main menu`);
+  }
+  // The dialog's area field with the four choices, wherever the form is built (without a Turnstile site key the
+  // dialog shows the e-mail address instead of the form)
+  const form = h.includes("data-enquiry-form");
+  const options = [...(h.match(/<select id="enq-area" name="area"[\s\S]*?<\/select>/)?.[0] ?? "").matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]);
+  ok(!form || JSON.stringify(options) === '["ai","software","security","unsure"]', `${homePath}: the dialog's area field (${form ? options.join(", ") : "form not built: no Turnstile site key"})`);
+}
+
+console.log("== the founder on /o-nas");
+{
+  const about = html("/o-nas");
+  const founder = section(about, "zakladatel");
+  ok(/<source type="image\/webp" srcset="\/about\/mirek-sivak\.webp"/.test(founder) && /<img src="\/about\/mirek-sivak\.jpg" width="800" height="1000" alt="Mirek Sivák, zakladatel sivak\.ai"/.test(founder), "/o-nas: the founder's photo (WebP, JPG fallback, 800 × 1000, alt)");
+  ok(/href="https:\/\/www\.linkedin\.com\/in\/mireksivak\/" target="_blank" rel="noopener noreferrer"/.test(founder), "/o-nas: the link to his LinkedIn profile, in a new tab");
+  ok(/Jmenuji se Mirek Sivák/.test(visible(`<body>${founder}`)) && /Kdo za tím stojí/.test(founder), "/o-nas: the section's heading and text");
+  const person = jsonLd(about).find((b) => b["@type"] === "Person");
+  ok(person?.name === "Mirek Sivák" && person.jobTitle === "Founder" && person.sameAs?.[0] === "https://www.linkedin.com/in/mireksivak/" && person.image === `${SITE}/about/mirek-sivak.jpg` && person.worksFor?.["@id"] === `${SITE}/#organization`, "/o-nas: the Person JSON-LD node (Founder, LinkedIn, photo, works for the organisation)");
+}
+
 // No prices and no amounts of money on the site
 ok([...new Set(["/", "/en", ...Object.keys(PAGES)])].every((p) => !/\d[\d\s\u00a0.,]*(?:Kč|CZK|EUR)/.test(visible(html(p)))), "no price on any page");
 ok([...new Set(["/", "/en", ...Object.keys(PAGES)])].every((p) => !/doplnit|TODO|\[[^\]]*\]/i.test(visible(html(p)))), "no placeholder text on any page");
@@ -175,9 +229,50 @@ if (RELEASE) {
   ok(unfinished.length === 0, `no stand-in text or preview tag on any built page (${unfinished.join(", ") || "none"})`);
 }
 const everyPage = [...new Set(["/", "/en", ...Object.keys(PAGES)])].map((p) => html(p));
-// The founder section of /o-nas (#zakladatel) names Zapfloor at Mirek's request; no other part of any page does
-const withoutFounder = (h) => h.replace(/<section[^>]*id="zakladatel"[\s\S]*?<\/section>/, "");
-ok(everyPage.every((h) => !/dotac|subsid|Miroslav|\+420/i.test(h) && !/Zapfloor/i.test(withoutFounder(h))), "no dotace, Miroslav, client name or phone number in any page's HTML (Zapfloor: the founder section only)");
+ok(everyPage.every((h) => !/dotac|subsid|Miroslav|\+420/i.test(h)), "no dotace, Miroslav or phone number in any page's HTML");
+
+console.log("== forbidden on every built page");
+// What the public website must never say (tests/public-copy.test.mjs checks the same in the copy). Every
+// built page, the privacy policy and the 404 page included, in its HTML: text, meta tags and JSON-LD.
+const FORBIDDEN = [
+  [/Founder\s*&(?:amp;)?\s*CEO|\bCEO\b/u, "Founder & CEO"],
+  [/placeholder|\bTODO\b|\[doplnit|lorem ipsum|OVĚŘIT|DOPLNIT/u, "stand-in text"],
+  [/dotac|subsid/iu, "subsidies"],
+  [/garantovan|guaranteed|reakční dob|response times?\b|(?<!\p{L})SLA(?!\p{L})/iu, "guaranteed response times, SLAs"],
+  [/certifik|certific|ISO\s*27001/iu, "certificates"],
+  [/Matouš|(?<!\p{L})Čep(?!\p{L})|zf-factory/u, "people other than Mirek Sivák, zf-factory"],
+  [/náš bezpečnostní tým|our security team|v jednom týmu|in one team/iu, "the team's size or make-up"],
+  [/20\s*(?:až|–|-|to)\s*500/u, "the 20–500 headcount range"],
+  [/\d[\d\s\u00a0.,]*(?:Kč|CZK|EUR)\b|€\s*\d/u, "prices"],
+];
+// Mirek's former projects and his years of experience: the founder section of /o-nas (#zakladatel) only
+const FOUNDER_ONLY = /Zapfloor|Phrase|Manboxeo|dvacet let|\b20 let|twenty years|\b20 years/iu;
+const founderSection = /<section[^>]*id="zakladatel"[\s\S]*?<\/section>/;
+for (const file of builtHtml) {
+  const raw = readFileSync(`${dist}/${file}`, "utf8");
+  // The page's text without the scripts that do not render (the inline JSON-LD stays: it is published)
+  const text = raw.replace(/<script(?![^>]*application\/ld\+json)\b[^>]*>[\s\S]*?<\/script>/g, "").replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, "");
+  const hits = FORBIDDEN.filter(([rule]) => rule.test(text)).map(([, why]) => why);
+  const rest = file === "o-nas.html" ? text.replace(founderSection, "") : text;
+  if (FOUNDER_ONLY.test(rest)) hits.push("Zapfloor / Phrase / Manboxeo / years outside the founder section of /o-nas");
+  ok(hits.length === 0, `${file}: nothing forbidden${hits.length ? ` (${hits.join("; ")})` : ""}`);
+}
+ok(FOUNDER_ONLY.test(html("/o-nas").match(founderSection)?.[0] ?? ""), "/o-nas: the founder section keeps the names Mirek asked for");
+// The vCards next to the pages: no title the company cannot back up
+for (const file of readdirSync(dist).filter((name) => name.endsWith(".vcf"))) {
+  ok(!/Founder\s*&\s*CEO|\bCEO\b/.test(readFileSync(`${dist}/${file}`, "utf8")), `${file}: no "Founder & CEO"`);
+}
 
 console.log(failures ? `\n${failures} FAILED` : "\nALL CHECKS PASSED");
 process.exit(failures ? 1 : 0);
+
+/** The copy of both languages (src/site/{cs,en}.ts), bundled like scripts/gen-lastmod.mjs bundles the pages. */
+async function loadCopy() {
+  const load = async (entry) => {
+    const out = await build({ entryPoints: [`${root}${entry}`], bundle: true, write: false, format: "esm", platform: "neutral", alias: { "@": `${root}src` } });
+    return import(`data:text/javascript,${encodeURIComponent(out.outputFiles[0].text)}`);
+  };
+  const { getSite } = await load("src/site/index.ts");
+  // getSite applies the Czech no-break spaces, as the pages show them
+  return { cs: getSite("cs"), en: getSite("en") };
+}
