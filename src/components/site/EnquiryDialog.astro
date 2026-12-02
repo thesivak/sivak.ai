@@ -1,20 +1,21 @@
 ---
 import Icon from "../Icon.astro";
 import type { Locale } from "@/i18n/config";
-import { CONSENT, FIELD, LIMITS } from "@/lib/enquiry/fields";
-import { PEOPLE, PRIVACY_POLICY_URL } from "@/lib/site";
+import { AREAS, AREA_LABELS, CONSENT, FIELD, LIMITS } from "@/lib/enquiry/fields";
+import { PRIVACY_POLICY_URL, SALES_EMAIL } from "@/lib/site";
 
 // The enquiry dialog: one per page (Shell.astro), opened by every call to action (EnquiryButton.astro).
 // A native modal <dialog>: the rest of the page is inert while it is open (focus stays inside), Escape
 // closes it, and enquiry-dialog.ts moves focus in, back to the button afterwards, and closes on a backdrop
 // click. The form posts to /api/poptavka (src/lib/server/enquiry.ts), which stores the enquiry in D1 and
 // e-mails mirek@ and matous@. Validation is shared with the server (src/lib/enquiry/fields.ts).
+// "Oblast" (area) is preset by the button that opened the dialog (data-enquiry-area) and the visitor can
+// change it; the hint under the message follows the chosen area.
 interface Props {
   lang: Locale;
 }
 const { lang } = Astro.props;
 const consent = CONSENT[lang];
-const [, accountManager] = PEOPLE;
 
 const TEXT = {
   cs: {
@@ -24,8 +25,15 @@ const TEXT = {
     email: "E-mail",
     company: "Firma",
     optional: "nepovinné",
+    area: "Oblast",
     message: "Zpráva",
-    messageHint: "Například jakou práci chcete ušetřit, kolik lidí na ní dnes pracuje a jaké systémy používáte.",
+    // One hint per area; "unsure" is the default
+    messageHint: {
+      ai: "Například jakou práci chcete ušetřit, kolik lidí na ní dnes pracuje a jaké systémy používáte.",
+      software: "Například kdo bude systém používat, co má umět a s čím se musí propojit.",
+      security: "Například jaký systém chcete prověřit a co je pro vás největší riziko. Přístupové údaje ani citlivé podklady do formuláře nepište; bezpečné předání domluvíme.",
+      unsure: "Popište pár větami, co vás ve firmě zdržuje nebo co potřebujete vyřešit. Oblast navrhneme sami.",
+    },
     required: "Pole označená * jsou povinná.",
     details: "Podrobnosti:",
     privacy: "Zásady zpracování osobních údajů",
@@ -42,8 +50,14 @@ const TEXT = {
     email: "Email",
     company: "Company",
     optional: "optional",
+    area: "Area",
     message: "Message",
-    messageHint: "For example, which work you want to save, how many people do it today and which systems you use.",
+    messageHint: {
+      ai: "For example, which work you want to save, how many people do it today and which systems you use.",
+      software: "For example, who will use the system, what it needs to do and what it has to connect to.",
+      security: "For example, which system you want reviewed and what worries you most. Please leave out passwords and sensitive documents; we will agree on a secure way to share them.",
+      unsure: "Tell us in a few sentences what slows your company down or what you need to solve. We will suggest the area.",
+    },
     required: "Fields marked * are required.",
     details: "Details:",
     // The privacy policy exists in Czech only
@@ -78,7 +92,7 @@ const fields = [
     </div>
 
     {!formAvailable && (
-      <p class="enq-lead" id="enquiry-lead">{TEXT.unavailable} <a href={`mailto:${accountManager.email}`}>{accountManager.email}</a>.</p>
+      <p class="enq-lead" id="enquiry-lead">{TEXT.unavailable} <a href={`mailto:${SALES_EMAIL}`}>{SALES_EMAIL}</a>.</p>
     )}
 
     {formAvailable && (
@@ -107,9 +121,15 @@ const fields = [
               </div>
             ))}
             <div class="enq-field enq-field-wide">
+              <label for="enq-area">{TEXT.area}</label>
+              <select id="enq-area" name={FIELD.area} data-enquiry-area-field>
+                {AREAS.map((area) => <option value={area} selected={area === "unsure"}>{AREA_LABELS[lang][area]}</option>)}
+              </select>
+            </div>
+            <div class="enq-field enq-field-wide">
               <label for="enq-message">{TEXT.message}<span aria-hidden="true"> *</span></label>
               <textarea id="enq-message" name={FIELD.message} rows="5" required minlength={LIMITS.message.min} maxlength={LIMITS.message.max} aria-describedby="enq-message-hint enq-message-error"></textarea>
-              <p class="enq-hint" id="enq-message-hint">{TEXT.messageHint}</p>
+              <p class="enq-hint" id="enq-message-hint" data-enquiry-hint {...Object.fromEntries(AREAS.map((area) => [`data-hint-${area}`, TEXT.messageHint[area]]))}>{TEXT.messageHint.unsure}</p>
               <p class="enq-error" id="enq-message-error"></p>
             </div>
           </div>

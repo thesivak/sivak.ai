@@ -1,4 +1,4 @@
-import { enquirySource, type Enquiry } from "@/lib/enquiry/fields";
+import { AREA_LABELS, enquirySource, type Enquiry } from "@/lib/enquiry/fields";
 import { flag, isProduction, type ServerEnv } from "./env";
 import { escapeHtml } from "@/lib/escape";
 import { errorCode } from "./log";
@@ -26,6 +26,7 @@ function rows(enquiry: Enquiry, id: number, host: string): [string, string][] {
     ["E-mail", enquiry.email],
     ...(enquiry.company ? [["Firma", enquiry.company] as [string, string]] : []),
     ["Zpráva", enquiry.message],
+    ["Oblast", o.area ? AREA_LABELS.cs[o.area] : "–"],
     ["Tlačítko", o.cta || "–"],
     ["Stránka", o.page ? `${host}${o.page}${o.place ? ` (${o.place})` : ""}` : "–"],
     ["Jazyk", LANGUAGE[o.lang]],

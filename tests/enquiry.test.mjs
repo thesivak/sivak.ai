@@ -21,7 +21,7 @@ const bundle = async (entry) => {
   const out = await build({ entryPoints: [`${root}${entry}`], bundle: true, write: false, format: "esm", platform: "neutral", alias: { "@": `${root}src` }, plugins: [workersStub] });
   return import(`data:text/javascript,${encodeURIComponent(out.outputFiles[0].text)}`);
 };
-const { CONSENT, SUPPORTED_CONSENT_VERSIONS, enquirySource, formLang, validateEnquiry } = await bundle("src/lib/enquiry/fields.ts");
+const { AREAS, AREA_LABELS, CONSENT, SUPPORTED_CONSENT_VERSIONS, enquirySource, formLang, validateEnquiry } = await bundle("src/lib/enquiry/fields.ts");
 const { buildMessage, isTestEnquiry } = await bundle("src/lib/server/notify.ts");
 const { handleEnquiry } = await bundle("src/lib/server/enquiry.ts");
 const { LIMIT } = await bundle("src/lib/server/rate-limit.ts");
@@ -38,14 +38,15 @@ test("marketing calls to action open the enquiry dialog, not an e-mail", () => {
     assert.doesNotMatch(source, /meetingHref|mailto:[^`]*\?(cc|subject)=/, file);
     assert.match(source, /<EnquiryButton\b/, file);
   }
-  // Hero, contact block and header: each says where it is
-  assert.match(read("src/components/site/Home.astro"), /<EnquiryButton label=\{h\.hero\.cta\[0\]\.label\} place="hero"/);
-  assert.match(read("src/components/site/ContactBlock.astro"), /<EnquiryButton label=\{main\.label\} place=\{id\}/);
-  assert.match(read("src/components/site/Header.astro"), /<EnquiryButton label=\{t\.nav\.cta\} place="header"/);
+  // Hero, contact block and header: each says where it is and which area it presets
+  assert.match(read("src/components/site/Home.astro"), /<EnquiryButton label=\{h\.hero\.cta\.label\} area=\{h\.hero\.cta\.area\} place="hero"/);
+  assert.match(read("src/components/site/ServicePage.astro"), /<EnquiryButton label=\{page\.cta\.label\} area=\{page\.cta\.area\} place="hero"/);
+  assert.match(read("src/components/site/ContactBlock.astro"), /<EnquiryButton label=\{main\.label\} area=\{main\.area\} place=\{id\}/);
+  assert.match(read("src/components/site/Header.astro"), /<EnquiryButton label=\{cta\.label\} area=\{cta\.area\} place="header"/);
   // The header button no longer jumps to the contact section
   assert.doesNotMatch(read("src/components/site/Header.astro"), /class="btn btn-small" href=/);
   const button = read("src/components/site/EnquiryButton.astro");
-  assert.match(button, /<button type="button"[^>]*aria-haspopup="dialog"[^>]*data-enquiry-open[^>]*data-enquiry-cta=\{label\}[^>]*data-enquiry-place=\{place\}/);
+  assert.match(button, /<button type="button"[^>]*aria-haspopup="dialog"[^>]*data-enquiry-open[^>]*data-enquiry-cta=\{label\}[^>]*data-enquiry-place=\{place\}[^>]*data-enquiry-area=\{area\}/);
   // Every page of the redesign has the dialog
   assert.match(read("src/components/site/Shell.astro"), /<EnquiryDialog lang=\{lang\} \/>/);
 });
@@ -54,7 +55,7 @@ test("genuine contact links stay e-mail links", () => {
   // The people in the contact block and the footer keep their addresses; vCards stay downloads
   assert.match(read("src/components/site/ContactBlock.astro"), /href=\{`mailto:\$\{person\.email\}`\}/);
   assert.match(read("src/components/site/ContactBlock.astro"), /href=\{person\.vcard\} download/);
-  assert.match(read("src/components/site/Footer.astro"), /href=\{`mailto:\$\{person\.email\}`\}/);
+  assert.match(read("src/components/site/Footer.astro"), /href=\{`mailto:\$\{email\}`\}/);
   assert.match(read("src/pages/ochrana-osobnich-udaju.astro"), /href="mailto:\$\{contact\}"/);
 });
 
@@ -77,6 +78,27 @@ test("the dialog is an accessible modal with the fields the server expects", () 
   // No test key in the source: the site key comes from the build environment
   assert.match(dialog, /import\.meta\.env\.PUBLIC_TURNSTILE_SITE_KEY/);
   for (const file of ["src/components/site/EnquiryDialog.astro", "wrangler.jsonc", "src/lib/site.ts"]) assert.doesNotMatch(read(file), /1x0{20}AA/, file);
+});
+
+test("the dialog's area field: the three services and \"not sure yet\", preset by the button that opened it", () => {
+  const dialog = read("src/components/site/EnquiryDialog.astro");
+  assert.deepEqual([...AREAS], ["ai", "software", "security", "unsure"]);
+  assert.ok(dialog.includes("name={FIELD.area}"), "the select posts as `area`");
+  assert.match(dialog, /AREAS\.map\(\(area\) => <option value=\{area\} selected=\{area === "unsure"\}>\{AREA_LABELS\[lang\]\[area\]\}<\/option>\)/);
+  assert.match(dialog, /<label for="enq-area">\{TEXT\.area\}<\/label>/);
+  // Optional: the dialog never blocks an enquiry on it
+  assert.doesNotMatch(dialog, /<select[^>]*required/);
+  assert.deepEqual(AREA_LABELS.cs, { ai: "AI řešení", software: "Vývoj softwaru", security: "Kyberbezpečnost", unsure: "Zatím nevím" });
+  assert.deepEqual(Object.keys(AREA_LABELS.en), [...AREAS]);
+  // The script presets it from the button (data-enquiry-area), "unsure" when the button has none
+  const script = read("src/components/enquiry-dialog.ts");
+  assert.match(script, /const preset = button\.dataset\.enquiryArea;\s*area\.value = isArea\(preset\) \? preset : "unsure";/);
+  // Every call to action of the copy names a valid area, and each service's own one is that service
+  for (const site of [cs, en]) {
+    assert.equal(site.nav.cta.area, "unsure");
+    assert.equal(site.home.hero.cta.area, "unsure");
+    for (const service of site.services) assert.equal(service.cta.area, service.key, service.path);
+  }
 });
 
 // ——— Validation ———
@@ -123,8 +145,17 @@ test("the source records language, page, place and button, and is cleaned up", (
   // The Czech copy's no-break spaces become plain ones
   assert.equal(value({ cta: "Odhad návratnosti zdarma" }).cta, "Odhad návratnosti zdarma");
   // Anything that is not a path or a place id is dropped, never an error
-  assert.deepEqual(value({ page: "https://evil.example/", cta_place: "<script>" }), { lang: "cs", page: "", place: "", cta: "" });
+  assert.deepEqual(value({ page: "https://evil.example/", cta_place: "<script>" }), { lang: "cs", page: "", place: "", cta: "", area: "" });
   assert.equal(enquirySource(value({})), "cs:?:?");
+  // The chosen area goes into the source right after the page; an unknown one is dropped, never an error
+  assert.equal(value({ area: "security" }).area, "security");
+  assert.equal(value({ area: "marketing" }).area, "");
+  assert.equal(
+    enquirySource(validateEnquiry({ ...VALID, page: "/bezpecnost", area: "security", cta_place: "hero", cta: "Domluvit bezpečnostní prověrku" }).value.origin),
+    "cs:/bezpecnost?area=security#hero:Domluvit bezpečnostní prověrku",
+  );
+  // An old cached page without the field: the source is exactly what it was before
+  assert.equal(enquirySource(value({ page: "/", cta_place: "hero", cta: "Objednat AI diagnostiku" })), "cs:/#hero:Objednat AI diagnostiku");
   assert.equal(value({ cta: "x".repeat(500) }).cta.length, 120);
 });
 
@@ -297,6 +328,16 @@ const enquiry = (extra = {}) => ({
   tracking: {},
   landingUrl: null,
   ...extra,
+});
+
+test("API and notification: the chosen area is stored in the source and named in the e-mail", async () => {
+  const DB = fakeDb();
+  const { res } = await send(post({ ...FORM, page: "/vyvoj-softwaru", area: "software", cta: "Probrat softwarový projekt" }), { ...PRODUCTION, DB });
+  assert.equal(res.status, 200);
+  assert.equal(DB.rows[0].args[1], "cs:/vyvoj-softwaru?area=software#hero:Probrat softwarový projekt");
+  const message = buildMessage(enquiry({ origin: { lang: "cs", page: "/bezpecnost", place: "contact", cta: "Domluvit bezpečnostní prověrku", area: "security" } }), 3, "https://www.sivak.ai");
+  assert.ok(message.text.includes("Oblast: Kyberbezpečnost"), message.text);
+  assert.ok(buildMessage(enquiry(), 4, "https://www.sivak.ai").text.includes("Oblast: –"));
 });
 
 test("the notification is a general enquiry naming the button, page and language", () => {

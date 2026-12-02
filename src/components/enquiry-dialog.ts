@@ -1,10 +1,11 @@
 // The enquiry dialog (src/components/site/EnquiryDialog.astro), in the page's language.
 // Every [data-enquiry-open] button opens it with its own label as the title; the label, the button's place
-// on the page and the page's path go with the enquiry as hidden fields. Focus moves into the dialog and
+// on the page and the page's path go with the enquiry as hidden fields, and the button's area
+// (data-enquiry-area) presets the visible "Oblast" field ("unsure" when the button has none). Focus moves into the dialog and
 // back to the button when it closes (Escape, the close button, a click on the backdrop). The form is
 // validated with the server's own code (src/lib/enquiry/fields.ts), messages next to the fields, and sent
 // without leaving the page; Turnstile loads on the first opening (turnstile.ts) and the submit waits for it.
-import { FIELD_NAMES, formLang, validateEnquiry, type FieldErrors, type FieldName } from "@/lib/enquiry/fields";
+import { FIELD_NAMES, formLang, isArea, validateEnquiry, type FieldErrors, type FieldName } from "@/lib/enquiry/fields";
 import { lazyTurnstile } from "./turnstile";
 
 // Status line under the submit button
@@ -47,6 +48,14 @@ export function setupEnquiryDialog(dialog: HTMLDialogElement) {
   const form = dialog.querySelector<HTMLFormElement>("[data-enquiry-form]");
   const success = dialog.querySelector<HTMLElement>("[data-enquiry-success]")!;
   const hidden = (name: string) => dialog.querySelector<HTMLInputElement>(`[data-enquiry-field="${name}"]`);
+  const area = dialog.querySelector("[data-enquiry-area-field]") as HTMLSelectElement | null;
+  const hint = dialog.querySelector<HTMLElement>("[data-enquiry-hint]");
+  // The hint under the message follows the chosen area
+  const showHint = () => {
+    const text = area && hint?.getAttribute(`data-hint-${area.value}`);
+    if (hint && text) hint.textContent = text;
+  };
+  area?.addEventListener("change", showHint);
   const formApi = form && body ? enhanceForm(form, body, success) : null;
   let opener: HTMLElement | null = null;
 
@@ -66,6 +75,12 @@ export function setupEnquiryDialog(dialog: HTMLDialogElement) {
       body.hidden = false;
       success.hidden = true;
       formApi?.clear();
+    }
+    // The button's area, or "not sure yet"; set after the reset above
+    if (area) {
+      const preset = button.dataset.enquiryArea;
+      area.value = isArea(preset) ? preset : "unsure";
+      showHint();
     }
     dialog.showModal();
     formApi?.opened();

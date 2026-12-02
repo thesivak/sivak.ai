@@ -21,7 +21,20 @@ export const FIELD = {
   cta: "cta",
   ctaPlace: "cta_place",
   page: "page",
+  // Visible, optional: the area the enquiry is about (AREAS), preselected by the button that opened the
+  // dialog. Stored as part of `source` (enquirySource below), so no new column is needed.
+  area: "area",
 } as const;
+
+/** The areas a visitor can pick in the dialog: the three services and "not sure yet". */
+export const AREAS = ["ai", "software", "security", "unsure"] as const;
+export type Area = (typeof AREAS)[number];
+export const isArea = (value: unknown): value is Area => (AREAS as readonly unknown[]).includes(value);
+/** The area's name in the dialog and in the notification e-mail. */
+export const AREA_LABELS: Record<Locale, Record<Area, string>> = {
+  cs: { ai: "AI řešení", software: "Vývoj softwaru", security: "Kyberbezpečnost", unsure: "Zatím nevím" },
+  en: { ai: "AI solutions", software: "Software development", security: "Cybersecurity", unsure: "Not sure yet" },
+};
 
 export const LIMITS = {
   name: { min: 2, max: 100 },
@@ -59,8 +72,9 @@ export function formLang(raw: Record<string, unknown>): Locale {
 export const TRACKING_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"] as const;
 export type TrackingKey = (typeof TRACKING_KEYS)[number];
 
-/** Which call to action the enquiry came from. Empty strings when the page did not say. */
-export type EnquiryOrigin = { lang: Locale; page: string; place: string; cta: string };
+/** Which call to action the enquiry came from. Empty strings when the page did not say. `area`: what the
+    visitor picked in the dialog; empty when the page had no such field (an old cached page). */
+export type EnquiryOrigin = { lang: Locale; page: string; place: string; cta: string; area: Area | "" };
 
 export type Enquiry = {
   name: string;
@@ -95,14 +109,16 @@ function clean(value: unknown, multiline = false): string {
 }
 
 /**
- * The stored `source` of an enquiry: language, page, place on the page and the button's label, e.g.
- * `cs:/#hero:Objednat AI diagnostiku` or `en:/en/security#contact:Book a security review`.
+ * The stored `source` of an enquiry: language, page, the chosen area, place on the page and the button's
+ * label, e.g. `cs:/?area=unsure#hero:Nezávazná poptávka` or
+ * `en:/en/security?area=security#contact:Arrange a security review`. Without an area (an old cached page)
+ * it is `cs:/#hero:…` as before.
  * Queryable with LIKE: `source LIKE 'en:%'` (English pages), `source LIKE '%#header:%'` (the header button),
- * `source LIKE '%:Odhad návratnosti zdarma'` (one call to action). The label is the last part and may
- * contain a colon; the other parts never do.
+ * `source LIKE '%?area=security#%'` (one area), `source LIKE '%:Odhad návratnosti zdarma'` (one call to
+ * action). The label is the last part and may contain a colon; the other parts never do.
  */
 export function enquirySource(origin: EnquiryOrigin): string {
-  const where = `${origin.page || "?"}${origin.place ? `#${origin.place}` : ""}`;
+  const where = `${origin.page || "?"}${origin.area ? `?area=${origin.area}` : ""}${origin.place ? `#${origin.place}` : ""}`;
   return `${origin.lang}:${where}:${origin.cta || "?"}`.slice(0, 300);
 }
 
@@ -171,11 +187,14 @@ export function validateEnquiry(raw: Record<string, unknown>, lang: Locale = "cs
   // Where the enquiry came from: not the visitor's input, so never an error, only cleaned up
   const page = clean(raw[FIELD.page]);
   const place = clean(raw[FIELD.ctaPlace]);
+  // A choice from a fixed list: anything else (or nothing, from a page without the field) is no area
+  const area = clean(raw[FIELD.area]);
   const origin: EnquiryOrigin = {
     lang,
     page: page.length <= LIMITS.page.max && PAGE_PATH.test(page) ? page : "",
     place: PLACE.test(place) ? place : "",
     cta: clean(raw[FIELD.cta]).slice(0, LIMITS.cta.max),
+    area: isArea(area) ? area : "",
   };
 
   return {
