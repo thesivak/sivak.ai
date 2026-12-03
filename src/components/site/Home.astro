@@ -27,14 +27,17 @@ const moved = MOVED_SECTIONS[lang];
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
       <h1 class="display" id="hero-title">{h.hero.title.map((line) => <span>{line} </span>)}</h1>
-      <div class="hero-copy">
-        <p class="lead">{h.hero.lead}</p>
-        <div class="actions">
-          <EnquiryButton label={h.hero.cta.label} area={h.hero.cta.area} place="hero" />
-          <a class="link" href={h.hero.secondary.href}>{h.hero.secondary.label}</a>
+      {/* The lead and the buttons, and beside them (from 1180 px) the drawing of the three pillars and the doorway */}
+      <div class="hero-row">
+        <div class="hero-copy">
+          <p class="lead">{h.hero.lead}</p>
+          <div class="actions">
+            <EnquiryButton label={h.hero.cta.label} area={h.hero.cta.area} place="hero" />
+            <a class="link" href={h.hero.secondary.href}>{h.hero.secondary.label}</a>
+          </div>
         </div>
+        <HeroDiagram labels={h.hero.diagram} />
       </div>
-      <HeroDiagram labels={h.hero.diagram} />
     </div>
   </section>
 

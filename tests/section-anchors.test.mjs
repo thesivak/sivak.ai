@@ -28,8 +28,9 @@ for (const lang of ['cs', 'en']) {
     // Home.astro gives each of them an element
     const template = readFileSync(new URL('../src/components/site/Home.astro', import.meta.url), 'utf8');
     for (const key of HOME_KEYS) assert.match(template, new RegExp(`id=\\{h\\.${key}\\.id\\}`), key);
-    // The hero's second link leads down to the three entries
-    assert.equal(sites[lang].home.hero.secondary.href, `#${sites[lang].home.paths.id}`);
+    // The hero's second link is how we work, the same page as in the menu
+    assert.equal(sites[lang].home.hero.secondary.href, lang === 'cs' ? '/jak-pracujeme' : '/en/how-we-work');
+    assert.ok(sites[lang].menu.main.some(link => link.href === sites[lang].home.hero.secondary.href));
   });
   test(`${lang}: maps every section from either language, including encoded fragments`, () => {
     for (const pair of SECTION_IDS) for (const source of ['cs', 'en']) {

@@ -204,8 +204,18 @@ button.link { padding: 0; border: 0; background: none; font-size: inherit; line-
 .hero { padding-block: clamp(40px, 5vw, 72px) clamp(56px, 6vw, 88px); }
 /* One sentence per line where the line fits; on narrow screens the sentences run on */
 .display span { display: block; }
-.hero-copy { margin-top: clamp(32px, 4vw, 56px); }
+.hero-row { margin-top: clamp(32px, 4vw, 56px); }
 .hero-copy .lead { font-size: clamp(18px, 1.5vw, 21px); }
+/* Wide screens: the lead at its natural width (34em), the drawing (src/components/site/HeroDiagram.astro) in the
+   rest, both in the page's flow. Narrower, the drawing follows under the buttons (or is hidden). */
+@media (min-width: 1180px) {
+  .hero-row {
+    display: grid;
+    grid-template-columns: fit-content(calc(34 * clamp(18px, 1.5vw, 21px))) minmax(0, 1fr);
+    column-gap: 48px;
+    align-items: center;
+  }
+}
 
 /* ——— What an agent does: one routine, step by step, today and with an agent ——— */
 

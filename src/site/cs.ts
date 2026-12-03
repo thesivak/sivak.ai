@@ -117,8 +117,8 @@ export const cs: Site = {
       title: ["AI, software a kyberbezpečnost.", "Pod jednou střechou."],
       lead: "Stavíme AI agenty pro opakující se práci a software podle toho, jak vaše firma skutečně funguje. Systémy i agenty prověřujeme dřív, než se dostanou k ostrým datům. Řekněte nám, co potřebujete, a navrhneme další krok.",
       cta: CTA_ENQUIRY,
-      secondary: { href: "#co-delame", label: "Vyberte oblast" },
-      diagram: { agent: "AI agent", software: "Software na míru", security: "Kyberbezpečnost", mark: "sivak.ai" },
+      secondary: { href: "/jak-pracujeme", label: "Jak pracujeme" },
+      diagram: { agent: "AI agenti", software: "Software na míru", security: "Kyberbezpečnost" },
     },
     paths: {
       id: "co-delame",

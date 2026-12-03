@@ -134,6 +134,9 @@ for (const [lang, site] of [["cs", cs], ["en", en]]) {
     // The approved slogan, both sentences word for word
     assert.deepEqual(hero.title, lang === "cs" ? ["AI, software a kyberbezpečnost.", "Pod jednou střechou."] : ["AI, software and cybersecurity.", "Under one roof."]);
     assert.ok(hero.title.join(" ").length <= 55, hero.title.join(" "));
+    // The drawing beside the hero: the three pillars by name, no logo word under the doorway
+    assert.deepEqual(hero.diagram, lang === "cs" ? { agent: "AI agenti", software: "Software na míru", security: "Kyberbezpečnost" } : { agent: "AI agents", software: "Custom software", security: "Cybersecurity" });
+    assert.deepEqual(hero.secondary, lang === "cs" ? { href: "/jak-pracujeme", label: "Jak pracujeme" } : { href: "/en/how-we-work", label: "How we work" });
     // The home page is a signpost: the samples are on the pillar pages, not here
     assert.ok(!("samples" in site.home));
     assert.equal(site.shared.sample, lang === "cs" ? "Ilustrační ukázka" : "Illustrative example");

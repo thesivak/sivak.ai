@@ -117,8 +117,8 @@ export const en: Site = {
       title: ["AI, software and cybersecurity.", "Under one roof."],
       lead: "We build AI agents for repetitive work and software around how your company really works. We test systems and agents before they touch live data. Tell us what you need and we will suggest the next step.",
       cta: CTA_ENQUIRY,
-      secondary: { href: "#what-we-do", label: "Choose an area" },
-      diagram: { agent: "AI agent", software: "Custom software", security: "Cybersecurity", mark: "sivak.ai" },
+      secondary: { href: HOW_WE_WORK_PATH, label: "How we work" },
+      diagram: { agent: "AI agents", software: "Custom software", security: "Cybersecurity" },
     },
     paths: {
       id: "what-we-do",
