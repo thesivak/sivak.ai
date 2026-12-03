@@ -47,7 +47,7 @@ const moved = MOVED_SECTIONS[lang];
         {
           t.services.map((service) => (
             <li class="index-row">
-              <h3 class="index-name" data-vt-name={`pillar-${service.key}`}><a href={service.path}>{service.name}</a></h3>
+              <h3 class="index-name"><a href={service.path}>{service.name}</a></h3>
               <p class="index-text">{h.paths.items[service.key].text}</p>
               <ul class="index-items">{h.paths.items[service.key].points.map((point) => <li>{point}</li>)}</ul>
             </li>

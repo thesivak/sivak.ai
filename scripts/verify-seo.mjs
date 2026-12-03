@@ -369,7 +369,6 @@ console.log("== page transitions and speculation rules");
   const out = await build({ entryPoints: [`${root}src/lib/navigation.ts`], bundle: true, write: false, format: "esm", platform: "neutral" });
   const { SPECULATION_RULES } = await import(`data:text/javascript,${encodeURIComponent(out.outputFiles[0].text)}`);
   const CSS = ["@view-transition{navigation:auto}", ".top{view-transition-name:site-header}", ".top.is-open{view-transition-name:none}", "animation-duration:.25s"];
-  const copy = await loadCopy();
   let names = 0;
   const duplicates = [];
   for (const file of builtHtml) {
@@ -378,27 +377,17 @@ console.log("== page transitions and speculation rules");
     ok(rules.length === 1 && rules[0] === JSON.stringify(SPECULATION_RULES), `${file}: one speculationrules script, the rules of src/lib/navigation.ts`);
     const guard = raw.match(/@media \(prefers-reduced-motion:no-preference\)\{([\s\S]*?\})\}/)?.[1] ?? "";
     ok(CSS.every((rule) => guard.includes(rule)) && (raw.match(/@view-transition/g) ?? []).length === 1, `${file}: the inlined CSS opts in to view transitions inside the reduced-motion guard only`);
+    ok(!/translate|@keyframes/.test(guard), `${file}: the transition is a plain crossfade (no translate, no keyframes)`);
     const found = viewTransitionNames(raw);
+    // The header is the only shared element. No heading is named (no pillar-ai / pillar-software /
+    // pillar-security, no data-vt-name): a named heading would slide from the card into the service page's title
+    ok(found.every((f) => f.name === "site-header") && !/data-vt-name|pillar-(ai|software|security)/.test(raw), `${file}: the only view-transition-name is site-header, no pillar names, no data-vt-name`);
     names += found.length;
     const dup = duplicateNames(raw);
     if (dup.length) duplicates.push(`${file}: ${dup.join(", ")}`);
     ok(dup.length === 0, `${file}: ${found.length} view-transition-names, all unique (${found.map((f) => f.name).join(", ")})`);
   }
   ok(duplicates.length === 0, `view-transition-name: ${builtHtml.length} pages, ${names} names, ${duplicates.length} duplicates${duplicates.length ? ` (${duplicates.join("; ")})` : ""}`);
-  // The pillar morph: a home row and the "other services" rows carry the name of the pillar they link to, and a
-  // service page's <h1> the name of its own pillar (from the service key, never the visible text)
-  const row = (h, name) => h.match(new RegExp(`<h3 class="index-name" data-vt-name="${name}"><a href="([^"]+)"`))?.[1];
-  for (const lang of ["cs", "en"]) {
-    const services = copy[lang].services;
-    const home = html(lang === "cs" ? "/" : "/en");
-    ok(services.every((s) => row(home, `pillar-${s.key}`) === s.path), `${lang} home: the three rows are pillar-${services.map((s) => s.key).join(" / pillar-")}, each linking to its page`);
-    for (const service of services) {
-      const page = html(service.path);
-      const h1 = page.match(/<h1 [^>]*id="hero-title"[^>]*>/)?.[0] ?? "";
-      const others = services.filter((s) => s.key !== service.key);
-      ok(h1.includes(`data-vt-name="pillar-${service.key}"`) && others.every((s) => row(page, `pillar-${s.key}`) === s.path), `${service.path}: <h1> pillar-${service.key}, other services ${others.map((s) => `pillar-${s.key} → ${s.path}`).join(", ")}`);
-    }
-  }
 }
 
 console.log(failures ? `\n${failures} FAILED` : "\nALL CHECKS PASSED");
