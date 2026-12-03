@@ -26,7 +26,9 @@
    headings, lead), measured in headless Chromium against the Archivo files above;
    ascent/descent match Archivo (878/210 per 1000, no line gap) divided by size-adjust.
    Helvetica Neue covers macOS and iOS, Arial the rest. A single size-adjust cannot fit both
-   normal width and the narrow headings, so the headings get their own family. */
+   normal width and the narrow headings, so the headings get their own family. The narrow
+   fits were then nudged by sweeping the hero at every viewport width from 320 to 1440 px, so
+   its line breaks match Archivo nearly everywhere (scripts are not kept in the repo). */
 
 /* Normal width (font-stretch 100 %): body text and everything on var(--font). */
 @font-face {
@@ -71,17 +73,17 @@
   font-family: "Archivo Condensed Fallback";
   src: local("Helvetica Neue Condensed Bold"), local("HelveticaNeue-CondensedBold");
   font-weight: 100 900;
-  size-adjust: 95.78%;
-  ascent-override: 91.67%;
-  descent-override: 21.93%;
+  size-adjust: 96.1%;
+  ascent-override: 91.36%;
+  descent-override: 21.85%;
   line-gap-override: 0%;
 }
 @font-face {
   font-family: "Archivo Condensed Fallback Arial";
   src: local("Arial Bold"), local("Arial-BoldMT");
   font-weight: 100 900;
-  size-adjust: 79.53%;
-  ascent-override: 110.4%;
-  descent-override: 26.41%;
+  size-adjust: 80.1%;
+  ascent-override: 109.61%;
+  descent-override: 26.22%;
   line-gap-override: 0%;
 }
