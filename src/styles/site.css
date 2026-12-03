@@ -17,7 +17,8 @@
   --on-ink-2: rgba(244, 245, 242, .74);
   --rule-ink: rgba(244, 245, 242, .2);
 
-  --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font: "Archivo", "Archivo Fallback", "Archivo Fallback Arial", "Helvetica Neue", Arial, sans-serif;
+  --font-condensed: "Archivo", "Archivo Condensed Fallback", "Archivo Condensed Fallback Arial", "Helvetica Neue", Arial, sans-serif;
   --wrap: 1240px;
   --gutter: clamp(20px, 4vw, 48px);
   --header-h: 72px;
@@ -84,6 +85,7 @@ button { font: inherit; color: inherit; }
 /* ——— Type ——— */
 
 .display {
+  font-family: var(--font-condensed);
   font-size: clamp(38px, 6.2vw, 86px);
   font-weight: 640;
   font-stretch: 78%;
@@ -92,6 +94,7 @@ button { font: inherit; color: inherit; }
 }
 .display-2 { font-size: clamp(34px, 4.4vw, 62px); line-height: 1.02; text-wrap: balance; }
 .h2 {
+  font-family: var(--font-condensed);
   font-size: clamp(30px, 3.5vw, 50px);
   font-weight: 620;
   font-stretch: 80%;

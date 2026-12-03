@@ -20,3 +20,68 @@
   src: url(/fonts/archivo-latin-wdth-normal.woff2) format("woff2-variations");
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
+
+/* Metric-matched fallbacks, shown until Archivo arrives (font-display: swap), so the swap
+   does not shift text. size-adjust matches the average advance width of real copy (hero,
+   headings, lead), measured in headless Chromium against the Archivo files above;
+   ascent/descent match Archivo (878/210 per 1000, no line gap) divided by size-adjust.
+   Helvetica Neue covers macOS and iOS, Arial the rest. A single size-adjust cannot fit both
+   normal width and the narrow headings, so the headings get their own family. */
+
+/* Normal width (font-stretch 100 %): body text and everything on var(--font). */
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Helvetica Neue"), local("HelveticaNeue");
+  font-weight: 100 549;
+  size-adjust: 97.18%;
+  ascent-override: 90.35%;
+  descent-override: 21.61%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Helvetica Neue Bold"), local("HelveticaNeue-Bold");
+  font-weight: 550 900;
+  size-adjust: 94.71%;
+  ascent-override: 92.7%;
+  descent-override: 22.17%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Archivo Fallback Arial";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 100 549;
+  size-adjust: 98%;
+  ascent-override: 89.59%;
+  descent-override: 21.43%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Archivo Fallback Arial";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 550 900;
+  size-adjust: 94.94%;
+  ascent-override: 92.48%;
+  descent-override: 22.12%;
+  line-gap-override: 0%;
+}
+
+/* Narrow headings: .display (78 %, 640) and .h2 (80 %, 620); one fit serves both. */
+@font-face {
+  font-family: "Archivo Condensed Fallback";
+  src: local("Helvetica Neue Condensed Bold"), local("HelveticaNeue-CondensedBold");
+  font-weight: 100 900;
+  size-adjust: 95.78%;
+  ascent-override: 91.67%;
+  descent-override: 21.93%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Archivo Condensed Fallback Arial";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 100 900;
+  size-adjust: 79.53%;
+  ascent-override: 110.4%;
+  descent-override: 26.41%;
+  line-gap-override: 0%;
+}
