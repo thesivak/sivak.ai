@@ -135,6 +135,9 @@ export type Site = {
       cta: Cta;
       /** A link down to the three entries */
       secondary: Link;
+      /** The decorative diagram beside the hero text (src/components/site/HeroDiagram.astro), aria-hidden: the
+          client's systems feed an agent, a person approves its result, a security review around it all */
+      diagram: { systems: [string, string, string]; agent: string; person: string; review: string };
     };
     /** Right under the hero: the three pillars as equal entries, each described by the client's problem.
         The rows are the services themselves (name, path), `items` gives each its problem and points. */
