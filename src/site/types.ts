@@ -133,11 +133,11 @@ export type Site = {
       title: [string, string];
       lead: string;
       cta: Cta;
-      /** A link down to the three entries */
+      /** The second link beside the call to action: how a project runs (the same page as in the menu) */
       secondary: Link;
       /** The decorative drawing beside the hero text (src/components/site/HeroDiagram.astro), aria-hidden: the
-          captions under its three glyphs (AI agent, custom software, cybersecurity) and under the final mark */
-      diagram: { agent: string; software: string; security: string; mark: string };
+          labels beside its three glyphs (AI agents, custom software, cybersecurity) */
+      diagram: { agent: string; software: string; security: string };
     };
     /** Right under the hero: the three pillars as equal entries, each described by the client's problem.
         The rows are the services themselves (name, path), `items` gives each its problem and points. */
