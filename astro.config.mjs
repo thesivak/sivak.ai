@@ -22,8 +22,8 @@ export default defineConfig({
     processor: satteri({ features: { smartPunctuation: false } }),
   },
   devToolbar: { enabled: false },
-  // Hover prefetch for browsers without the Speculation Rules API (Safari, Firefox); Chromium prerenders the
-  // same links instead (src/lib/navigation.ts). Astro only fetches same-origin pages other than the current
-  // one; the vCard links opt out with data-astro-prefetch="false".
-  prefetch: { prefetchAll: true, defaultStrategy: "hover" },
+  // Hover prefetch for browsers without the Speculation Rules API (Safari, Firefox), on the links the rules
+  // would prerender in Chromium: src/lib/navigation.ts marks them with data-astro-prefetch="" in those
+  // browsers only, so nothing else is prefetched and Chromium does not fetch a page twice.
+  prefetch: { prefetchAll: false, defaultStrategy: "hover" },
 });

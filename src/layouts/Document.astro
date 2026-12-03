@@ -6,7 +6,7 @@ import LanguageHint from "@/components/LanguageHint.astro";
 import type { Locale } from "@/i18n/config";
 import { consentHeadSnippet } from "@/lib/consent";
 import { GA_MEASUREMENT_ID, SITE_URL } from "@/lib/site";
-import { PAGE_TRANSITION_SNIPPET, SPECULATION_REFRESH_SNIPPET, SPECULATION_RULES } from "@/lib/navigation";
+import { PAGE_TRANSITION_SNIPPET, PREFETCH_FALLBACK_SNIPPET, SPECULATION_REFRESH_SNIPPET, SPECULATION_RULES } from "@/lib/navigation";
 
 interface Props {
   lang: Locale;
@@ -99,6 +99,7 @@ const GTAG_SNIPPET = `
     {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data).replaceAll("\u00a0", " ").replaceAll("<", "\\u003c")} />)}
     <script is:inline set:html={GTAG_SNIPPET} />
     <script is:inline set:html={SPECULATION_REFRESH_SNIPPET} />
+    <script is:inline set:html={PREFETCH_FALLBACK_SNIPPET} />
     <slot name="end" />
     <script>
       import { setupLanguage } from "@/components/language-hint";
