@@ -622,6 +622,16 @@ html:has(.enq[open]) { overflow: hidden; }
   .enq-fields { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Page transitions: a short crossfade between pages instead of a hard wipe. Native cross-document view
+   transitions, the site stays multi-page (no client router). Browsers without support and anyone who prefers
+   reduced motion keep the instant navigation. The header is not named on purpose: the open mobile menu sits
+   inside it and would be morphed along with it. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: .2s; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn { transition: none; }

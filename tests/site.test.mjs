@@ -395,3 +395,17 @@ test("the founder is one Person node: /o-nas, /en/about and the organisation poi
   assert.equal(en.url, "https://www.sivak.ai/en/about");
   assert.equal(en.jobTitle, "Founder");
 });
+
+test("page transitions: native cross-document view transitions, only without reduced motion, no client router", () => {
+  const css = read("src/styles/site.css");
+  // Every page that loads the stylesheet opts in, so both sides of a navigation do
+  const block = css.match(/@media \(prefers-reduced-motion: no-preference\) \{([\s\S]*?)\n\}/)?.[1] ?? "";
+  assert.match(block, /@view-transition \{ navigation: auto; \}/);
+  // Only that one opt-in, never outside the reduced-motion guard
+  assert.equal(css.match(/@view-transition\b/g).length, 1);
+  // Multi-page on purpose: Astro's client router would re-run inline scripts, Turnstile and analytics differently
+  for (const file of ["src/components/site/Shell.astro", "src/pages/404.astro", "src/pages/ochrana-osobnich-udaju.astro", "src/pages/en/privacy.astro"]) {
+    assert.match(read(file), /import "@\/styles\/site\.css";/, file);
+    assert.doesNotMatch(read(file), /ClientRouter|ViewTransitions/, file);
+  }
+});
