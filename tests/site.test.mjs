@@ -1,10 +1,11 @@
-/* global Request, URL */
+/* global Request, URL, URLPattern */
 // Run with `npm test`. The 2026 redesign: the home page and the three service pages (src/site/{cs,en}.ts),
 // their twins, the redirects from the service pages of the earlier site, and the content rules.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import vm from "node:vm";
 import { build } from "esbuild";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -403,9 +404,245 @@ test("page transitions: native cross-document view transitions, only without red
   assert.match(block, /@view-transition \{ navigation: auto; \}/);
   // Only that one opt-in, never outside the reduced-motion guard
   assert.equal(css.match(/@view-transition\b/g).length, 1);
+  // About 250 ms, easing out, for the crossfade and every named group
+  assert.match(block, /::view-transition-group\(\*\),\s*::view-transition-old\(\*\),\s*::view-transition-new\(\*\) \{ animation-duration: \.25s; animation-timing-function: cubic-bezier\(\.25, 1, \.5, 1\); \}/);
+  // The header stays put; with the mobile menu open it is not named (the menu would morph into the next header)
+  assert.match(block, /\.top \{ view-transition-name: site-header; \}/);
+  assert.match(block, /\.top\.is-open \{ view-transition-name: none; \}/);
+  // Every view-transition-name in the stylesheet sits inside the guard
+  assert.equal(css.match(/view-transition-name/g).length, block.match(/view-transition-name/g).length);
   // Multi-page on purpose: Astro's client router would re-run inline scripts, Turnstile and analytics differently
   for (const file of ["src/components/site/Shell.astro", "src/pages/404.astro", "src/pages/ochrana-osobnich-udaju.astro", "src/pages/en/privacy.astro"]) {
     assert.match(read(file), /import "@\/styles\/site\.css";/, file);
     assert.doesNotMatch(read(file), /ClientRouter|ViewTransitions/, file);
+  }
+  assert.doesNotMatch(read("src/layouts/Document.astro"), /ClientRouter|ViewTransitions|astro:transitions/);
+});
+
+test("page transitions: the pillar heading is named from the service key, never the visible text", () => {
+  const home = read("src/components/site/Home.astro");
+  const service = read("src/components/site/ServicePage.astro");
+  const row = '<h3 class="index-name" data-vt-name={`pillar-${service.key}`}><a href={service.path}>{service.name}</a></h3>';
+  // The home page's three rows, and the service page's "other services" rows (the two pillars other than its own)
+  assert.equal(home.split(row).length - 1, 1);
+  assert.equal(service.split(row).length - 1, 1);
+  assert.match(service, /const others = t\.services\.filter\(\(service\) => service\.key !== page\.key\);/);
+  // The service page's title carries its own pillar's name
+  assert.ok(service.includes('<h1 class="display display-2" id="hero-title" data-vt-name={`pillar-${page.key}`}>{page.title}</h1>'));
+  // One name per pillar, the same in both languages, never "root"
+  for (const site of [cs, en]) {
+    const names = site.services.map((s) => `pillar-${s.key}`);
+    assert.deepEqual(names, ["pillar-ai", "pillar-software", "pillar-security"]);
+    assert.equal(new Set(names).size, names.length);
+  }
+  // The names are given only while a navigation runs; no element in the mobile menu or the dialog is named
+  for (const file of ["src/components/site/Header.astro", "src/components/site/EnquiryDialog.astro"]) {
+    assert.doesNotMatch(read(file), /view-transition|data-vt-name/, file);
+  }
+});
+
+// The navigation snippets are plain scripts: run them against a minimal stand-in for the page
+const BASE_URL = "https://www.sivak.ai/ai-reseni";
+const runSnippet = (code, globals) => {
+  const context = { URL, setTimeout: (fn) => fn(), ...globals };
+  context.window = context;
+  vm.runInNewContext(code, context);
+  return context;
+};
+const element = ({ name, href, top = 200, height = 40 } = {}) => ({
+  style: {},
+  getAttribute: (attr) => (attr === "data-vt-name" ? name : null),
+  querySelector: () => (href ? { href: new URL(href, BASE_URL).href } : null),
+  getBoundingClientRect: () => ({ top, bottom: top + height, height }),
+});
+function pageWithHeadings({ headings, overlay = false, from = "https://www.sivak.ai/" }) {
+  const handlers = {};
+  const header = { getBoundingClientRect: () => ({ top: 0, bottom: 72, height: 72 }) };
+  runSnippet(PAGE_TRANSITION_SNIPPET_CODE, {
+    location: new URL(BASE_URL),
+    innerHeight: 900,
+    navigation: { activation: { from: { url: from } } },
+    addEventListener: (type, fn) => (handlers[type] = fn),
+    document: {
+      querySelector: (selector) => (selector === ".top.is-open, .enq[open]" ? (overlay ? {} : null) : selector === ".top" ? header : null),
+      querySelectorAll: () => headings,
+    },
+  });
+  const transition = () => {
+    const t = { skipped: false, skipTransition: () => (t.skipped = true), finished: new Promise(() => {}) };
+    return t;
+  };
+  return { handlers, transition };
+}
+const { PAGE_TRANSITION_SNIPPET: PAGE_TRANSITION_SNIPPET_CODE } = await bundle("src/lib/navigation.ts");
+
+test("page transitions: names only on screen and for this navigation, none with the menu or the dialog open", () => {
+  // Arriving on /ai-reseni from the home page: its <h1> is named, the "other services" rows (links elsewhere) are not
+  {
+    const h1 = element({ name: "pillar-ai", top: 120 });
+    const row = element({ name: "pillar-software", href: "/vyvoj-softwaru", top: 300 });
+    const { handlers, transition } = pageWithHeadings({ headings: [h1, row] });
+    const t = transition();
+    handlers.pagereveal({ viewTransition: t });
+    assert.equal(t.skipped, false);
+    assert.equal(h1.style.viewTransitionName, "pillar-ai");
+    assert.equal(row.style.viewTransitionName, "");
+  }
+  // Leaving the home page for /ai-reseni: only the row linking there, and only while it is visible below the header
+  for (const [top, expected] of [[300, "pillar-ai"], [10, ""], [-200, ""], [1200, ""]]) {
+    const row = element({ name: "pillar-ai", href: "/ai-reseni", top });
+    const other = element({ name: "pillar-security", href: "/bezpecnost", top: 400 });
+    const { handlers, transition } = pageWithHeadings({ headings: [row, other] });
+    handlers.pageswap({ viewTransition: transition(), activation: { entry: { url: "https://www.sivak.ai/ai-reseni" } } });
+    assert.equal(row.style.viewTransitionName, expected, `row at ${top}px (header ends at 72px)`);
+    assert.equal(other.style.viewTransitionName, "");
+  }
+  // The mobile menu or the enquiry dialog open, on the page left (pageswap) or on a page restored from the
+  // back/forward cache (pagereveal): no transition and no names
+  for (const type of ["pageswap", "pagereveal"]) {
+    const h1 = element({ name: "pillar-ai", top: 120 });
+    const row = element({ name: "pillar-ai", href: "/ai-reseni", top: 300 });
+    const { handlers, transition } = pageWithHeadings({ headings: [h1, row], overlay: true, from: "https://www.sivak.ai/ai-reseni" });
+    const t = transition();
+    handlers[type]({ viewTransition: t, activation: { entry: { url: "https://www.sivak.ai/ai-reseni" } } });
+    assert.equal(t.skipped, true, type);
+    assert.equal(h1.style.viewTransitionName ?? "", "", type);
+    assert.equal(row.style.viewTransitionName ?? "", "", type);
+  }
+  // Every name is cleared before another is set, and after the transition
+  assert.match(PAGE_TRANSITION_SNIPPET_CODE, /function name\(other\) \{\s*clear\(\);/);
+  assert.match(PAGE_TRANSITION_SNIPPET_CODE, /e\.viewTransition\.finished\.finally\(clear\)/);
+  // A classic script in <head>: pagereveal fires before the first frame, before any module script runs
+  const doc = read("src/layouts/Document.astro");
+  const head = doc.slice(doc.indexOf("<head>"), doc.indexOf("</head>"));
+  assert.ok(head.includes("<script is:inline set:html={PAGE_TRANSITION_SNIPPET} />"));
+});
+
+// Links on the site and the ones it must never preload: [href, attributes]
+const PAGE_LINKS = [...cs.services, ...en.services].map((s) => [s.path]).concat([["/"], ["/en"], ["/o-nas"], ["/en/about"], ["/ochrana-osobnich-udaju"], ["/ai-reseni#mantinely"], ["/ai-pro-softwarove-firmy#startovni-nabidky"], ["https://www.sivak.ai/duvera"]]);
+const NOT_PAGE_LINKS = [["/api"], ["/api/"], ["/api/poptavka"], ["/matous-cep.vcf"], ["/mirek-sivak.vcf"], ["/og/cs.png"], ["/?lang=en"], ["/ai-reseni?utm_source=x"], ["#main"], ["mailto:mirek@sivak.ai"], ["tel:+420731504378"], ["https://www.linkedin.com/in/mireksivak/"], ["https://evil.example/ai-reseni"], ["/o-nas", "target"], ["/matous-cep.vcf", "download"], ["/en", "data-lang-switch"], ["/vysledky", "data-astro-prefetch=false"]];
+
+// URLPattern is global from Node 24 (.nvmrc)
+test("instant navigation: speculation rules prerender this site's pages on intent, nothing else", { skip: typeof URLPattern !== "function" && "needs URLPattern (Node 24)" }, async () => {
+  const { SPECULATION_RULES } = await bundle("src/lib/navigation.ts");
+  const doc = read("src/layouts/Document.astro");
+  const head = doc.slice(doc.indexOf("<head>"), doc.indexOf("</head>"));
+  assert.ok(head.includes('<script type="speculationrules" is:inline set:html={JSON.stringify(SPECULATION_RULES)} />'));
+  assert.equal(SPECULATION_RULES.prerender.length, 1);
+  assert.deepEqual(Object.keys(SPECULATION_RULES), ["prerender"]);
+  const [rule] = SPECULATION_RULES.prerender;
+  assert.equal(rule.eagerness, "moderate");
+  // The browser's test for each link, rebuilt from the rule: URL patterns against the page's base URL, and the
+  // excluded links' attributes
+  const [include, ...not] = rule.where.and;
+  const selector = not.find((c) => c.not.selector_matches).not.selector_matches;
+  for (const part of ["[href*='?']", "[href^='#']", "[target]", "[download]", "[data-lang-switch]", "[data-astro-prefetch='false']"]) assert.ok(selector.includes(part), part);
+  const patterns = not.filter((c) => c.not.href_matches).map((c) => new URLPattern(c.not.href_matches, BASE_URL));
+  const matches = (href, attrs = "") => {
+    const url = new URL(href, BASE_URL).href;
+    const excludedByAttribute = selector.split(",").map((s) => s.trim()).some((s) => {
+      if (s === "[href*='?']") return href.includes("?");
+      if (s === "[href^='#']") return href.startsWith("#");
+      return attrs.replace("=false", "='false'").includes(s.slice(1, -1));
+    });
+    return new URLPattern(include.href_matches, BASE_URL).test(url) && !patterns.some((p) => p.test(url)) && !excludedByAttribute;
+  };
+  for (const [href, attrs] of PAGE_LINKS) assert.ok(matches(href, attrs), href);
+  for (const [href, attrs] of NOT_PAGE_LINKS) assert.ok(!matches(href, attrs), `${href} ${attrs ?? ""}`);
+  // Only paths under /api, not pages that merely start with the letters
+  assert.ok(new URLPattern("/api{/*}?", BASE_URL).test("https://www.sivak.ai/api") && !new URLPattern("/api{/*}?", BASE_URL).test("https://www.sivak.ai/apis"));
+});
+
+test("instant navigation: a cookie choice or a closed language hint replaces the rules with a fresh script", async () => {
+  const { SPECULATION_REFRESH_SNIPPET } = await bundle("src/lib/navigation.ts");
+  assert.ok(read("src/layouts/Document.astro").includes("<script is:inline set:html={SPECULATION_REFRESH_SNIPPET} />"));
+  for (const [clicked, refreshed] of [['[data-cc="accept"]', true], ['[data-cc="reject"]', true], ['[data-cc="save"]', true], ["[data-hint-close]", true], ['[data-cc="settings"]', false]]) {
+    const head = { children: [], insertBefore(node, ref) { this.children.splice(ref ? this.children.indexOf(ref) : this.children.length, 0, node); node.parentNode = this; } };
+    const json = '{"prerender":[]}';
+    const original = { type: "speculationrules", textContent: json, remove() { head.children.splice(head.children.indexOf(this), 1); this.parentNode = null; } };
+    const after = { tag: "next" };
+    head.children.push(original, after);
+    original.parentNode = head;
+    original.nextSibling = after;
+    after.parentNode = head;
+    let onClick;
+    runSnippet(SPECULATION_REFRESH_SNIPPET, {
+      document: {
+        addEventListener: (type, fn) => (onClick = fn),
+        querySelectorAll: () => head.children.filter((c) => c.type === "speculationrules"),
+        createElement: () => ({}),
+      },
+    });
+    onClick({ target: { closest: (selector) => (selector.split(", ").includes(clicked) ? {} : null) } });
+    const rules = head.children.filter((c) => c.type === "speculationrules");
+    assert.equal(rules.length, 1, clicked);
+    // A new element (the browser ignores a rules script it has already processed), with the same rules, in the same place
+    assert.equal(rules[0] !== original, refreshed, clicked);
+    assert.equal(rules[0].textContent, json);
+    assert.equal(head.children.indexOf(rules[0]), 0);
+  }
+});
+
+test("instant navigation: Astro's hover prefetch only without speculation rules, only for the same links", () => {
+  const config = read("astro.config.mjs");
+  assert.match(config, /prefetch: \{ prefetchAll: false, defaultStrategy: "hover" \},/);
+  assert.doesNotMatch(config, /prefetch: false|prefetchAll: true|clientPrerender/);
+  const doc = read("src/layouts/Document.astro");
+  // A classic script at the end of <body>, before Astro's prefetch module reads the links
+  assert.ok(doc.slice(doc.indexOf("<body>")).includes("<script is:inline set:html={PREFETCH_FALLBACK_SNIPPET} />"));
+  const anchor = ([href, attrs]) => {
+    const map = new Map([["href", href]]);
+    if (attrs) map.set(attrs.split("=")[0], attrs.split("=")[1] ?? "");
+    return { map, getAttribute: (n) => map.get(n) ?? null, hasAttribute: (n) => map.has(n), setAttribute: (n, v) => map.set(n, v) };
+  };
+  return bundle("src/lib/navigation.ts").then(({ PREFETCH_FALLBACK_SNIPPET }) => {
+    for (const supports of [false, true]) {
+      const pages = PAGE_LINKS.map(anchor);
+      const others = NOT_PAGE_LINKS.map(anchor);
+      runSnippet(PREFETCH_FALLBACK_SNIPPET, {
+        location: new URL(BASE_URL),
+        HTMLScriptElement: { supports: (type) => supports && type === "speculationrules" },
+        document: { querySelectorAll: () => [...pages, ...others] },
+      });
+      // Safari / Firefox: every page link is marked for the default (hover) strategy; Chromium: nothing is
+      for (const a of pages) assert.equal(a.map.get("data-astro-prefetch"), supports ? undefined : "", `${a.map.get("href")} (supports: ${supports})`);
+      for (const a of others) assert.notEqual(a.map.get("data-astro-prefetch"), "", `${a.map.get("href")} (supports: ${supports})`);
+    }
+  });
+});
+
+test("analytics, consent and the enquiry dialog are untouched by the navigation work", () => {
+  const doc = read("src/layouts/Document.astro");
+  // gtag.js is prerender-aware (it holds the page_view until activation): the delayed loader stays as it was
+  assert.ok(doc.includes(`const GTAG_SNIPPET = \`
+      gtag('js', new Date());
+      gtag('config', '\${GA_MEASUREMENT_ID}');
+      (function () {
+        function load() {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=\${GA_MEASUREMENT_ID}';
+          document.head.appendChild(s);
+        }
+        function idle() { 'requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 3000 }) : setTimeout(load, 1500); }
+        document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true });
+      })();
+    \`;`));
+  assert.doesNotMatch(doc, /prerendering/);
+});
+
+const dist = `${root}dist/client`;
+test("built pages: one speculationrules script each, every view-transition-name unique within its page", { skip: !existsSync(dist) && "run `npm run build` first" }, async () => {
+  const { viewTransitionNames, duplicateNames } = await import(`${root}scripts/view-transitions.mjs`);
+  // The check itself catches a duplicate, from any of its sources
+  assert.deepEqual(duplicateNames('<style>.top{view-transition-name:site-header}</style><header class="top"></header><div style="view-transition-name: site-header"></div>'), ["site-header"]);
+  assert.deepEqual(duplicateNames('<h3 data-vt-name="pillar-ai"></h3><h1 data-vt-name="pillar-ai"></h1>'), ["pillar-ai"]);
+  assert.throws(() => viewTransitionNames("<style>main > h1{view-transition-name:x}</style>"), /unsupported selector/);
+  const files = readdirSync(dist, { recursive: true }).filter((file) => file.endsWith(".html"));
+  assert.ok(files.length >= 20, `${files.length} pages`);
+  for (const file of files) {
+    const html = readFileSync(`${dist}/${file}`, "utf8");
+    assert.equal(html.match(/<script type="speculationrules">/g)?.length, 1, file);
+    assert.deepEqual(duplicateNames(html), [], file);
   }
 });
