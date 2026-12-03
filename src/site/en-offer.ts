@@ -191,13 +191,13 @@ export const Q = {
   },
   noReturn: {
     q: "What if the payback doesn't add up?",
-    a: "We tell you and we don't build. No payback, no build: it is better to learn that from a one-page estimate than after six months of work.",
+    a: "We tell you and we don't start. It is better to learn that from a one-page estimate than after six months of work.",
   },
 } satisfies Record<string, Question>;
 
 /** The shared process for all three areas: the home page and /en/how-we-work. */
 export const PROCESS: Step[] = [
-  { title: "First call", text: "We go through what you are dealing with and what costs you the most time, money or risk. We tell you straight away whether and how we can help." },
+  { title: "First call", text: "In a 30-minute introductory call we go through what you are dealing with and what costs you the most time, money or risk. We tell you straight away whether and how we can help." },
   { title: "Scope and deliverables", text: "We agree in writing what the work includes, how we will both know it is done and when you decide on the next step." },
   { title: "Delivery", text: "For AI and software, in milestones you see as we go. For cybersecurity, a test within the agreed scope. Before anything goes live, we test it and review its security." },
   { title: "Handover and operation", text: "We hand over the deliverables and the agreed documentation. If we agree, we keep running and developing the system, or retest after the fixes." },

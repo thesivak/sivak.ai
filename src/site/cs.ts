@@ -111,11 +111,11 @@ export const cs: Site = {
     metadata: {
       title: "AI, software na míru a kyberbezpečnost | sivak.ai",
       description:
-        "AI agenti a automatizace, vývoj softwaru na míru a kyberbezpečnost pod jednou střechou. Začněte tou oblastí, která vaši firmu dnes nejvíc brzdí.",
+        "AI agenti, software na míru a kyberbezpečnost od jedné firmy. Začněte tím, co vaši firmu dnes nejvíc brzdí, další oblasti přidejte, až budou dávat smysl.",
     },
     hero: {
       title: ["AI, software a kyberbezpečnost.", "Pod jednou střechou."],
-      lead: "Stavíme AI agenty na opakující se práci, software na míru podle toho, jak vaše firma opravdu funguje, a bezpečnostní prověrky, které hledají slabá místa v systémech i agentech před nasazením. Řeknete nám, co potřebujete. Navrhneme další krok.",
+      lead: "Stavíme AI agenty pro opakující se práci a software podle toho, jak vaše firma skutečně funguje. Systémy i agenty prověřujeme dřív, než se dostanou k ostrým datům. Řekněte nám, co potřebujete, a navrhneme další krok.",
       cta: CTA_ENQUIRY,
       secondary: { href: "#co-delame", label: "Vyberte oblast" },
       diagram: { agent: "AI agent", software: "Software na míru", security: "Kyberbezpečnost", mark: "sivak.ai" },
@@ -123,14 +123,14 @@ export const cs: Site = {
     paths: {
       id: "co-delame",
       title: "S čím přicházíte",
-      lead: "Tři oblasti jedné firmy, které do sebe zapadají. Začít můžete u kterékoli z nich.",
+      lead: "Začněte tím, co vás tíží nejvíc: AI, softwarem, nebo bezpečností. Další oblast můžete přidat později.",
       items: {
         ai: {
           text: "Lidé přepisují objednávky, párují faktury nebo dohledávají podklady v několika systémech? Tu práci převezme AI agent nebo automatizace. Rozhoduje dál váš člověk.",
           points: ["AI agenti v týmu", "Automatizace mezi systémy", "AI nad firemními daty"],
         },
         software: {
-          text: "Krabicový systém vás nutí pracovat po svém, nebo práce končí v tabulkách? Navrhneme a vyvineme CRM, interní systém, e-shop nebo portál podle toho, jak vaši lidé skutečně pracují.",
+          text: "Hotový systém vám nesedí a práce končí v tabulkách? Navrhneme a vyvineme CRM, interní systém, e-shop nebo portál podle toho, jak vaši lidé skutečně pracují.",
           points: ["CRM a interní systémy", "E-shopy a portály", "Napojení na ERP a převzetí softwaru"],
         },
         security: {
@@ -142,7 +142,7 @@ export const cs: Site = {
     why: {
       id: "proc-sivak-ai",
       title: "Proč jedna firma na všechny tři",
-      lead: "Software i AI agenti mají přístup k vašim datům. Proto u nás vývoj a kyberbezpečnost nejsou dvě oddělené zakázky.",
+      lead: "Software i AI agenti pracují s vašimi daty, proto bezpečnost řešíme už při vývoji, ne až po něm.",
       items: [
         {
           title: "Co postavíme, sami prověříme",
@@ -150,18 +150,18 @@ export const cs: Site = {
         },
         {
           title: "Jeden partner od zadání po provoz",
-          text: "Návrh, vývoj, bezpečnostní prověrku i provoz můžete mít od jedné firmy. Nemusíte mezi sebou koordinovat několik dodavatelů.",
+          text: "Návrh, vývoj, bezpečnostní prověrku i provoz zajistíme my. Nemusíte koordinovat několik dodavatelů.",
         },
         {
           title: "Začnete tím, co vás pálí",
-          text: "Každá oblast funguje samostatně. Spolupráce může začít jedním problémem v kterékoli z nich; další oblast přidáte, až když to dává smysl.",
+          text: "Každou oblast můžete objednat zvlášť. Začněte jedním problémem a další oblast přidejte, až bude dávat smysl.",
         },
       ],
     },
     process: {
       id: "postup",
       title: "Jak spolupráce probíhá",
-      lead: "Stejný rámec pro AI, vývoj i kyberbezpečnost. Na konci každého kroku rozhodujete vy, jestli pokračovat.",
+      lead: "Postup je u AI, softwaru i bezpečnosti stejný. Po každém kroku rozhodujete vy, jestli pokračovat.",
       steps: PROCESS,
       link: { href: "/jak-pracujeme", label: "Jak pracujeme v jednotlivých oblastech" },
     },
@@ -231,7 +231,7 @@ export const cs: Site = {
         items: [
           {
             title: "AI agenti v týmu",
-            text: "Digitální kolegové na konkrétní práci. Vyřizují požadavky, kontrolují dokumenty a testují software.",
+            text: "Agenti na konkrétní práci: vyřizují požadavky, kontrolují dokumenty a testují software.",
             points: ["Zákaznická podpora", "Kontrola dokumentů", "Testování aplikací"],
           },
           {
@@ -257,7 +257,7 @@ export const cs: Site = {
           kind: "index",
           id: "sluzby",
           title: "Čtyři nabídky, kterými začínáme",
-          lead: "Každá míří na rutinu, která se opakuje každý den a dá se změřit. Každá má jasný výstup.",
+          lead: "Každá míří na rutinu, která se opakuje denně a dá se změřit, a každá má jasný výstup.",
           items: HOME_STARTERS,
           link: HOW_WE_WORK,
         },
@@ -265,7 +265,7 @@ export const cs: Site = {
           kind: "index",
           id: "pro-koho",
           title: "AI podle oboru",
-          lead: "Obor nerozhoduje; rozhoduje, kolik času vašim lidem bere rutina. Pro tři obory máme podrobnější popis, co agenti dělají a čím začít.",
+          lead: "Nezáleží na oboru, ale na tom, kolik času vašim lidem rutina bere. Pro tři obory jsme popsali, co agenti dělají a čím začít.",
           items: Object.values(INDUSTRIES),
         },
         { ...CONTROL, id: "mantinely" },
@@ -274,7 +274,7 @@ export const cs: Site = {
           kind: "work",
           id: "z-praxe",
           title: "Ilustrační scénář: tým AI agentů v softwarové firmě",
-          lead: "Jaké úlohy mohou agenti v softwarové firmě převzít vedle lidí z podpory, testování a vývoje a jak jsou nastavení. Jde o ilustrační scénář, ne o popis konkrétní zakázky.",
+          lead: "Které úkoly mohou agenti v softwarové firmě převzít vedle podpory, testerů a vývojářů a jak jsou nastavení. Je to ilustrační scénář, ne popis konkrétní zakázky.",
           columns: CASE.columns,
           rows: CASE.agents,
           facts: CASE.facts,
@@ -321,7 +321,7 @@ export const cs: Site = {
         title: "Poznáváte to?",
         lead: "Typické situace, se kterými za námi firmy chodí. Nejsou to citace konkrétních klientů.",
         items: [
-          "„Krabicový systém nás nutí pracovat po svém a půlka firmy jede v Excelu vedle něj.“",
+          "„Hotový systém nám nesedí a půlka firmy jede vedle něj v Excelu.“",
           "„Systémy spolu nemluví a data přenášíme ručně z okna do okna.“",
           "„Starý systém zná jediný člověk nebo dodavatel, který už nereaguje.“",
           "„Zákazník musí volat obchodníkovi, aby zjistil, v jakém stavu je jeho zakázka.“",
@@ -333,7 +333,7 @@ export const cs: Site = {
         items: [
           {
             title: "Interní systémy",
-            text: "Nástroje postavené pro váš proces tam, kde krabicový software nestačí nebo vás nutí pracovat po svém.",
+            text: "Nástroje pro váš proces tam, kde hotový software nestačí a musíte se mu přizpůsobovat.",
             points: ["Plánování a evidence", "Schvalování", "Přehledy pro vedení"],
           },
           {
@@ -370,9 +370,9 @@ export const cs: Site = {
           title: "Jak dodáváme",
           items: [
             { title: "Po milnících", text: "Fungující software vidíte brzy a často, ne až při jedné velké dodávce na konci." },
-            { title: "Test před každým nasazením", text: "Naši vlastní AI agenti vyzkouší každou verzi ve skutečném prohlížeči jako tester a uloží video jako doklad." },
+            { title: "Test před každým nasazením", text: "Naši AI agenti vyzkouší každou verzi ve skutečném prohlížeči jako tester a video uloží jako doklad." },
             { title: "Kontrola kódu", text: "Každá změna v kódu projde kontrolou, než se dostane do provozu. Schvaluje a nasazuje ji člověk." },
-            { title: "Bezpečnostní prověrka", text: "Než systém spustíme, prověříme ho stejně, jako prověřujeme systémy u samostatných bezpečnostních zakázek." },
+            { title: "Bezpečnostní prověrka", text: "Než systém spustíme, prověříme ho stejně důkladně jako u samostatných bezpečnostních zakázek." },
           ],
         },
         {
@@ -435,7 +435,7 @@ export const cs: Site = {
       ],
       contact: {
         title: "Řekněte nám, co vaše systémy dnes neumějí",
-        lead: "Na první schůzce projdeme váš proces a systémy a navrhneme, co by měl ukázat prototyp.",
+        lead: "V 30minutovém úvodním hovoru projdeme váš proces a systémy a navrhneme, co by měl ukázat prototyp.",
       },
     },
     {
@@ -516,8 +516,8 @@ export const cs: Site = {
           id: "incident",
           title: "Jeden vážný incident může firmu položit",
           text: [
-            "Útok dnes neznamená jen ztracená data. Znamená stojící provoz, nevyřízené objednávky a telefonáty zákazníkům, jejichž dokumentace unikla.",
-            "Na takový týden nemá rezervy každá firma a ne každá má vlastní bezpečnostní oddělení. Proto se vyplatí znát svá slabá místa dřív, než je najde někdo jiný.",
+            "Útok neznamená jen ztracená data. Znamená stojící provoz, nevyřízené objednávky a omluvné telefonáty zákazníkům, kterým unikla dokumentace.",
+            "Na takový týden nemá každá firma rezervy ani vlastní bezpečnostní oddělení. Proto se vyplatí znát svá slabá místa dřív, než je najde někdo jiný.",
           ],
         },
         {
@@ -557,14 +557,14 @@ export const cs: Site = {
           id: "regulace",
           title: "Evropská regulace",
           text: [
-            "NIS2 a AI Act jsou součástí evropské regulace. Pomůžeme s podklady pro řízení rizik AI a transparentnost podle vaší situace. Neposkytujeme právní poradenství; posouzení konkrétních povinností patří advokátovi.",
+            "Pomůžeme s podklady k NIS2 a AI Actu: s řízením rizik AI a s transparentností podle vaší situace. Právní poradenství neposkytujeme, konkrétní povinnosti posoudí advokát.",
           ],
         },
       ],
       steps: {
         title: "Jak prověrka probíhá",
         items: [
-          { title: "Úvodní rozhovor", text: "Co provozujete, jak používáte AI a co by firmu bolelo nejvíc, kdyby to uniklo nebo přestalo fungovat." },
+          { title: "Úvodní rozhovor", text: "V 30minutovém úvodním hovoru zjistíme, co provozujete, jak používáte AI a co by firmu bolelo nejvíc, kdyby to uniklo nebo přestalo fungovat." },
           { title: "Rozsah a souhlas", text: "Dohodneme cíle, hranice a písemný souhlas vedení." },
           { title: "Test", text: "Testujeme v dohodnutém rozsahu a časových oknech. Kroky, které by mohly ovlivnit provoz, děláme jen po výslovné domluvě." },
           { title: "Zpráva a oprava", text: "Nálezy podle dopadu na firmu, prezentace pro vedení a po dohodě pomoc s opravami a opakovaný test." },

@@ -17,7 +17,7 @@ export const pagesEn = {
     title: "A process you know in advance",
     lead: "Depending on the brief, we take one of three paths: AI agents, custom software or a security review. For each, you know what the deliverable is, and at the end of each step you decide whether to go on.",
     sheet: {
-      caption: "Example of a one-page payback estimate — the path for AI agents",
+      caption: "Example of a one-page payback estimate for AI agents",
       title: "Process: order intake from email",
       rows: [
         ["Today", "Manual retyping from email and PDF into the ERP"],
@@ -34,7 +34,7 @@ export const pagesEn = {
         kind: "steps",
         id: "shared-process",
         title: "One process for all three areas",
-        lead: "The same framework for AI, custom software and cybersecurity. At the end of each step, you decide whether to go on.",
+        lead: "The process is the same for AI, software and security. After each step, you decide whether to continue.",
         items: PROCESS,
       },
       {
@@ -73,7 +73,7 @@ export const pagesEn = {
           {
             title: "0 · Payback estimate",
             text: "In a 30-minute introductory call we go through the process that costs you the most work. Then you get a one-page estimate. You decide whether you want the diagnostics.",
-            points: ["A short introductory call", "One-page payback estimate", "No commitment"],
+            points: ["A 30-minute introductory call", "One-page payback estimate", "No commitment"],
           },
           {
             title: "1 · AI diagnostics",
@@ -100,7 +100,7 @@ export const pagesEn = {
           { title: "No payback, no build", text: "We calculate the payback before we start. If it doesn't add up, we tell you and we don't build." },
           { title: "Scope up front", text: "Each phase has an agreed scope and deliverable. You know what you get before you decide." },
           { title: "The agent prepares, a person decides", text: "Your person approves the important steps. Every action of the agent is recorded." },
-          { title: "We build and attack", text: "We test the security of what we build before we let it near your data." },
+          { title: "What we build, we test ourselves", text: "We test the security of what we build before we let it near your data." },
         ],
       },
       { ...NOT_DOING, id: NOT_DOING_ID },
@@ -147,7 +147,7 @@ export const pagesEn = {
         "How we handle client data, access and documents: minimal permissions, no passwords for agents, cloud or on-premises, tests only with written consent.",
     },
     title: "How we protect your data and access",
-    lead: "We work with your systems and data. During security reviews, we also handle information about weaknesses in your systems. This is how we handle all of it: answers for your IT team and management before you trust us with anything.",
+    lead: "We work with your systems and data, and during security reviews we also learn where your systems are weak. Here is how we handle all of it, so your IT team and management have answers before they trust us with anything.",
     sheet: {
       caption: "Example of an access overview for your IT team",
       title: "Agent: customer questions",
@@ -272,7 +272,7 @@ export const pagesEn = {
     ],
     contact: {
       title: "Find out what result you could get",
-      lead: "In a short introductory call we go through your process and send you a one-page payback estimate.",
+      lead: "In a 30-minute introductory call we go through your process and send you a one-page payback estimate.",
       cta: [CTA_ESTIMATE, CTA_DIAGNOSTICS],
     },
   },
@@ -286,7 +286,7 @@ export const pagesEn = {
         "Who is behind sivak.ai and what we hold to: AI agents, custom software and cybersecurity under one roof. Written by Mirek Sivák.",
     },
     title: "Companies don't need another system. They need less work.",
-    lead: "Why sivak.ai does what it does, and what we hold to. Written by Mirek Sivák.",
+    lead: "Why we do what we do, and what we hold ourselves to. Written by Mirek Sivák.",
     cta: [CTA_ENQUIRY],
     sections: [
       {
@@ -321,7 +321,7 @@ export const pagesEn = {
         title: "What we build, we attack ourselves",
         text: [
           "An agent has access to your systems and your data. Whoever deploys it without security testing opens a new door into the company.",
-          "That is why every agent goes through a security review before it is deployed: we try to misuse it the way an attacker would. We look for weak points before deployment, not after an incident.",
+          "That is why every agent gets a security review before deployment: we try to misuse it the way an attacker would. We look for weak points up front, not after an incident.",
         ],
         link: { href: "/en/security", label: "Security" },
       },
@@ -342,9 +342,9 @@ export const pagesEn = {
         label: "Founder",
         title: "Who is behind it",
         text: [
-          "I'm Mirek Sivák, and I founded sivak.ai to bring experience from international software projects to Czech businesses. I have been building software for more than twenty years and have worked on projects such as the Phrase localization platform and the Manboxeo e-shop.",
+          "I'm Mirek Sivák, and I founded sivak.ai to bring the experience of international software projects to Czech companies. I have been building software for more than twenty years, including work on the Phrase localization platform and the Manboxeo e-shop.",
           "As a Senior AI Engineer, I also worked on building the Zapfloor platform, which ranks among the leading office management software. I have been working with AI and language models for the past five years, since before ChatGPT, and in recent years I have designed and run agentic AI systems for multinational companies, for example for technical support and automated testing.",
-          "I lead every project personally, from the first analysis to operations. We build AI agents, custom software and security to fit together and be secure from the start.",
+          "I lead every project personally, from the first analysis to operations. We design AI, software and security together, so the result is secure from the start.",
         ],
         photo: {
           src: "/about/mirek-sivak.webp",

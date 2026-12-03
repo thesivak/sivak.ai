@@ -111,11 +111,11 @@ export const en: Site = {
     metadata: {
       title: "AI, custom software and cybersecurity | sivak.ai",
       description:
-        "AI agents and automation, custom software development and cybersecurity under one roof. Start with whatever holds your company back the most.",
+        "AI agents, custom software and cybersecurity from one company. Start with whatever holds your business back most and add the other areas when they make sense.",
     },
     hero: {
       title: ["AI, software and cybersecurity.", "Under one roof."],
-      lead: "We build AI agents for repetitive work, custom software around how your company really works, and security reviews that look for weak points in systems and agents before they go live. Tell us what you need, and we will suggest the next step.",
+      lead: "We build AI agents for repetitive work and software around how your company really works. We test systems and agents before they touch live data. Tell us what you need and we will suggest the next step.",
       cta: CTA_ENQUIRY,
       secondary: { href: "#what-we-do", label: "Choose an area" },
       diagram: { agent: "AI agent", software: "Custom software", security: "Cybersecurity", mark: "sivak.ai" },
@@ -123,7 +123,7 @@ export const en: Site = {
     paths: {
       id: "what-we-do",
       title: "What brings you here",
-      lead: "Three areas of one company that fit together. You can start with any of them.",
+      lead: "Start with whatever weighs on you most: AI, software or security. You can add another area later.",
       items: {
         ai: {
           text: "Are people retyping orders, matching invoices or hunting for information across several systems? An AI agent or an automation takes that work over. Your person still makes the call.",
@@ -142,7 +142,7 @@ export const en: Site = {
     why: {
       id: "why-sivak-ai",
       title: "Why one company for all three",
-      lead: "Software and AI agents both get access to your data. That is why development and cybersecurity are not two separate jobs for us.",
+      lead: "Software and AI agents both work with your data, so we build security in from the start, not after launch.",
       items: [
         {
           title: "We test what we build",
@@ -150,18 +150,18 @@ export const en: Site = {
         },
         {
           title: "One partner from brief to operation",
-          text: "Design, development, security review and operation can all come from one company. You don't have to coordinate several suppliers.",
+          text: "We handle design, development, security review and operation. You don't have to coordinate several suppliers.",
         },
         {
           title: "Start with what hurts",
-          text: "Each area stands on its own. You can start with one problem in any of them and add another area only when it makes sense.",
+          text: "Each area stands on its own. Start with one problem and add another area only when it makes sense.",
         },
       ],
     },
     process: {
       id: "process",
       title: "How we work with you",
-      lead: "The same framework for AI, software and cybersecurity. At the end of each step, you decide whether to go on.",
+      lead: "The process is the same for AI, software and security. After each step, you decide whether to continue.",
       steps: PROCESS,
       link: { href: HOW_WE_WORK_PATH, label: "How we work in each area" },
     },
@@ -231,7 +231,7 @@ export const en: Site = {
         items: [
           {
             title: "AI agents on your team",
-            text: "Digital colleagues for specific jobs. They handle requests, check documents and test software.",
+            text: "Agents for specific jobs: they handle requests, check documents and test software.",
             points: ["Customer support", "Document checks", "Application testing"],
           },
           {
@@ -257,7 +257,7 @@ export const en: Site = {
           kind: "index",
           id: "services",
           title: "Four offers we start with",
-          lead: "Each one targets routine that repeats every day and can be measured. Each has a clear deliverable.",
+          lead: "Each targets routine that repeats daily and can be measured, and each has a clear deliverable.",
           items: HOME_STARTERS,
           link: HOW_WE_WORK,
         },
@@ -265,7 +265,7 @@ export const en: Site = {
           kind: "index",
           id: "who-we-work-for",
           title: "AI by industry",
-          lead: "The industry doesn't decide; how much time routine takes from your people does. These are three industries where agents take over typical routine work.",
+          lead: "It doesn't matter what industry you are in. What matters is how much time routine takes from your people. Here are three where agents take over typical routine work.",
           items: INDUSTRIES,
         },
         { ...CONTROL, id: "guardrails" },
@@ -369,9 +369,9 @@ export const en: Site = {
           title: "How we deliver",
           items: [
             { title: "In milestones", text: "You see working software early and often, not one large delivery at the end." },
-            { title: "Tested before each launch", text: "Our own AI agents try each release in a real browser, the way a tester would, and save video as evidence." },
+            { title: "Tested before each launch", text: "Our AI agents try each release in a real browser, the way a tester would, and save video as evidence." },
             { title: "Code review", text: "Every code change is reviewed before it reaches production. A person approves and deploys it." },
-            { title: "Security review", text: "Before the system goes live, we test it the same way we test systems on standalone security projects." },
+            { title: "Security review", text: "Before the system goes live, we test it as thoroughly as on a standalone security project." },
           ],
         },
         {
@@ -434,7 +434,7 @@ export const en: Site = {
       ],
       contact: {
         title: "Tell us what your systems cannot do today",
-        lead: "In the first meeting, we go through your process and systems and propose what the prototype should show.",
+        lead: "In a 30-minute introductory call, we go through your process and systems and propose what the prototype should show.",
       },
     },
     {
@@ -484,7 +484,7 @@ export const en: Site = {
           },
           {
             title: "Penetration tests",
-            text: "We look for weaknesses that lead to your data or can stop your operations, and show how far they reach — regardless of who built the system.",
+            text: "We look for weaknesses that lead to your data or can stop your operations, and show how far they reach, whoever built the system.",
             points: ["Web and mobile applications", "APIs", "Networks and cloud"],
           },
           {
@@ -515,8 +515,8 @@ export const en: Site = {
           id: "incident",
           title: "One serious incident can bring a company down",
           text: [
-            "An attack today is not only lost data. It is operations at a standstill, orders left unprocessed and phone calls to customers whose documents leaked.",
-            "Not every company has reserves for a week like that, or a security department of its own. That is why it pays to know your weak points before someone else finds them.",
+            "An attack doesn't just mean lost data. It means operations at a standstill, orders left unprocessed and apologetic calls to customers whose documents leaked.",
+            "Not every company has the reserves for a week like that, or a security team of its own. That is why it pays to know your weak points before someone else finds them.",
           ],
         },
         {
@@ -556,14 +556,14 @@ export const en: Site = {
           id: "regulation",
           title: "European regulation",
           text: [
-            "NIS2 and the AI Act are part of European regulation. We help prepare AI risk management and transparency documentation for your situation. We do not provide legal advice; a lawyer should assess your specific obligations.",
+            "We help prepare documentation for NIS2 and the AI Act: AI risk management and transparency, for your situation. We don't give legal advice; a lawyer should assess your specific obligations.",
           ],
         },
       ],
       steps: {
         title: "How a review runs",
         items: [
-          { title: "Initial conversation", text: "What you run, how you use AI and what would hurt the company most if it leaked or stopped working." },
+          { title: "Initial conversation", text: "In a 30-minute introductory call we learn what you run, how you use AI and what would hurt the company most if it leaked or stopped working." },
           { title: "Scope and consent", text: "We agree on goals, boundaries and written consent from management." },
           { title: "Test", text: "We test within the agreed scope and time windows. Steps that could affect operations happen only by explicit agreement." },
           { title: "Report and repair", text: "Findings by impact on the company, a presentation for management and, where agreed, help with the fixes and a retest." },
