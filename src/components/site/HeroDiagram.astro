@@ -1,8 +1,8 @@
 ---
 // Beside the hero text: "Průchod, drawn on paper". The three pillars as equal line glyphs (an AI agent, custom
 // software as code brackets, cybersecurity as a shield), each with its name, and three equal hairlines leading
-// into one doorway: the Průchod mark drawn as an ink outline with only its door leaf filled in the accent, and a
-// thin accent threshold under it. Inline SVG and CSS only, no script.
+// into one doorway: the Průchod mark drawn as an ink outline with only its door leaf filled in ink, and a
+// thin ink threshold under it. Inline SVG and CSS only, no script.
 // Decorative: aria-hidden, nothing focusable, no links. The hero text says it all.
 // It sits in the page's flow with a fixed aspect ratio (no layout shift), and the heading stays the page's
 // largest element. Nothing moves or slides: only strokes draw and opacity changes, all at once per step, about
@@ -132,8 +132,8 @@ const LANES = [
   .hd-line { fill: none; stroke: var(--ink); stroke-width: 1; stroke-opacity: .4; stroke-linecap: round; }
   /* 1.5 units once the mark is scaled down to .6 */
   .hd-door { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
-  .hd-leaf { fill: var(--signal); }
-  .hd-sill { fill: var(--signal); }
+  .hd-leaf { fill: var(--ink); }
+  .hd-sill { fill: var(--ink); }
   .hd-label { font-family: var(--font); font-size: 17px; font-weight: 560; font-stretch: 88%; fill: var(--ink-2); }
   .hd-label-s { text-anchor: middle; }
 
