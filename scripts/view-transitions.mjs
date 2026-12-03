@@ -1,8 +1,6 @@
 // Every view-transition-name a built page can use, for the uniqueness check (scripts/verify-seo.mjs,
 // tests/site.test.mjs): two elements with one name in a document make the browser skip the transition.
-// Three sources: the inlined CSS (a rule's selector counted against the markup), style="…" attributes and
-// data-vt-name (the pillar headings, named for one navigation at a time by src/lib/navigation.ts; counted
-// as if all were named at once, which is stricter than any real navigation).
+// Two sources: the inlined CSS (a rule's selector counted against the markup) and style="…" attributes.
 // The CSS side understands class selectors only (".top", ".a.b"); any other selector with a name fails loudly.
 
 const NAME_VALUE = /view-transition-name\s*:\s*([^;}\s!]+)/g;
@@ -31,7 +29,6 @@ export function viewTransitionNames(html) {
   for (const [, style] of markup.matchAll(/\sstyle="([^"]*)"/g)) {
     for (const [, value] of style.matchAll(NAME_VALUE)) if (value !== "none") found.push({ name: value, source: "style attribute" });
   }
-  for (const [, value] of markup.matchAll(/\sdata-vt-name="([^"]*)"/g)) found.push({ name: value, source: "data-vt-name" });
   return found;
 }
 

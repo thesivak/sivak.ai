@@ -627,9 +627,9 @@ html:has(.enq[open]) { overflow: hidden; }
    reduced motion keep the instant navigation.
    The header is named, so it stays put while the page under it crossfades; the open mobile menu sits inside
    it, so an open header is not (and src/lib/navigation.ts skips the transition then). The footer is not
-   named: it is at a different height on every page and would slide in from off screen. A pillar's heading
-   gets its name (pillar-ai, pillar-software, pillar-security) from src/lib/navigation.ts for one navigation
-   at a time, so the clicked row grows into the service page's title. */
+   named: it is at a different height on every page and would slide in from off screen. Nothing else is
+   named either: a named heading would move from its old place into the new page's title, and the hero text
+   must not slide. Everything but the header is a plain crossfade. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   ::view-transition-group(*),

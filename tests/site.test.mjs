@@ -419,25 +419,22 @@ test("page transitions: native cross-document view transitions, only without red
   assert.doesNotMatch(read("src/layouts/Document.astro"), /ClientRouter|ViewTransitions|astro:transitions/);
 });
 
-test("page transitions: the pillar heading is named from the service key, never the visible text", () => {
-  const home = read("src/components/site/Home.astro");
-  const service = read("src/components/site/ServicePage.astro");
-  const row = '<h3 class="index-name" data-vt-name={`pillar-${service.key}`}><a href={service.path}>{service.name}</a></h3>';
-  // The home page's three rows, and the service page's "other services" rows (the two pillars other than its own)
-  assert.equal(home.split(row).length - 1, 1);
-  assert.equal(service.split(row).length - 1, 1);
-  assert.match(service, /const others = t\.services\.filter\(\(service\) => service\.key !== page\.key\);/);
-  // The service page's title carries its own pillar's name
-  assert.ok(service.includes('<h1 class="display display-2" id="hero-title" data-vt-name={`pillar-${page.key}`}>{page.title}</h1>'));
-  // One name per pillar, the same in both languages, never "root"
-  for (const site of [cs, en]) {
-    const names = site.services.map((s) => `pillar-${s.key}`);
-    assert.deepEqual(names, ["pillar-ai", "pillar-software", "pillar-security"]);
-    assert.equal(new Set(names).size, names.length);
+test("page transitions: only the header is shared, no heading morphs into the next page's title", () => {
+  const css = read("src/styles/site.css");
+  // A named heading would move from the card into the service page's title: the hero text must not slide
+  for (const file of ["src/components/site/Home.astro", "src/components/site/ServicePage.astro", "src/components/site/Header.astro", "src/components/site/EnquiryDialog.astro", "src/lib/navigation.ts", "src/styles/site.css"]) {
+    assert.doesNotMatch(read(file), /data-vt-name|viewTransitionName|pillar-(ai|software|security)/, file);
   }
-  // The names are given only while a navigation runs; no element in the mobile menu or the dialog is named
-  for (const file of ["src/components/site/Header.astro", "src/components/site/EnquiryDialog.astro"]) {
-    assert.doesNotMatch(read(file), /view-transition|data-vt-name/, file);
+  for (const file of ["src/components/site/Home.astro", "src/components/site/ServicePage.astro", "src/components/site/Header.astro", "src/components/site/EnquiryDialog.astro"]) {
+    assert.doesNotMatch(read(file), /view-transition/, file);
+  }
+  assert.deepEqual([...css.matchAll(/view-transition-name: ([\w-]+)/g)].map((m) => m[1]), ["site-header", "none"]);
+  // A plain crossfade: no translate or keyframes for the transition, and no entrance animation on the
+  // service pages' hero (their title and lead stay where they are)
+  const block = css.match(/@media \(prefers-reduced-motion: no-preference\) \{([\s\S]*?)\n\}/)?.[1] ?? "";
+  assert.doesNotMatch(block, /translate|@keyframes/);
+  for (const [, selectors, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (/\.(hero-service|service-copy|display-2)\b/.test(selectors)) assert.doesNotMatch(body, /animation|translate/, selectors.trim());
   }
 });
 
@@ -449,24 +446,12 @@ const runSnippet = (code, globals) => {
   vm.runInNewContext(code, context);
   return context;
 };
-const element = ({ name, href, top = 200, height = 40 } = {}) => ({
-  style: {},
-  getAttribute: (attr) => (attr === "data-vt-name" ? name : null),
-  querySelector: () => (href ? { href: new URL(href, BASE_URL).href } : null),
-  getBoundingClientRect: () => ({ top, bottom: top + height, height }),
-});
-function pageWithHeadings({ headings, overlay = false, from = "https://www.sivak.ai/" }) {
+function pageWith({ overlay = false } = {}) {
   const handlers = {};
-  const header = { getBoundingClientRect: () => ({ top: 0, bottom: 72, height: 72 }) };
   runSnippet(PAGE_TRANSITION_SNIPPET_CODE, {
     location: new URL(BASE_URL),
-    innerHeight: 900,
-    navigation: { activation: { from: { url: from } } },
     addEventListener: (type, fn) => (handlers[type] = fn),
-    document: {
-      querySelector: (selector) => (selector === ".top.is-open, .enq[open]" ? (overlay ? {} : null) : selector === ".top" ? header : null),
-      querySelectorAll: () => headings,
-    },
+    document: { querySelector: (selector) => (selector === ".top.is-open, .enq[open]" && overlay ? {} : null) },
   });
   const transition = () => {
     const t = { skipped: false, skipTransition: () => (t.skipped = true), finished: new Promise(() => {}) };
@@ -476,42 +461,28 @@ function pageWithHeadings({ headings, overlay = false, from = "https://www.sivak
 }
 const { PAGE_TRANSITION_SNIPPET: PAGE_TRANSITION_SNIPPET_CODE } = await bundle("src/lib/navigation.ts");
 
-test("page transitions: names only on screen and for this navigation, none with the menu or the dialog open", () => {
-  // Arriving on /ai-reseni from the home page: its <h1> is named, the "other services" rows (links elsewhere) are not
-  {
-    const h1 = element({ name: "pillar-ai", top: 120 });
-    const row = element({ name: "pillar-software", href: "/vyvoj-softwaru", top: 300 });
-    const { handlers, transition } = pageWithHeadings({ headings: [h1, row] });
-    const t = transition();
-    handlers.pagereveal({ viewTransition: t });
-    assert.equal(t.skipped, false);
-    assert.equal(h1.style.viewTransitionName, "pillar-ai");
-    assert.equal(row.style.viewTransitionName, "");
-  }
-  // Leaving the home page for /ai-reseni: only the row linking there, and only while it is visible below the header
-  for (const [top, expected] of [[300, "pillar-ai"], [10, ""], [-200, ""], [1200, ""]]) {
-    const row = element({ name: "pillar-ai", href: "/ai-reseni", top });
-    const other = element({ name: "pillar-security", href: "/bezpecnost", top: 400 });
-    const { handlers, transition } = pageWithHeadings({ headings: [row, other] });
-    handlers.pageswap({ viewTransition: transition(), activation: { entry: { url: "https://www.sivak.ai/ai-reseni" } } });
-    assert.equal(row.style.viewTransitionName, expected, `row at ${top}px (header ends at 72px)`);
-    assert.equal(other.style.viewTransitionName, "");
-  }
-  // The mobile menu or the enquiry dialog open, on the page left (pageswap) or on a page restored from the
-  // back/forward cache (pagereveal): no transition and no names
+test("page transitions: a crossfade normally, none with the menu or the dialog open", () => {
   for (const type of ["pageswap", "pagereveal"]) {
-    const h1 = element({ name: "pillar-ai", top: 120 });
-    const row = element({ name: "pillar-ai", href: "/ai-reseni", top: 300 });
-    const { handlers, transition } = pageWithHeadings({ headings: [h1, row], overlay: true, from: "https://www.sivak.ai/ai-reseni" });
-    const t = transition();
-    handlers[type]({ viewTransition: t, activation: { entry: { url: "https://www.sivak.ai/ai-reseni" } } });
-    assert.equal(t.skipped, true, type);
-    assert.equal(h1.style.viewTransitionName ?? "", "", type);
-    assert.equal(row.style.viewTransitionName ?? "", "", type);
+    // Closed: the transition runs
+    {
+      const { handlers, transition } = pageWith();
+      const t = transition();
+      handlers[type]({ viewTransition: t });
+      assert.equal(t.skipped, false, type);
+    }
+    // The mobile menu or the enquiry dialog open, on the page left (pageswap) or on a page restored from the
+    // back/forward cache (pagereveal): no transition
+    {
+      const { handlers, transition } = pageWith({ overlay: true });
+      const t = transition();
+      handlers[type]({ viewTransition: t });
+      assert.equal(t.skipped, true, type);
+    }
+    // No transition at all (unsupported, reduced motion): nothing to do, nothing thrown
+    pageWith({ overlay: true }).handlers[type]({ viewTransition: null });
   }
-  // Every name is cleared before another is set, and after the transition
-  assert.match(PAGE_TRANSITION_SNIPPET_CODE, /function name\(other\) \{\s*clear\(\);/);
-  assert.match(PAGE_TRANSITION_SNIPPET_CODE, /e\.viewTransition\.finished\.finally\(clear\)/);
+  // The snippet names nothing
+  assert.doesNotMatch(PAGE_TRANSITION_SNIPPET_CODE, /viewTransitionName|data-vt-name|getBoundingClientRect/);
   // A classic script in <head>: pagereveal fires before the first frame, before any module script runs
   const doc = read("src/layouts/Document.astro");
   const head = doc.slice(doc.indexOf("<head>"), doc.indexOf("</head>"));
@@ -636,7 +607,6 @@ test("built pages: one speculationrules script each, every view-transition-name 
   const { viewTransitionNames, duplicateNames } = await import(`${root}scripts/view-transitions.mjs`);
   // The check itself catches a duplicate, from any of its sources
   assert.deepEqual(duplicateNames('<style>.top{view-transition-name:site-header}</style><header class="top"></header><div style="view-transition-name: site-header"></div>'), ["site-header"]);
-  assert.deepEqual(duplicateNames('<h3 data-vt-name="pillar-ai"></h3><h1 data-vt-name="pillar-ai"></h1>'), ["pillar-ai"]);
   assert.throws(() => viewTransitionNames("<style>main > h1{view-transition-name:x}</style>"), /unsupported selector/);
   const files = readdirSync(dist, { recursive: true }).filter((file) => file.endsWith(".html"));
   assert.ok(files.length >= 20, `${files.length} pages`);
@@ -644,5 +614,8 @@ test("built pages: one speculationrules script each, every view-transition-name 
     const html = readFileSync(`${dist}/${file}`, "utf8");
     assert.equal(html.match(/<script type="speculationrules">/g)?.length, 1, file);
     assert.deepEqual(duplicateNames(html), [], file);
+    // Only the header is named, and no pillar heading is (no slide of the hero text into place)
+    assert.ok(viewTransitionNames(html).every((f) => f.name === "site-header"), file);
+    assert.doesNotMatch(html, /data-vt-name|pillar-(ai|software|security)/, file);
   }
 });

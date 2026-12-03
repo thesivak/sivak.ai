@@ -75,48 +75,17 @@ export const PREFETCH_FALLBACK_SNIPPET = `
     `;
 
 /**
- * The pillar morph. Each pillar's heading carries `data-vt-name="pillar-<service key>"`: the service page's
- * <h1>, and the rows that link to the pillar (home page, "other services"). A name is given only for the
- * navigation in progress, and only to a heading that is on screen: the <h1> of the page left or arrived on,
- * and the row whose link leads to the other page. So the clicked row grows into the next page's title (and
- * back), while rows elsewhere on the page never fly in from off screen. A page names each pillar once at
- * most, so view-transition-name stays unique. "On screen" starts below the sticky header, which covers what
- * is under it. With the mobile menu or the enquiry dialog open on either page (a page restored from the
- * back/forward cache keeps its state) there is no transition at all. In a <head> script so that `pagereveal`
- * is caught before the first frame.
+ * No page transition while the mobile menu or the enquiry dialog is open, on the page left (pageswap) or on a
+ * page restored from the back/forward cache with it still open (pagereveal): the overlay would crossfade into
+ * the next page. No element is named here; the only shared element is the header (.top, in site.css). In a
+ * <head> script so that `pagereveal` is caught before the first frame.
  */
 export const PAGE_TRANSITION_SNIPPET = `
       (function () {
-        function path(url) { try { return new URL(url, location.href).pathname; } catch (e) { return null; } }
-        function overlayOpen() { return !!document.querySelector('.top.is-open, .enq[open]'); }
-        function onScreen(el) {
-          var header = document.querySelector('.top');
-          var top = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
-          var r = el.getBoundingClientRect();
-          return r.height > 0 && r.bottom > top && r.top < innerHeight;
+        function guard(e) {
+          if (e.viewTransition && document.querySelector('.top.is-open, .enq[open]')) e.viewTransition.skipTransition();
         }
-        function clear() { document.querySelectorAll('[data-vt-name]').forEach(function (el) { el.style.viewTransitionName = ''; }); }
-        function name(other) {
-          clear();
-          var target = path(other);
-          document.querySelectorAll('[data-vt-name]').forEach(function (el) {
-            var link = el.querySelector('a[href]');
-            if ((link ? path(link.href) === target : true) && onScreen(el)) el.style.viewTransitionName = el.getAttribute('data-vt-name');
-          });
-        }
-        addEventListener('pageswap', function (e) {
-          if (!e.viewTransition) return;
-          if (overlayOpen()) { e.viewTransition.skipTransition(); return; }
-          if (e.activation && e.activation.entry) name(e.activation.entry.url);
-        });
-        addEventListener('pagereveal', function (e) {
-          clear();
-          if (!e.viewTransition) return;
-          if (overlayOpen()) { e.viewTransition.skipTransition(); return; }
-          var from = window.navigation && navigation.activation && navigation.activation.from;
-          if (!from || !from.url) return;
-          name(from.url);
-          e.viewTransition.finished.finally(clear);
-        });
+        addEventListener('pageswap', guard);
+        addEventListener('pagereveal', guard);
       })();
     `;
