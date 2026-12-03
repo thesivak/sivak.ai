@@ -1,146 +1,128 @@
 ---
-// Beside the hero text on wide screens: what sivak.ai does, as one calm loop. The client's systems (ERP, CRM,
-// e-mail) send their data to the agent, the agent prepares the work and hands it on, a person approves it, and a
-// security review runs around the whole system. Inline SVG and CSS only, no script.
+// Beside the hero text on wide screens: what sivak.ai does, as three calm line drawings in a soft field of dots.
+// An AI agent, custom software (code brackets) and cybersecurity (a shield) draw one after another, each with its
+// name underneath, and then become the sivak.ai mark with "sivak.ai" below it. Inline SVG and CSS only, no script.
 // Decorative: aria-hidden, nothing focusable, the hero text says it all. Its box is absolutely placed with a fixed
 // aspect ratio, so it never moves the text (no layout shift) and the heading stays the page's largest element.
-// Reduced motion: the drawing stands still in its finished state (data delivered, check mark drawn).
-// One loop is 8 s: data travels in (0–2.4 s), the agent works (2.4–3.6 s), the result travels on (3.6–5.2 s),
-// the person approves (5.2–7.4 s), and it all settles again. The review's light circles the frame every 16 s.
+// It plays once (about 8 s) and then holds the mark, so nothing keeps moving (WCAG 2.2.2 Pause, Stop, Hide).
+// Reduced motion: no animation at all, only the finished state (dots at rest, the mark and "sivak.ai").
+import { MARK } from "@/components/logo";
 import type { Site } from "@/site/types";
 
 interface Props {
   labels: Site["home"]["hero"]["diagram"];
 }
 const { labels } = Astro.props;
-const rows = [110, 180, 250];
-// From each system's chip to the agent: the outer two curve in, the middle one runs straight
-const inbound = rows.map((y) => (y === 180 ? "M132 180H204" : `M132 ${y}C172 ${y} 168 180 204 180`));
-const outbound = "M292 180H368";
+
+// 9 × 7 dots; each column pulses a little after the one before it
+const dots = Array.from({ length: 7 }, (_, row) =>
+  Array.from({ length: 9 }, (_, col) => ({ cx: 60 + col * 45, cy: 60 + row * 40, i: col })),
+).flat();
 ---
 <div class="hd" aria-hidden="true">
   <svg viewBox="0 0 480 360" focusable="false">
-    {/* The review: one frame around everything, "under one roof" */}
-    <rect class="hd-frame" x="8" y="12" width="464" height="336" rx="28" />
-    <rect class="hd-scan" x="8" y="12" width="464" height="336" rx="28" pathLength="100" />
-    <g class="hd-review">
-      <path d="M38 6.5 44 4l6 2.5v4.2c0 3.6-2.6 6.4-6 7.3-3.4-.9-6-3.7-6-7.3z" />
-      <text x="58" y="16">{labels.review}</text>
+    <g class="hd-dots">
+      {dots.map((d) => <circle cx={d.cx} cy={d.cy} r="1.6" style={`--i:${d.i}`} />)}
     </g>
 
-    {/* Lines first, so the nodes sit on top of them */}
-    {inbound.map((d) => <path class="hd-line" d={d} />)}
-    <path class="hd-line" d={outbound} />
-    {inbound.map((d, i) => <path class={`hd-packet hd-in hd-in-${i + 1}`} d={d} pathLength="100" />)}
-    <path class="hd-packet hd-out" d={outbound} pathLength="100" />
+    {/* AI agent: a chip with a core and four connections */}
+    <g class="hd-glyph hd-agent">
+      <rect x="200" y="130" width="80" height="80" rx="20" pathLength="100" />
+      <circle cx="240" cy="170" r="12" pathLength="100" />
+      <path d="M240 130V112M240 210V228M200 170H182M280 170H298" pathLength="100" />
+    </g>
 
-    {/* The client's systems */}
-    {
-      labels.systems.map((name, i) => (
-        <g class="hd-chip">
-          <rect x="40" y={rows[i] - 17} width="92" height="34" rx="17" />
-          <text x="86" y={rows[i] + 4.5}>{name}</text>
-        </g>
-      ))
-    }
+    {/* Custom software: code brackets */}
+    <g class="hd-glyph hd-code">
+      <path d="M215 140 185 170 215 200M265 140 295 170 265 200M252 135 228 205" pathLength="100" />
+    </g>
 
-    {/* The agent */}
-    <circle class="hd-halo" cx="248" cy="180" r="58" />
-    <circle class="hd-core" cx="248" cy="180" r="44" />
-    <text class="hd-core-name" x="248" y="185">sivak.ai</text>
-    <text class="hd-label" x="248" y="258">{labels.agent}</text>
+    {/* Cybersecurity: a shield */}
+    <g class="hd-glyph hd-shield">
+      <path d="M240 118 286 137V172C286 200 266 218 240 228 214 218 194 200 194 172V137Z" pathLength="100" />
+    </g>
 
-    {/* The person who decides */}
-    <circle class="hd-person-glow" cx="400" cy="180" r="32" />
-    <circle class="hd-person" cx="400" cy="180" r="32" />
-    <path class="hd-check" d="M387 181l9 9 17-19" pathLength="100" />
-    <text class="hd-label" x="400" y="258">{labels.person}</text>
+    {/* The sivak.ai mark, the same path as in the header and the favicon */}
+    <path class="hd-mark" d={MARK} transform="translate(200 108) scale(.45)" pathLength="100" />
+
+    <text class="hd-label hd-l-agent" x="240" y="270">{labels.agent}</text>
+    <text class="hd-label hd-l-code" x="240" y="270">{labels.software}</text>
+    <text class="hd-label hd-l-shield" x="240" y="270">{labels.security}</text>
+    <text class="hd-label hd-l-mark" x="240" y="270">{labels.mark}</text>
   </svg>
 </div>
 
 <style>
-  /* In the hero's empty right part, beside the lead and the buttons, its bottom on the buttons' line */
+  /* In the hero's empty right part, beside the lead and the buttons, its bottom on the buttons' line,
+     kept well clear of the heading's first line */
   :global(.hero .wrap) { position: relative; }
   .hd {
     position: absolute;
     right: 0;
     bottom: -12px;
-    width: min(40%, 480px);
+    width: min(32%, 380px);
     aspect-ratio: 4 / 3;
     pointer-events: none;
     user-select: none;
   }
   svg { width: 100%; height: 100%; overflow: visible; }
-  text { font-family: var(--font); font-size: 13px; font-weight: 520; font-stretch: 88%; fill: var(--ink-2); text-anchor: middle; }
 
-  .hd-frame { fill: none; stroke: var(--ink); stroke-opacity: .16; stroke-width: 1; }
-  .hd-scan { fill: none; stroke: var(--signal); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 9 91; opacity: 0; }
-  .hd-review path { fill: var(--paper); stroke: var(--ink-3); stroke-width: 1; stroke-linejoin: round; }
-  /* The label sits on the frame's top line, on a strip of paper that breaks the line */
-  .hd-review text { font-size: 12px; fill: var(--ink-3); text-anchor: start; paint-order: stroke; stroke: var(--paper); stroke-width: 10px; stroke-linejoin: round; }
-
-  .hd-line { fill: none; stroke: var(--ink); stroke-opacity: .28; stroke-width: 1; }
-  .hd-packet { fill: none; stroke: var(--signal); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 4 120; opacity: 0; }
-
-  .hd-chip rect { fill: var(--sheet); stroke: var(--ink); stroke-opacity: .32; stroke-width: 1; }
-  .hd-chip text { fill: var(--ink); font-weight: 560; }
-
-  .hd-halo { fill: none; stroke: var(--signal); stroke-width: 1; opacity: .9; }
-  .hd-core { fill: var(--ink); }
-  .hd-core-name { fill: var(--on-ink); font-size: 14px; font-weight: 600; font-stretch: 92%; }
-  .hd-label { font-size: 13px; fill: var(--ink-3); }
-
-  .hd-person { fill: none; stroke: var(--ink); stroke-opacity: .5; stroke-width: 1; }
-  .hd-person-glow { fill: var(--signal); opacity: .32; }
-  .hd-check { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; }
+  /* The finished state: what reduced motion shows, and what the animation ends on */
+  .hd-dots circle { fill: var(--ink); fill-opacity: .1; }
+  .hd-glyph { opacity: 0; }
+  .hd-glyph :is(rect, circle, path) {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 100;
+  }
+  .hd-mark { fill: var(--ink); stroke: var(--ink); stroke-width: 0; stroke-linejoin: round; stroke-dasharray: 100; }
+  .hd-label {
+    font-family: var(--font);
+    font-size: 15px;
+    font-weight: 560;
+    font-stretch: 88%;
+    fill: var(--ink-2);
+    text-anchor: middle;
+    opacity: 0;
+  }
+  .hd-l-mark { fill: var(--ink); opacity: 1; }
 
   /* Only where there is room beside the text; smaller screens keep the hero as it is */
   @media (max-width: 1179px) {
     .hd { display: none; }
   }
 
-  /* The loop. Without it (reduced motion), everything above is the finished state and nothing moves. */
+  /* One pass, then it holds the mark. Every shorthand names its keyframes. */
   @media (prefers-reduced-motion: no-preference) {
-    .hd-in { animation: hd-in 8s cubic-bezier(.45, 0, .55, 1) infinite; }
-    .hd-in-2 { animation-delay: .25s; }
-    .hd-in-3 { animation-delay: .5s; }
-    .hd-out { animation: hd-out 8s cubic-bezier(.45, 0, .55, 1) infinite; }
-    .hd-halo { animation: hd-halo 8s ease-in-out infinite; }
-    .hd-person-glow { animation: hd-glow 8s ease-in-out infinite; }
-    .hd-check { animation: hd-check 8s ease-in-out infinite; }
-    .hd-scan { animation: hd-scan 16s linear infinite; }
+    .hd-dots circle { animation: hd-d 4s ease-in-out calc(var(--i) * .2s) 2 both; }
+
+    .hd-agent { animation: hd-g 2s ease-in-out 0s 1 both; }
+    .hd-agent :is(rect, circle, path) { animation: hd-dr 2s ease-in-out 0s 1 both; }
+    .hd-l-agent { animation: hd-l 2s ease-in-out 0s 1 both; }
+
+    .hd-code { animation: hd-g 2s ease-in-out 1.8s 1 both; }
+    .hd-code path { animation: hd-dr 2s ease-in-out 1.8s 1 both; }
+    .hd-l-code { animation: hd-l 2s ease-in-out 1.8s 1 both; }
+
+    .hd-shield { animation: hd-g 2s ease-in-out 3.6s 1 both; }
+    .hd-shield path { animation: hd-dr 2s ease-in-out 3.6s 1 both; }
+    .hd-l-shield { animation: hd-l 2s ease-in-out 3.6s 1 both; }
+
+    .hd-mark { animation: hd-m 2.2s ease-in-out 5.6s 1 both; }
+    .hd-l-mark { animation: hd-lm 2.2s ease-in-out 5.6s 1 both; }
   }
 
-  @keyframes hd-in {
-    0% { stroke-dashoffset: 4; opacity: 0; }
-    3% { opacity: 1; }
-    24% { opacity: 1; }
-    27%, 100% { stroke-dashoffset: -100; opacity: 0; }
+  @keyframes hd-d { 0%, 100% { fill-opacity: .1; } 50% { fill-opacity: .32; } }
+  @keyframes hd-g { 0% { opacity: 0; } 15%, 75% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes hd-dr { 0% { stroke-dashoffset: 100; } 45%, 100% { stroke-dashoffset: 0; } }
+  @keyframes hd-l { 0% { opacity: 0; } 20%, 75% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes hd-m {
+    0% { fill-opacity: 0; stroke-width: 2; stroke-dashoffset: 100; }
+    55% { fill-opacity: 0; stroke-dashoffset: 0; stroke-width: 2; }
+    100% { fill-opacity: 1; stroke-width: 0; stroke-dashoffset: 0; }
   }
-  @keyframes hd-out {
-    0%, 44% { stroke-dashoffset: 4; opacity: 0; }
-    47% { opacity: 1; }
-    62% { opacity: 1; }
-    65%, 100% { stroke-dashoffset: -100; opacity: 0; }
-  }
-  @keyframes hd-halo {
-    0%, 24% { opacity: .15; transform: scale(.94); }
-    36%, 48% { opacity: .9; transform: scale(1); }
-    70%, 100% { opacity: .15; transform: scale(.94); }
-  }
-  @keyframes hd-glow {
-    0%, 64% { opacity: 0; }
-    72%, 90% { opacity: .32; }
-    100% { opacity: 0; }
-  }
-  @keyframes hd-check {
-    0%, 65% { stroke-dashoffset: 100; opacity: 1; }
-    74%, 90% { stroke-dashoffset: 0; opacity: 1; }
-    100% { stroke-dashoffset: 0; opacity: 0; }
-  }
-  @keyframes hd-scan {
-    from { stroke-dashoffset: 0; opacity: .9; }
-    to { stroke-dashoffset: -100; opacity: .9; }
-  }
-  .hd-halo { transform-box: fill-box; transform-origin: center; }
+  @keyframes hd-lm { 0%, 50% { opacity: 0; } 100% { opacity: 1; } }
 </style>

@@ -118,7 +118,7 @@ export const en: Site = {
       lead: "We build AI agents for repetitive work, custom software around how your company really works, and security reviews that look for weak points in systems and agents before they go live. Tell us what you need, and we will suggest the next step.",
       cta: CTA_ENQUIRY,
       secondary: { href: "#what-we-do", label: "Choose an area" },
-      diagram: { systems: ["ERP", "CRM", "Email"], agent: "Agent prepares", person: "A person approves", review: "Security review" },
+      diagram: { agent: "AI agent", software: "Custom software", security: "Cybersecurity", mark: "sivak.ai" },
     },
     paths: {
       id: "what-we-do",
