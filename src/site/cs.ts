@@ -118,6 +118,7 @@ export const cs: Site = {
       lead: "Stavíme AI agenty na opakující se práci, software na míru podle toho, jak vaše firma opravdu funguje, a bezpečnostní prověrky, které hledají slabá místa v systémech i agentech před nasazením. Řeknete nám, co potřebujete. Navrhneme další krok.",
       cta: CTA_ENQUIRY,
       secondary: { href: "#co-delame", label: "Vyberte oblast" },
+      diagram: { agent: "AI agent", software: "Software na míru", security: "Kyberbezpečnost", mark: "sivak.ai" },
     },
     paths: {
       id: "co-delame",
