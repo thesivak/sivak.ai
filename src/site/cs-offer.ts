@@ -226,13 +226,13 @@ export const Q = {
   },
   noReturn: {
     q: "Co když návratnost nevyjde?",
-    a: "Řekneme vám to a nestavíme. Bez návratnosti nestavíme: je lepší to zjistit z jednostránkového odhadu než po půl roce práce.",
+    a: "Řekneme vám to a nezačneme. Je lepší to zjistit z jednostránkového odhadu než po půl roce práce.",
   },
 } satisfies Record<string, Question>;
 
 /** Společný postup pro všechny tři oblasti: úvodní stránka a /jak-pracujeme. */
 export const PROCESS: Step[] = [
-  { title: "Úvodní hovor", text: "Projdeme, co řešíte a co vás stojí nejvíc času, peněz nebo rizika. Řekneme vám rovnou, jestli a jak můžeme pomoct." },
+  { title: "Úvodní hovor", text: "V 30minutovém úvodním hovoru projdeme, co řešíte a co vás stojí nejvíc času, peněz nebo rizika. Hned vám řekneme, jestli a jak můžeme pomoct." },
   { title: "Rozsah a výstupy", text: "Písemně dohodneme, co je součástí zakázky, jak poznáme hotovou práci a kdy se rozhodujete o dalším kroku." },
   { title: "Dodávka", text: "U AI a softwaru po milnících, které průběžně vidíte. U kyberbezpečnosti test v dohodnutém rozsahu. Než cokoli nasadíme, otestujeme a prověříme to." },
   { title: "Předání a provoz", text: "Předáme výstupy a dohodnutou dokumentaci. Pokud se dohodneme, systém dál provozujeme a rozvíjíme, nebo po opravách zopakujeme test." },

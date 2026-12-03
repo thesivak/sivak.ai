@@ -29,7 +29,7 @@ const otherIndustries = (current: keyof typeof INDUSTRIES): Section => ({
   kind: "index",
   id: "dalsi-obory",
   title: "Pro koho ještě pracujeme",
-  lead: "Obor nerozhoduje. Rozhoduje, kolik času vašim lidem bere rutinní práce.",
+  lead: "Nezáleží na oboru, ale na tom, kolik času vašim lidem rutina bere.",
   items: Object.entries(INDUSTRIES).filter(([key]) => key !== current).map(([, item]) => item),
   link: { href: "/vysledky", label: "Jak měříme výsledek" },
 });
@@ -68,7 +68,7 @@ export const pages = {
       description:
         "AI agenti pro výrobní firmy: příjem objednávek, nabídky a faktury dodavatelů přímo v ERP. Návratnost spočítáme předem, agenty provozujeme a hlídáme.",
     },
-    title: "AI agenti pro výrobní firmy, kterým rutina žere lidi a peníze",
+    title: "AI agenti pro výrobní firmy, kde rutina žere čas i peníze",
     lead: "Objednávky v e-mailu, nabídky v Excelu, faktury v PDF. Agenti tu práci připraví přímo ve vašem ERP a vaši lidé ji jen zkontrolují. Návratnost spočítáme dřív, než začneme.",
     sheet: {
       caption: "Ukázka oprávnění agenta",
@@ -115,9 +115,9 @@ export const pages = {
         id: "pro-koho",
         title: "Pro koho pracujeme",
         text: [
-          "Pro výrobní a výrobně-obchodní firmy, kde rozhoduje majitel nebo vedení.",
-          "Pro firmy, které jedou na ERP jako Helios, K2, ABRA, Money nebo SAP Business One a hodně práce dělají v e-mailu, PDF a Excelu.",
-          "Nebavíme se s vámi o modelech a technologiích. Bavíme se o tom, kolik práce a peněz ušetříte a kdy se investice vrátí. Proto s námi obvykle jedná majitel nebo generální, finanční či provozní ředitel.",
+          "Pracujeme pro výrobní a výrobně-obchodní firmy, kde rozhoduje majitel nebo vedení.",
+          "Typicky pro firmy, které používají ERP jako Helios, K2, ABRA, Money nebo SAP Business One a spoustu práce odvedou v e-mailu, PDF a Excelu.",
+          "Nemluvíme o modelech ani o technologiích, ale o tom, kolik práce a peněz ušetříte a kdy se investice vrátí. Proto s námi obvykle jedná majitel nebo generální, finanční či provozní ředitel.",
         ],
       },
       howItWorks("Agent pracuje přímo ve vašem ERP, ať je to Helios, K2, ABRA, Money, SAP Business One, nebo jiný systém; kde chybí napojení, ovládá ho přes obrazovku. Do ERP připraví jen návrh, objednávku nebo zaúčtování potvrzuje váš člověk."),
@@ -204,9 +204,9 @@ export const pages = {
         id: "pro-koho",
         title: "Pro koho pracujeme",
         text: [
-          "Pro softwarové a SaaS firmy, kde rozhoduje majitel nebo vedení.",
-          "Pro firmy, které vyvíjejí a provozují vlastní aplikaci, mají zákaznickou podporu a vydávají často. Agenti pracují vedle vašich lidí z podpory, testování a vývoje, ne místo nich.",
-          "Nebavíme se s vámi o modelech. Bavíme se o tom, kolik času vašim lidem ušetříme a kdy se investice vrátí.",
+          "Pracujeme pro softwarové a SaaS firmy, kde rozhoduje majitel nebo vedení.",
+          "Typicky pro firmy, které vyvíjejí a provozují vlastní aplikaci, mají zákaznickou podporu a vydávají nové verze často. Agenti pracují vedle vašich lidí z podpory, testování a vývoje, ne místo nich.",
+          "Nemluvíme o modelech, ale o tom, kolik času vašim lidem ušetříme a kdy se investice vrátí.",
         ],
       },
       howItWorks("Agenti pro testování a vývoj pracují mimo ostrý provoz, ve vašem testovacím prostředí. Do firemních systémů mají přístup jen ke čtení a změnu v kódu schvaluje a nasazuje člověk."),
@@ -299,9 +299,9 @@ export const pages = {
         id: "pro-koho",
         title: "Pro koho pracujeme",
         text: [
-          "Pro obchodní firmy, velkoobchody a e-shopy, kde rozhoduje majitel nebo vedení.",
-          "Pro firmy, kde objednávky, produkty a dotazy zákazníků procházejí e-mailem, tabulkami a několika systémy, které spolu nemluví.",
-          "Nebavíme se s vámi o modelech a technologiích. Bavíme se o tom, kolik práce a peněz ušetříte a kdy se investice vrátí.",
+          "Pracujeme pro obchodní firmy, velkoobchody a e-shopy, kde rozhoduje majitel nebo vedení.",
+          "Typicky pro firmy, kde objednávky, produkty a dotazy zákazníků procházejí e-mailem, tabulkami a několika systémy, které spolu nemluví.",
+          "Nemluvíme o modelech ani o technologiích, ale o tom, kolik práce a peněz ušetříte a kdy se investice vrátí.",
         ],
       },
       howItWorks("Agent čte objednávky a dotazy ze sdílené schránky a dohledává data v e-shopu, skladu a historii zákazníka. Zákazníkům sám neodpovídá: odpověď připraví a odesílá ji váš člověk."),
@@ -345,7 +345,7 @@ export const pages = {
     title: "Postup, který znáte předem",
     lead: "Podle zadání jdeme jednou ze tří cest: AI agenti, software na míru, nebo bezpečnostní prověrka. U každé víte, co je výstupem, a na konci kroku se rozhodujete vy, jestli pokračovat.",
     sheet: {
-      caption: "Ukázka jednostránkového odhadu návratnosti – postup pro AI agenty",
+      caption: "Ukázka jednostránkového odhadu návratnosti pro AI agenty",
       title: "Proces: příjem objednávek z e-mailu",
       rows: [
         ["Dnes", "Ruční přepis z e-mailu a PDF do ERP"],
@@ -362,7 +362,7 @@ export const pages = {
         kind: "steps",
         id: "spolecny-postup",
         title: "Společný postup pro všechny tři oblasti",
-        lead: "Stejný rámec pro AI, vývoj softwaru i kyberbezpečnost. Na konci každého kroku rozhodujete vy, jestli pokračovat.",
+        lead: "Postup je u AI, softwaru i bezpečnosti stejný. Po každém kroku rozhodujete vy, jestli pokračovat.",
         items: PROCESS,
       },
       {
@@ -401,7 +401,7 @@ export const pages = {
           {
             title: "0 · Odhad návratnosti",
             text: "V 30minutovém úvodním hovoru projdeme proces, který vás stojí nejvíc práce. Potom dostanete jednostránkový odhad. Rozhodnete se, jestli chcete diagnostiku.",
-            points: ["Krátký úvodní hovor", "Jednostránkový odhad návratnosti", "K ničemu vás nezavazuje"],
+            points: ["30minutový úvodní hovor", "Jednostránkový odhad návratnosti", "K ničemu vás nezavazuje"],
           },
           {
             title: "1 · AI diagnostika",
@@ -428,7 +428,7 @@ export const pages = {
           { title: "Bez návratnosti nestavíme", text: "Návratnost spočítáme dřív, než začneme. Když nevychází, řekneme vám to a nestavíme." },
           { title: "Rozsah předem", text: "Každá fáze má dohodnutý rozsah a výstup. Víte, co dostanete, dřív než se rozhodnete." },
           { title: "Agent připraví, člověk rozhodne", text: "Důležité kroky schvaluje váš člověk. Každá akce agenta je zaznamenaná." },
-          { title: "Stavíme i útočíme", text: "Co postavíme, bezpečnostně prověříme dřív, než to pustíme k vašim datům." },
+          { title: "Co postavíme, sami prověříme", text: "Co postavíme, bezpečnostně prověříme dřív, než to pustíme k vašim datům." },
         ],
       },
       { ...NOT_DOING, id: NOT_DOING_ID },
@@ -510,7 +510,7 @@ export const pages = {
     ],
     contact: {
       title: "Zjistěte, jaký výsledek by vyšel u vás",
-      lead: "V krátkém úvodním hovoru projdeme váš proces a pošleme jednostránkový odhad návratnosti.",
+      lead: "V 30minutovém úvodním hovoru projdeme váš proces a pošleme jednostránkový odhad návratnosti.",
       cta: [CTA_ESTIMATE, CTA_DIAGNOSTICS],
     },
   },
@@ -524,7 +524,7 @@ export const pages = {
         "Kdo stojí za sivak.ai a čeho se držíme: AI agenti, software na míru a kyberbezpečnost pod jednou střechou. Text píše Mirek Sivák.",
     },
     title: "Firmy nepotřebují další systém. Potřebují, aby práce ubylo.",
-    lead: "Proč sivak.ai dělá to, co dělá, a čeho se držíme. Píše Mirek Sivák.",
+    lead: "Proč děláme, co děláme, a čeho se držíme. Píše Mirek Sivák.",
     cta: [CTA_ENQUIRY],
     sections: [
       {
@@ -559,7 +559,7 @@ export const pages = {
         title: "Co postavíme, to sami napadneme",
         text: [
           "Agent má přístup do vašich systémů a k vašim datům. Kdo ho nasadí bez bezpečnostních testů, otevírá do firmy nové dveře.",
-          "Proto každý agent před nasazením projde bezpečnostní prověrkou: zkusíme ho zneužít stejně, jako by to zkusil útočník. Slabá místa hledáme před nasazením, ne až po incidentu.",
+          "Proto každý agent projde před nasazením bezpečnostní prověrkou: zkusíme ho zneužít stejně jako útočník. Slabá místa hledáme předem, ne až po incidentu.",
         ],
         link: { href: "/bezpecnost", label: "Bezpečnost" },
       },
@@ -580,9 +580,9 @@ export const pages = {
         label: "Zakladatel",
         title: "Kdo za tím stojí",
         text: [
-          "Jmenuji se Mirek Sivák a sivak.ai jsem založil, abych zkušenosti z mezinárodních softwarových projektů nabídl českým firmám. Software vyvíjím přes dvacet let a podílel jsem se mimo jiné na lokalizační platformě Phrase nebo e-shopu Manboxeo.",
+          "Jmenuji se Mirek Sivák a sivak.ai jsem založil, abych českým firmám přinesl zkušenosti z mezinárodních softwarových projektů. Software vyvíjím přes dvacet let, mimo jiné jsem pracoval na lokalizační platformě Phrase a na e-shopu Manboxeo.",
           "Jako Senior AI Engineer jsem také vytvářel platformu Zapfloor, která patří ke špičce mezi softwary pro office management. S AI a jazykovými modely pracuji posledních pět let, ještě z doby před ChatGPT, a poslední roky navrhuji a provozuji AI agentní systémy pro nadnárodní firmy, například pro technickou podporu nebo automatizované testování.",
-          "Každý projekt vedu osobně, od první analýzy po provoz. AI agenty, software na míru i bezpečnost stavíme tak, aby do sebe zapadaly a byly bezpečné od začátku.",
+          "Každý projekt vedu osobně, od první analýzy po provoz. AI, software i bezpečnost navrhujeme dohromady, aby výsledek byl bezpečný od začátku.",
         ],
         photo: {
           src: "/about/mirek-sivak.webp",
@@ -611,7 +611,7 @@ export const pages = {
         "Jak zacházíme s daty, přístupy a podklady klientů: jen nutná oprávnění, hesla mimo agenty, provoz v cloudu i u vás, testy jen s písemným souhlasem.",
     },
     title: "Jak chráníme vaše data a přístupy",
-    lead: "Pracujeme s vašimi systémy a daty a při bezpečnostních prověrkách i s tím, kde jsou slabá místa. Tady popisujeme, jak s tím zacházíme: odpovědi pro vaše IT a vedení dřív, než nám cokoli svěříte.",
+    lead: "Pracujeme s vašimi systémy a daty a při prověrkách se dozvídáme i to, kde jsou slabá místa. Tady popisujeme, jak s tím zacházíme, aby vaše IT i vedení měly odpovědi dřív, než nám cokoli svěří.",
     sheet: {
       caption: "Ukázka přehledu přístupů pro vaše IT",
       title: "Agent: dotazy zákazníků",
