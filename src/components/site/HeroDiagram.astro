@@ -1,15 +1,15 @@
 ---
 // Beside the hero text: "Průchod, drawn on paper". The three pillars as equal line glyphs (an AI agent, custom
 // software as code brackets, cybersecurity as a shield), each with its name, and three equal hairlines leading
-// into one doorway: the Průchod mark drawn as an ink outline with only its door leaf filled in ink, and a
-// thin ink threshold under it. Inline SVG and CSS only, no script.
+// into the sivak.ai mark: the same MARK path as the header logo, solid ink, nothing redrawn. Each hairline ends
+// on the mark's left edge (local x = 0, between y = 21 and 252), at an upper, a middle and a lower height.
+// Inline SVG and CSS only, no script.
 // Decorative: aria-hidden, nothing focusable, no links. The hero text says it all.
 // It sits in the page's flow with a fixed aspect ratio (no layout shift), and the heading stays the page's
 // largest element. Nothing moves or slides: only strokes draw and opacity changes, all at once per step, about
-// 3.4 s once, then it holds (well under 5 s, WCAG 2.2.2). First paint already shows the labels and the doorway
-// outline at 15 %, so the area is never empty.
-//   0–1.1 s the three glyphs draw · 0.9–2.2 s the three hairlines draw · 1.9–3.0 s the doorway comes up to full
-//   ink and the leaf fills · 3.0–3.4 s the threshold appears
+// 3.4 s once, then it holds (well under 5 s, WCAG 2.2.2). First paint already shows the labels and the mark
+// at 15 %, so the area is never empty.
+//   0–1.1 s the three glyphs draw · 0.9–2.2 s the three hairlines draw · 1.9–3.4 s the mark comes up to full ink
 // Reduced motion: no animation, only the finished state.
 // Widths: from 1180 px beside the lead and the buttons (animated); 860–1179 px a static strip of the finished
 // state turned sideways under the buttons; below 860 px hidden (the pillars follow right under the hero).
@@ -21,9 +21,6 @@ interface Props {
 }
 const { labels } = Astro.props;
 
-// The door leaf: the left slab of the mark, up to the inner opening (x = 51), in the mark's own units (178 × 272)
-const LEAF = "M21 0H51V228L0 252V21Q0 0 21 0Z";
-
 // The three glyphs, each drawn in a 76 × 76 box and scaled down, one stroke weight on screen
 const pillars = [
   { key: "agent", label: labels.agent },
@@ -32,36 +29,33 @@ const pillars = [
 ] as const;
 
 // Wide (520 × 176, no taller than the lead and the buttons beside it): 52 px glyphs in a column on the left,
-// labels to their right, the doorway on the right (scale .6, 107 × 163, over 3× a glyph) with its entrance at
-// the bottom left, where the hairlines arrive
+// labels to their right, the mark on the right (scale .64, 114 × 174, over 3× a glyph). Its left edge runs at
+// x = 406 from y = 14 to 162; the hairlines end on it at 36, 88 and 140.
 const ROWS = [0, 62, 124];
 const GLYPH = 52 / 76;
-const DOOR = { x: 413, y: 0, s: 0.6 };
+const MARK_AT = { x: 406, y: 1, s: 0.64 };
 const LINES = [
-  "M224 26C320 26 318 153 415 153",
-  "M224 88C320 88 318 157 415 157",
-  "M224 150C320 150 318 161 415 161",
+  "M224 26C315 26 315 36 406 36",
+  "M224 88C315 88 315 88 406 88",
+  "M224 150C315 150 315 140 406 140",
 ];
 
-// Strip (880 × 180): glyphs in a row with their names under them, three equal lanes into the doorway (scale .6)
+// Strip (880 × 180): glyphs in a row with their names under them, three equal lanes under the names that rise
+// into the mark (scale .64, left edge at x = 766 from y = 15 to 163) and end on it at 60, 100 and 140
 const COLS = [48, 218, 388];
-const SDOOR = { x: 771, y: 4, s: 0.6 };
+const SMARK_AT = { x: 766, y: 2, s: 0.64 };
 const LANES = [
-  "M48 120C48 160 88 166 168 166H773",
-  "M218 120C218 156 258 162 338 162H773",
-  "M388 120C388 152 428 158 508 158H773",
+  "M48 120C48 160 88 166 168 166H590C680 166 680 140 766 140",
+  "M218 120C218 156 258 162 338 162H590C680 162 680 100 766 100",
+  "M388 120C388 152 428 158 508 158H590C680 158 680 60 766 60",
 ];
 ---
 <div class="hd" aria-hidden="true">
   <svg class="hd-wide" viewBox="0 0 520 176" width="520" height="176" focusable="false">
-    {/* The doorway: the leaf's fill under the full mark's outline, then the threshold */}
-    <g transform={`translate(${DOOR.x} ${DOOR.y}) scale(${DOOR.s})`}>
-      <path class="hd-leaf" d={LEAF} />
-      <path class="hd-door" d={MARK} />
-    </g>
-    <rect class="hd-sill" x={DOOR.x} y="170" width="107" height="3" />
-
     {LINES.map((d) => <path class="hd-line" d={d} pathLength="100" />)}
+
+    {/* The sivak.ai mark, exactly as in the header logo, over the hairlines' round ends */}
+    <path class="hd-mark" d={MARK} transform={`translate(${MARK_AT.x} ${MARK_AT.y}) scale(${MARK_AT.s})`} />
 
     {
       pillars.map((pillar, i) => (
@@ -84,13 +78,9 @@ const LANES = [
   </svg>
 
   <svg class="hd-strip" viewBox="0 0 880 180" width="880" height="180" focusable="false">
-    <g transform={`translate(${SDOOR.x} ${SDOOR.y}) scale(${SDOOR.s})`}>
-      <path class="hd-leaf" d={LEAF} />
-      <path class="hd-door" d={MARK} />
-    </g>
-    <rect class="hd-sill" x={SDOOR.x} y="173" width="107" height="3" />
-
     {LANES.map((d) => <path class="hd-line" d={d} />)}
+
+    <path class="hd-mark" d={MARK} transform={`translate(${SMARK_AT.x} ${SMARK_AT.y}) scale(${SMARK_AT.s})`} />
 
     {
       pillars.map((pillar, i) => (
@@ -130,10 +120,7 @@ const LANES = [
   .hd-wide .hd-glyph :is(rect, circle, path) { stroke-width: 2.9; }
   .hd-strip .hd-glyph :is(rect, circle, path) { stroke-width: 2.4; }
   .hd-line { fill: none; stroke: var(--ink); stroke-width: 1; stroke-opacity: .4; stroke-linecap: round; }
-  /* 1.5 units once the mark is scaled down to .6 */
-  .hd-door { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
-  .hd-leaf { fill: var(--ink); }
-  .hd-sill { fill: var(--ink); }
+  .hd-mark { fill: var(--ink); stroke: none; }
   .hd-label { font-family: var(--font); font-size: 17px; font-weight: 560; font-stretch: 88%; fill: var(--ink-2); }
   .hd-label-s { text-anchor: middle; }
 
@@ -151,12 +138,9 @@ const LANES = [
   @media (prefers-reduced-motion: no-preference) and (min-width: 1180px) {
     .hd-wide .hd-glyph :is(rect, circle, path) { stroke-dasharray: 100; animation: hd-draw 1.1s cubic-bezier(.45, 0, .25, 1) 0s 1 both; }
     .hd-wide .hd-line { stroke-dasharray: 100; animation: hd-draw 1.3s cubic-bezier(.45, 0, .25, 1) .9s 1 both; }
-    .hd-wide .hd-door { animation: hd-ink 1.1s ease-in-out 1.9s 1 both; }
-    .hd-wide .hd-leaf { animation: hd-fill 1.1s ease-in-out 1.9s 1 both; }
-    .hd-wide .hd-sill { animation: hd-fill .4s ease-out 3s 1 both; }
+    .hd-wide .hd-mark { animation: hd-ink 1.5s ease-in-out 1.9s 1 both; }
   }
 
   @keyframes hd-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
   @keyframes hd-ink { from { opacity: .15; } to { opacity: 1; } }
-  @keyframes hd-fill { from { opacity: 0; } to { opacity: 1; } }
 </style>
