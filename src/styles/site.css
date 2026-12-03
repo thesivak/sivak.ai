@@ -624,12 +624,19 @@ html:has(.enq[open]) { overflow: hidden; }
 
 /* Page transitions: a short crossfade between pages instead of a hard wipe. Native cross-document view
    transitions, the site stays multi-page (no client router). Browsers without support and anyone who prefers
-   reduced motion keep the instant navigation. The header is not named on purpose: the open mobile menu sits
-   inside it and would be morphed along with it. */
+   reduced motion keep the instant navigation.
+   The header is named, so it stays put while the page under it crossfades; the open mobile menu sits inside
+   it, so an open header is not (and src/lib/navigation.ts skips the transition then). The footer is not
+   named: it is at a different height on every page and would slide in from off screen. A pillar's heading
+   gets its name (pillar-ai, pillar-software, pillar-security) from src/lib/navigation.ts for one navigation
+   at a time, so the clicked row grows into the service page's title. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-  ::view-transition-old(root),
-  ::view-transition-new(root) { animation-duration: .2s; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation-duration: .25s; animation-timing-function: cubic-bezier(.25, 1, .5, 1); }
+  .top { view-transition-name: site-header; }
+  .top.is-open { view-transition-name: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -58,7 +58,7 @@ const jsonLd = [
     <div class="wrap service-grid">
       <div class="service-copy">
         <p class="crumb"><a href={localePath(lang)}>sivak.ai</a><span aria-hidden="true">/</span>{page.name}</p>
-        <h1 class="display display-2" id="hero-title">{page.title}</h1>
+        <h1 class="display display-2" id="hero-title" data-vt-name={`pillar-${page.key}`}>{page.title}</h1>
         <p class="lead">{page.lead}</p>
         <div class="actions">
           <EnquiryButton label={page.cta.label} area={page.cta.area} place="hero" />
@@ -102,7 +102,7 @@ const jsonLd = [
         {
           others.map((service) => (
             <li class="index-row">
-              <h3 class="index-name"><a href={service.path}>{service.name}</a></h3>
+              <h3 class="index-name" data-vt-name={`pillar-${service.key}`}><a href={service.path}>{service.name}</a></h3>
               <p class="index-text">{service.summary}</p>
             </li>
           ))
