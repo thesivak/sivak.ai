@@ -8,7 +8,7 @@ export type ServiceKey = "ai" | "software" | "security";
 export type Area = ServiceKey | "unsure";
 
 /** A sample deliverable shown as a document: an agent's permissions, a release report, a test finding.
-    Always labelled as an illustration (shared.sample), never presented as a client's real output. */
+    Never presented as a client's real output; its caption says what it is. */
 export type Sheet = {
   /** What the reader is looking at, e.g. "Example of a finding from a test report" */
   caption: string;
@@ -57,7 +57,7 @@ export type Gain = {
   lead: string;
   /** The routine, for screen readers: the table's name */
   routine: string;
-  /** Labels the figure as an illustration */
+  /** Names the routine the figure shows */
   tag: string;
   /** The step, today, with an agent */
   columns: [string, string, string];
@@ -142,16 +142,64 @@ export type Site = {
     /** Right under the hero: the three pillars as equal entries, each described by the client's problem.
         The rows are the services themselves (name, path), `items` gives each its problem and points. */
     paths: { id: string; title: string; lead: string; items: Record<ServiceKey, { text: string; points: string[] }> };
+    /** The hero's schematic (src/components/site/HeroConsole.astro): one request through the three pillars, the
+        security review last, then live data behind a person's approval. Scrolling drives it beat by beat. */
+    console: {
+      ariaLabel: string;
+      title: string;
+      tabsLabel: string;
+      /** Under the readout while the hero rests: what scrolling does */
+      hint: string;
+      /** The readout beside the slogan, one per beat: at rest, the three layers, the approval */
+      beats: [string, string, string, string, string];
+      /** The console's summary line at rest */
+      summary: string;
+      layers: {
+        ai: { tab: string; tag: string; nodes: [string, string, string]; summary: string };
+        software: { tab: string; tag: string; nodes: [string, string, string]; summary: string };
+        security: { tab: string; tag: string; checks: [string, string][]; summary: string };
+      };
+      output: { target: string; status: string; gate: string; summary: string };
+    };
+    /** Under the hero: the AI page's routine (its "gain" block) drawn as a route while the visitor scrolls. */
+    route: {
+      title: string;
+      lead: string;
+      /** "Step" in the readout "Step 03 / 05" */
+      step: string;
+      /** The stamp on the last step, which stays with a person */
+      decides: string;
+    };
+    /** Two sample deliverables to inspect: the software page's release report (its sheet) with what each check
+        means, and a security review before go-live, marked in red. Never presented as a client's real output. */
+    exhibits: {
+      title: string;
+      lead: string;
+      release: { eyebrow: string; title: string; text: string; hint: string; done: string; details: string[]; link: Link };
+      review: {
+        eyebrow: string;
+        title: string;
+        text: string;
+        hint: string;
+        caption: string;
+        document: string;
+        /** The configuration as it was submitted; `finding` = the number of the finding that marks the row */
+        rows: { label: string; value: string; finding?: number; fixed?: string }[];
+        findings: { title: string; attack: string; fix: string }[];
+        status: string;
+        legend: string;
+        link: Link;
+      };
+    };
     why: { id: string; title: string; lead?: string; items: { title: string; text: string }[] };
     process: { id: string; title: string; lead: string; steps: Step[]; link?: Link };
-    /** Who is responsible for what on a project: a description of the way we work, not of the team's size */
-    roles: { id: string; title: string; lead: string; items: { title: string; text: string }[]; link?: Link };
     questions: { id: string; title: string; items: Question[] };
     contact: { id: string; title: string; lead: string; cta: Cta[] };
   };
   services: Service[];
   shared: {
-    sample: string;
+    /** The local time readout in the closing band */
+    localTime: string;
     questionsTitle: string;
     otherServices: string;
     saveContact: string;

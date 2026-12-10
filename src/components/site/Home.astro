@@ -1,18 +1,27 @@
 ---
+import "@/styles/home.css";
 import Shell from "./Shell.astro";
 import Questions from "./Questions.astro";
 import Steps from "./Steps.astro";
 import ContactBlock from "./ContactBlock.astro";
 import EnquiryButton from "./EnquiryButton.astro";
+import HeroConsole from "./HeroConsole.astro";
 import HeroDiagram from "./HeroDiagram.astro";
 import { localePath, type Locale } from "@/i18n/config";
 import { MOVED_SECTIONS, SECTION_IDS } from "@/i18n/sections";
 import { homeJsonLd } from "@/lib/site";
-import { getSite } from "@/site";
+import { getSite, type Gain, type Section } from "@/site";
 
-// The home page: a signpost to the three pillars (src/site/{cs,en}.ts → services), each as an equal entry
-// described by the client's problem, then why one company for all three, how a project runs and who is
-// responsible for what, questions and the enquiry. Each pillar's sample deliverable is on its own page.
+// The home page (December 2026), one engineered drawing from top to bottom: drafting paper, white technical sheets,
+// navy ink for everything we build and one crimson kept for what the security review marks.
+//   1. a pinned hero: the approved slogan beside an instrument (HeroConsole) that the scrollbar drives through four
+//      beats: AI agents draft, custom software connects and tests, the security review checks, a person approves
+//   2. the scroll moment: the AI page's routine (an order from an emailed PDF to the ERP) drawn as a route in navy
+//      ink, one step per stretch of scroll, ending on the step a person confirms; the other routines as tabs
+//   3. the three pillars as equal entries (each to its page), then two deliverables to inspect: the software
+//      page's release report and a security review marked in red pen
+//   4. why one company, how a project runs, questions, and the closing contact band in graphite
+// Every section id the language switch knows (src/i18n/sections.ts) is kept; the new parts carry no section id.
 interface Props {
   lang: Locale;
 }
@@ -22,36 +31,106 @@ const h = t.home;
 const other: Locale = lang === "cs" ? "en" : "cs";
 const services = t.services.map((service) => ({ name: service.name, description: service.summary, path: service.path }));
 const moved = MOVED_SECTIONS[lang];
+
+// The routine and the release report come from the pillar pages, so the home page never tells a different story
+const ai = t.services.find((service) => service.key === "ai")!;
+const software = t.services.find((service) => service.key === "software")!;
+const security = t.services.find((service) => service.key === "security")!;
+const gain = ai.blocks.find((block): block is Extract<Section, { kind: "gain" }> => block.kind === "gain") as Gain & { kind: "gain" };
+const serviceLinks = { ai: ai.path, software: software.path, security: security.path };
+const r = h.route;
+const x = h.exhibits;
+const pad = (n: number) => String(n).padStart(2, "0");
+const label = (who: "agent" | "person") => (who === "agent" ? gain.agent : gain.person);
+const beats = h.console.beats;
 ---
 <Shell lang={lang} title={h.metadata.title} description={h.metadata.description} path={localePath(lang)} twinPath={localePath(other)} jsonLd={[homeJsonLd(lang, services)]}>
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap">
-      <h1 class="display" id="hero-title">{h.hero.title.map((line) => <span>{line} </span>)}</h1>
-      {/* The lead and the buttons, and beside them (from 1180 px) the drawing of the three pillars and the doorway */}
-      <div class="hero-row">
-        <div class="hero-copy">
+  {/* 1 ——— The hero, pinned: src/components/site/home/home.ts drives the console through its four beats */}
+  <section class="hero stage stage-hero" data-stage="hero" aria-labelledby="hero-title">
+    <div class="stage-pin">
+      <div class="stage-bg" aria-hidden="true"><div class="stage-grid" data-hero-grid></div></div>
+      <div class="wrap stage-cockpit">
+        <div class="stage-copy">
+          <h1 class="display stage-title" id="hero-title">{h.hero.title.map((line, i) => <span>{i ? line : `${line} `}</span>)}</h1>
           <p class="lead">{h.hero.lead}</p>
           <div class="actions">
             <EnquiryButton label={h.hero.cta.label} area={h.hero.cta.area} place="hero" />
             <a class="link" href={h.hero.secondary.href}>{h.hero.secondary.label}</a>
           </div>
+          {/* Which beat the scrollbar is driving: one segment per beat, the beat's name, the hint at rest */}
+          <div class="readout" aria-hidden="true" data-readout>
+            <ol class="readout-rail">{beats.slice(1).map(() => <li><span></span></li>)}</ol>
+            <p class="readout-beat" data-readout-beat data-beats={JSON.stringify(beats)}>{beats.at(-1)}</p>
+            <p class="readout-hint">{h.console.hint}</p>
+          </div>
         </div>
-        <HeroDiagram labels={h.hero.diagram} />
+        <div class="stage-visual">
+          <HeroConsole console={h.console} diagram={h.hero.diagram} links={serviceLinks} />
+        </div>
       </div>
     </div>
   </section>
 
-  {/* The three pillars, equal: each row is the service's name and the client's problem, linking to its page */}
-  <section class="band band-sheet" id={h.paths.id} aria-labelledby={`${h.paths.id}-title`}>
+  {/* 2 ——— The scroll moment: one order's route, drawn step by step */}
+  <section class="route" aria-labelledby="route-title">
+    <div class="wrap route-intro">
+      <h2 class="route-title" id="route-title" data-reveal>{r.title}</h2>
+      <div class="route-head" data-reveal style="--i: 1">
+        <p class="lead">{r.lead}</p>
+        <p class="route-scale">{gain.scale}</p>
+      </div>
+    </div>
+
+    <div class="stage stage-route" data-stage="route" style={`--steps: ${gain.steps.length}`}>
+      <div class="stage-pin route-pin">
+        <div class="wrap route-grid">
+          <div class="route-side">
+            <p class="route-tag">{gain.tag}</p>
+            <p class="route-count" aria-hidden="true">{r.step} <span class="hud-num" data-route-count>01</span> / {pad(gain.steps.length)}</p>
+            <ol class="route-bars" aria-hidden="true">{gain.steps.map(() => <li />)}</ol>
+            <p class="route-now" aria-live="polite"><span class="route-now-who" data-route-who data-who={gain.steps[0].withAgent}>{label(gain.steps[0].withAgent)}</span> <span data-route-now>{gain.steps[0].task}</span></p>
+            <p class="route-note">{gain.note}</p>
+          </div>
+          <div class="route-sheet">
+            <svg class="route-svg" aria-hidden="true" focusable="false">
+              <g class="route-ghost"></g>
+              <g class="route-ink"></g>
+              <g class="route-nodes"></g>
+              <g class="route-rider"><circle r="10" class="route-halo"></circle><circle r="4.5"></circle></g>
+            </svg>
+            <ol class="route-steps" aria-label={gain.routine}>
+              {
+                gain.steps.map((step, i) => (
+                  <li class="route-step" data-who={step.withAgent}>
+                    <span class="route-num" aria-hidden="true">{pad(i + 1)}</span>
+                    <span class="route-task">{step.task}</span>
+                    <span class="route-who">{label(step.withAgent)}</span>
+                    {i === gain.steps.length - 1 && <span class="route-stamp">{r.decides}</span>}
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 3 ——— The three pillars, equal: each row is the service's name and the client's problem, linking to its page */}
+  <section class="band band-sheet paths" id={h.paths.id} aria-labelledby={`${h.paths.id}-title`}>
     <div class="wrap">
-      <div class="head">
-        <h2 class="h2" id={`${h.paths.id}-title`}>{h.paths.title}</h2>
-        <p class="lead">{h.paths.lead}</p>
+      <div class="paths-head">
+        <div class="head" data-reveal>
+          <h2 class="h2" id={`${h.paths.id}-title`}>{h.paths.title}</h2>
+          <p class="lead">{h.paths.lead}</p>
+        </div>
+        {/* The drawing of the three pillars and the doorway; it draws itself once it is seen */}
+        <div class="paths-drawing" data-reveal><HeroDiagram labels={h.hero.diagram} /></div>
       </div>
       <ul class="index">
         {
-          t.services.map((service) => (
-            <li class="index-row">
+          t.services.map((service, i) => (
+            <li class="index-row" data-reveal style={`--i: ${i}`}>
               <h3 class="index-name"><a href={service.path}>{service.name}</a></h3>
               <p class="index-text">{h.paths.items[service.key].text}</p>
               <ul class="index-items">{h.paths.items[service.key].points.map((point) => <li>{point}</li>)}</ul>
@@ -62,35 +141,90 @@ const moved = MOVED_SECTIONS[lang];
     </div>
   </section>
 
+  {/* Security review marked in red pen before go-live */}
+  <section class="band exhibits" aria-labelledby="review-title">
+    <div class="wrap">
+      <article class="exhibit exhibit-review exhibit-solo" data-review data-active="">
+        <div class="exhibit-copy">
+          <div data-reveal>
+            <p class="eyebrow eyebrow-red">{x.review.eyebrow}</p>
+            <h2 class="h2 exhibit-title" id="review-title">{x.review.title}</h2>
+            <p class="exhibit-text">{x.review.text}</p>
+            <p class="report-hint">{x.review.hint}</p>
+          </div>
+          <ol class="findings" data-reveal style="--i: 1">
+            {
+              x.review.findings.map((finding, i) => (
+                <li class="finding">
+                  <h3 class="finding-title">
+                    <button type="button" data-finding={String(i + 1)} aria-pressed="false"><span class="finding-num" aria-hidden="true">{i + 1}</span>{finding.title}</button>
+                  </h3>
+                  <p class="finding-attack">{finding.attack}</p>
+                  <p class="finding-fix">{finding.fix}</p>
+                </li>
+              ))
+            }
+          </ol>
+          <p class="exhibit-link"><a class="link" href={x.review.link.href}>{x.review.link.label}</a></p>
+        </div>
+        <div class="exhibit-doc">
+          <figure class="doc redline" data-reveal style="--i: 1">
+            <figcaption class="doc-caption">{x.review.caption}</figcaption>
+            <div class="doc-body">
+              <p class="doc-title">{x.review.document}</p>
+              <dl class="redline-rows">
+                {
+                  x.review.rows.map((row) => (
+                    <div class="redline-row" data-mark={row.finding}>
+                      <dt>{row.label}</dt>
+                      <dd>
+                        {
+                          row.fixed ? (
+                            <>
+                              <span class="redline-mark">
+                                <del>{row.value}</del>
+                                <svg class="redline-ring" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                                  <path pathLength="1" d="M26 12C60 3 150 2 184 12c16 6 16 30 0 38-36 10-130 10-166 0C2 44 2 22 14 15c8-4 20-6 34-7" />
+                                </svg>
+                              </span>{" "}
+                              <ins>{row.fixed}</ins>
+                            </>
+                          ) : (
+                            row.value
+                          )
+                        }
+                      </dd>
+                      {row.finding && <span class="redline-num" aria-hidden="true">{row.finding}</span>}
+                    </div>
+                  ))
+                }
+              </dl>
+              <p class="redline-status">{x.review.status}</p>
+            </div>
+          </figure>
+          <p class="redline-legend">{x.review.legend}</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  {/* 4 ——— Why one company, how a project runs, questions, contact */}
   <section class="band" id={h.why.id} aria-labelledby={`${h.why.id}-title`}>
     <div class="wrap">
-      <div class="head">
+      <div class="head" data-reveal>
         <h2 class="h2" id={`${h.why.id}-title`}>{h.why.title}</h2>
         {h.why.lead && <p class="lead">{h.why.lead}</p>}
       </div>
       <ul class:list={["points", h.why.items.length % 3 === 0 ? "points-3" : "points-4"]}>
-        {h.why.items.map((item) => <li><h3 class="h3">{item.title}</h3><p>{item.text}</p></li>)}
+        {h.why.items.map((item, i) => <li data-reveal style={`--i: ${i}`}><h3 class="h3">{item.title}</h3><p>{item.text}</p></li>)}
       </ul>
     </div>
   </section>
 
   <Steps id={h.process.id} title={h.process.title} lead={h.process.lead} steps={h.process.steps} link={h.process.link} />
 
-  <section class="band" id={h.roles.id} aria-labelledby={`${h.roles.id}-title`}>
-    <div class="wrap">
-      <div class="head">
-        <h2 class="h2" id={`${h.roles.id}-title`}>{h.roles.title}</h2>
-        <p class="lead">{h.roles.lead}</p>
-      </div>
-      <ul class:list={["points", h.roles.items.length % 3 === 0 ? "points-3" : "points-4"]}>
-        {h.roles.items.map((item) => <li><h3 class="h3">{item.title}</h3><p>{item.text}</p></li>)}
-      </ul>
-      {h.roles.link && <p class="actions"><a class="link" href={h.roles.link.href}>{h.roles.link.label}</a></p>}
-    </div>
-  </section>
-
   <Questions id={h.questions.id} title={h.questions.title} items={h.questions.items} />
-  <ContactBlock lang={lang} id={h.contact.id} title={h.contact.title} lead={h.contact.lead} actions={h.contact.cta} />
+  <ContactBlock lang={lang} id={h.contact.id} title={h.contact.title} lead={h.contact.lead} actions={h.contact.cta} ink />
   {/* A section link in the other language's words ("/en#sluzby") lands on this page's section; a link to a
       section that moved to a service page (an old "/#pro-koho") goes on to that page's section */}
   <script is:inline define:vars={{ sectionIds: SECTION_IDS, movedSections: moved, lang }}>
@@ -113,5 +247,8 @@ const moved = MOVED_SECTIONS[lang];
       normalizeHash();
       window.addEventListener("hashchange", normalizeHash);
     })();
+  </script>
+  <script>
+    import "./home/home";
   </script>
 </Shell>

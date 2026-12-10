@@ -1,16 +1,15 @@
 ---
 import type { Sheet } from "@/site";
 
-// A sample deliverable, set as the document it is: a title line and labelled rows.
+// A sample deliverable, set as the document it is: a title line and labelled rows. Its caption names what it is
+// ("Example of a release report"); no extra disclaimer next to it.
 interface Props {
   sheet: Sheet;
-  /** "Illustrative example" */
-  note: string;
 }
-const { sheet, note } = Astro.props;
+const { sheet } = Astro.props;
 ---
 <figure class="sheet">
-  <figcaption>{sheet.caption}<span>{note}</span></figcaption>
+  <figcaption>{sheet.caption}</figcaption>
   <div class="sheet-body">
     <p class="sheet-title">{sheet.title}</p>
     {sheet.severity && <p class="sheet-severity">{sheet.severity}</p>}

@@ -1,0 +1,120 @@
+---
+import type { Site } from "@/site";
+
+// The hero's instrument: one request drawn through the three pillars on a white technical sheet. AI agents draft it,
+// custom software connects and tests it, the security review (the only crimson on the sheet) checks it before live
+// data, and a person approves the entry. On a pinned hero the scrollbar drives it beat by beat
+// (src/components/site/home/home.ts); without script, on a phone or with reduced motion it is shown whole.
+// Every label comes from src/site/{cs,en}.ts.
+interface Props {
+  console: Site["home"]["console"];
+  diagram: Site["home"]["hero"]["diagram"];
+  links: { ai: string; software: string; security: string };
+}
+
+const { console: c, diagram, links } = Astro.props;
+const arrow = '<path d="M1 6h15M12 2.5 15.5 6 12 9.5" />';
+---
+<figure class="hc" data-hero-console data-beat="4" aria-label={c.ariaLabel}>
+  <div class="hc-bar">
+    <p class="hc-title">{c.title}</p>
+    <div class="hc-tabs" role="group" aria-label={c.tabsLabel}>
+      <button type="button" class="hc-tab" data-console-tab="ai" aria-pressed="false">{c.layers.ai.tab}</button>
+      <button type="button" class="hc-tab" data-console-tab="software" aria-pressed="false">{c.layers.software.tab}</button>
+      <button type="button" class="hc-tab hc-tab-red" data-console-tab="security" aria-pressed="false">{c.layers.security.tab}</button>
+    </div>
+  </div>
+
+  <div class="hc-body">
+    {/* The vertical bus: a dashed track, the ink signal, its crimson stretch through the security layer, the rider */}
+    <svg class="hc-bus" aria-hidden="true" focusable="false">
+      <line class="hc-bus-track" x1="14" x2="14" />
+      <line class="hc-bus-ink" data-bus="ink" x1="14" x2="14" />
+      <line class="hc-bus-red" data-bus="red" x1="14" x2="14" />
+      <line class="hc-bus-ink" data-bus="out" x1="14" x2="14" />
+      <g data-bus-nodes></g>
+      <g class="hc-rider" data-bus-rider><circle class="hc-rider-halo" r="9"></circle><circle r="4"></circle></g>
+    </svg>
+
+    <div class="hc-stack">
+      <a class="hl hl-ai" href={links.ai} data-console-layer="ai" data-summary={c.layers.ai.summary}>
+        <div class="hl-head">
+          <span class="hl-idx" aria-hidden="true">01</span>
+          <span class="hl-name">{diagram.agent}</span>
+          <span class="hl-tag">{c.layers.ai.tag}</span>
+          <svg class="hl-tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
+        </div>
+        <div class="hl-flow" data-trace>
+          {
+            c.layers.ai.nodes.map((node, i) => (
+              <>
+                <span class:list={["hchip", i === c.layers.ai.nodes.length - 1 && "hchip-end"]} data-chip>{node}</span>
+                {i < c.layers.ai.nodes.length - 1 && <svg class="harrow" viewBox="0 0 18 12" aria-hidden="true" focusable="false" set:html={arrow} />}
+              </>
+            ))
+          }
+          <span class="hl-trace" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <a class="hl hl-software" href={links.software} data-console-layer="software" data-summary={c.layers.software.summary}>
+        <div class="hl-head">
+          <span class="hl-idx" aria-hidden="true">02</span>
+          <span class="hl-name">{diagram.software}</span>
+          <span class="hl-tag">{c.layers.software.tag}</span>
+          <svg class="hl-tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
+        </div>
+        <div class="hl-flow" data-trace>
+          {
+            c.layers.software.nodes.map((node, i) => (
+              <>
+                <span class:list={["hchip", i === c.layers.software.nodes.length - 1 && "hchip-end hchip-test"]} data-chip>
+                  {i === c.layers.software.nodes.length - 1 && <span class="hchip-ok" aria-hidden="true"></span>}
+                  {node}
+                </span>
+                {i < c.layers.software.nodes.length - 1 && <svg class="harrow" viewBox="0 0 18 12" aria-hidden="true" focusable="false" set:html={arrow} />}
+              </>
+            ))
+          }
+          <span class="hl-trace" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <a class="hl hl-security" href={links.security} data-console-layer="security" data-summary={c.layers.security.summary}>
+        <div class="hl-head">
+          <span class="hl-idx" aria-hidden="true">03</span>
+          <span class="hl-name">{diagram.security}</span>
+          <span class="hl-tag">{c.layers.security.tag}</span>
+          <svg class="hl-tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
+        </div>
+        <ul class="hl-checks" data-checks>
+          {
+            c.layers.security.checks.map(([check, verdict]) => (
+              <li class="hcheck" data-check>
+                <span class="hcheck-name">{check}</span>
+                <span class="hcheck-verdict">{verdict}</span>
+              </li>
+            ))
+          }
+          <li class="hl-scan" aria-hidden="true" data-scan></li>
+        </ul>
+      </a>
+
+      <div class="hout" data-console-layer="output" data-summary={c.output.summary}>
+        <span class="hout-lock" aria-hidden="true">
+          <svg viewBox="0 0 16 16" focusable="false"><path d="M4.5 7V5.2a3.5 3.5 0 0 1 7 0V7M3.5 7h9v6.5h-9z" /></svg>
+        </span>
+        <span class="hout-target">{c.output.target}</span>
+        <span class="hout-status">{c.output.status}</span>
+        <span class="hout-seal" data-seal>
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" /></svg>
+          {c.output.gate}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <figcaption class="hc-foot">
+    <span class="hc-summary" data-console-summary data-default={c.summary}>{c.summary}</span>
+  </figcaption>
+</figure>
