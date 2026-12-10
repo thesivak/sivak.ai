@@ -35,20 +35,6 @@ export const LADDER: Step[] = [
   },
 ];
 
-/** Co neděláme: čtyři věci, které u nás klient nekoupí. Úvodní stránka i /jak-pracujeme. */
-export const NOT_DOING_ID = "co-nedelame";
-export const NOT_DOING = {
-  kind: "points",
-  title: "Co neděláme",
-  lead: "Čtyři věci, které u nás nekoupíte. Podle nich poznáte, co od nás čekat.",
-  items: [
-    { title: "Nestavíme bez návratnosti", text: "Když odhad nevyjde, řekneme vám to a projekt nezačneme. Je lepší to vědět z jedné stránky než po měsících práce." },
-    { title: "Nenecháme vás s prototypem", text: "Ukázka, která funguje jen na prezentaci, žádnou práci neušetří. Agenta dovedeme do provozu a staráme se o něj dál." },
-    { title: "Nepřeskakujeme bezpečnost", text: "Agent se k vašim datům nedostane, dokud se ho nepokusíme zneužít sami. Ani když spěcháte." },
-    { title: "Neprodáváme nástroje místo výsledku", text: "Nedostanete licenci ani platformu, kterou si máte zavést sami. Dostanete odvedenou práci, která se dá změřit." },
-  ],
-} satisfies Block;
-
 /** Tři oborové stránky; odkazuje na ně sekce „AI podle oboru“ na /ai-reseni a stránky mezi sebou. */
 export const INDUSTRIES = {
   manufacturing: {
@@ -127,8 +113,8 @@ export const HOME_STARTERS: IndexItem[] = [
   { ...OFFERS.invoices, href: at("commerce") },
 ];
 
-/** Ilustrační scénář: jaké úlohy může tým AI agentů převzít v softwarové firmě a jak je nastavený. Není to popis
-    konkrétní zakázky ani tvrzení o nasazení; stránky to u něj výslovně říkají. Bez provozních čísel. */
+/** Modelový scénář: jaké úlohy může tým AI agentů převzít v softwarové firmě a jak je nastavený. Není to popis
+    konkrétní zakázky ani tvrzení o nasazení; Bez provozních čísel. */
 export const CASE = {
   columns: ["Agent", "Co dělá", "Jak je nastavený"] as [string, string, string],
   agents: [
@@ -238,15 +224,3 @@ export const PROCESS: Step[] = [
   { title: "Předání a provoz", text: "Předáme výstupy a dohodnutou dokumentaci. Pokud se dohodneme, systém dál provozujeme a rozvíjíme, nebo po opravách zopakujeme test." },
 ];
 
-/** Kdo za co na zakázce odpovídá: popis postupu, ne počet ani složení týmu. Úvodní stránka a /jak-pracujeme. */
-export const ROLES = {
-  id: "kdo-za-co",
-  title: "Kdo za co na zakázce odpovídá",
-  lead: "Popisujeme, jak je práce na zakázce rozdělená, ne kolik nás je. Kdo jednotlivé role u vaší zakázky zastává, domluvíme na začátku spolupráce.",
-  items: [
-    { title: "Vedení zakázky", text: "Je vaším kontaktem po celou dobu. Hlídá rozsah, termíny a změny zadání a připraví rozhodnutí na konci každé fáze." },
-    { title: "Návrh a vývoj", text: "Navrhuje řešení a napojení na vaše systémy a staví ho. Každá změna v kódu projde kontrolou a nasazuje ji člověk." },
-    { title: "Bezpečnostní kontrola", text: "Prověřuje, co jsme postavili, dřív než se to dostane k ostrým datům. U samostatných prověrek dohaduje rozsah a vysvětluje nálezy vedení i IT." },
-    { title: "Provoz", text: "Po spuštění hlídá, aktualizuje a upravuje, co provozujeme. Postup při chybě a kontakty domluvíme předem ve smlouvě." },
-  ],
-};

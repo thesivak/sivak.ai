@@ -5,7 +5,6 @@ export const SECTION_IDS: readonly Record<Locale, string>[] = [
   { cs: "co-delame", en: "what-we-do" },
   { cs: "proc-sivak-ai", en: "why-sivak-ai" },
   { cs: "postup", en: "process" },
-  { cs: "kdo-za-co", en: "who-does-what" },
   { cs: "otazky", en: "faq" },
   { cs: "kontakt", en: "contact" },
 ];
@@ -26,7 +25,6 @@ export const PAGE_SECTION_IDS: readonly Record<Locale, string>[] = [
   { cs: "spolecny-postup", en: "shared-process" },
   { cs: "faze", en: "phases" },
   { cs: "zasady", en: "principles" },
-  { cs: "co-nedelame", en: "what-we-dont-do" },
   { cs: "tri-cesty", en: "three-paths" },
   // About us and how we measure results
   { cs: "vysledek", en: "result" },
@@ -72,7 +70,7 @@ const MOVED: { ids: Record<Locale, string>; page: Record<Locale, string>; aliase
   { ids: { cs: "pro-koho", en: "who-we-work-for" }, page: { cs: "/ai-reseni", en: "/en/ai-solutions" } },
   { ids: { cs: "sluzby", en: "services" }, page: { cs: "/ai-reseni", en: "/en/ai-solutions" } },
   { ids: { cs: "z-praxe", en: "in-practice" }, page: { cs: "/ai-reseni", en: "/en/ai-solutions" }, aliases: ["case-study"] },
-  { ids: { cs: "co-nedelame", en: "what-we-dont-do" }, page: { cs: "/jak-pracujeme", en: "/en/how-we-work" } },
+  { ids: { cs: "zasady", en: "principles" }, page: { cs: "/jak-pracujeme", en: "/en/how-we-work" }, aliases: ["co-nedelame", "what-we-dont-do"] },
 ];
 /** For each home page: a moved section's id, in either language, → its new place in this language. */
 export const MOVED_SECTIONS: Record<Locale, Record<string, string>> = {
@@ -114,6 +112,8 @@ export const RENAMED_SECTION_IDS: Record<string, Pair> = {
   "case-study": { cs: "z-praxe", en: "in-practice" },
   "bezpecnostni-proverka": { cs: "tri-cesty", en: "three-paths" },
   "security-review": { cs: "tri-cesty", en: "three-paths" },
+  "co-nedelame": { cs: "zasady", en: "principles" },
+  "what-we-dont-do": { cs: "zasady", en: "principles" },
 };
 
 /** The fragment to carry to the page's version in `lang`: the section's id in that language, an id both

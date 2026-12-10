@@ -139,10 +139,8 @@ for (const [lang, site] of [["cs", cs], ["en", en]]) {
     assert.deepEqual(hero.secondary, lang === "cs" ? { href: "/jak-pracujeme", label: "Jak pracujeme" } : { href: "/en/how-we-work", label: "How we work" });
     // The home page is a signpost: the samples are on the pillar pages, not here
     assert.ok(!("samples" in site.home));
-    assert.equal(site.shared.sample, lang === "cs" ? "Ilustrační ukázka" : "Illustrative example");
-    // The roles say what a role does, never how many people there are
-    assert.match(site.home.roles.lead, lang === "cs" ? /ne kolik nás je/u : /not how many of us there are/u);
-    assert.equal(site.home.roles.items.length, 4);
+    // No "who does what" section any more (December 2026), on the home page or on how we work
+    assert.ok(!("roles" in site.home));
     assert.equal(site.home.process.steps.length, 4);
     assert.ok(site.home.questions.items.length >= 5);
   });
@@ -231,7 +229,7 @@ test("no placeholders and no unconfirmed values in the copy", () => {
 test("what we do not do, the named method and the typical situations are in the copy", () => {
   // What we do not do, on how we work, in both languages; the ladder of the AI page has four phases from zero
   for (const [site, page] of [[cs, pages.process], [en, pagesEn.process]]) {
-    assert.ok(page.sections.some((section) => section.id === (site === cs ? "co-nedelame" : "what-we-dont-do") && section.items.length === 4));
+    assert.ok(page.sections.some((section) => section.id === (site === cs ? "zasady" : "principles") && section.items.length === 6));
     const ai = site.services.find((service) => service.key === "ai");
     assert.equal(ai.steps.items.length, 4);
     assert.equal(ai.steps.from, 0);
@@ -285,8 +283,10 @@ for (const [lang, site, word] of [["cs", cs, /ilustrační/iu], ["en", en, /illu
     assert.doesNotMatch(JSON.stringify(gain), /bezpečn|útok|zaútoč|security|attack/iu);
     // No figures at all (December 2026): who does which step, the scale in words, the real numbers from the client
     assert.doesNotMatch(JSON.stringify(gain), /\d/u);
-    assert.match(gain.tag, word);
-    assert.match(gain.note, word);
+    // No "illustrative" disclaimer (December 2026): the tag names the routine, the note says what is not measured
+    assert.doesNotMatch(gain.tag, word);
+    assert.doesNotMatch(gain.note, word);
+    assert.match(gain.note, lang === "cs" ? /ne naměřené časy/u : /not measured times/u);
     assert.match(gain.scale, lang === "cs" ? /Konkrétní čísla spočítáme z vašich objemů/u : /We calculate the real figures from your volumes/u);
     // The agent takes over steps, a person still confirms: the last step stays with a person
     assert.ok(gain.steps.length >= 4);

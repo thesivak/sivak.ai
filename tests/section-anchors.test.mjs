@@ -12,7 +12,7 @@ const { SECTION_IDS, PAGE_SECTION_IDS, SHARED_SECTION_IDS, UNPAIRED_SECTION_IDS,
 const contentPages = { cs: (await bundle('src/site/pages.ts')).pages, en: (await bundle('src/site/pages-en.ts')).pagesEn };
 const sites = { cs: (await bundle('src/site/cs.ts')).cs, en: (await bundle('src/site/en.ts')).en };
 // The sections the home page really has (src/components/site/Home.astro renders exactly these ids)
-const HOME_KEYS = ['paths', 'why', 'process', 'roles', 'questions', 'contact'];
+const HOME_KEYS = ['paths', 'why', 'process', 'questions', 'contact'];
 const homeSections = (lang) => {
   const h = sites[lang].home;
   return HOME_KEYS.map(key => h[key].id);
@@ -62,7 +62,8 @@ test('sections that left the home page: an old link in either language goes on t
   assert.equal(MOVED_SECTIONS.cs['pro-koho'], '/ai-reseni#pro-koho');
   assert.equal(MOVED_SECTIONS.cs['who-we-work-for'], '/ai-reseni#pro-koho');
   assert.equal(MOVED_SECTIONS.en['pro-koho'], '/en/ai-solutions#who-we-work-for');
-  assert.equal(MOVED_SECTIONS.cs['co-nedelame'], '/jak-pracujeme#co-nedelame');
+  assert.equal(MOVED_SECTIONS.cs['co-nedelame'], '/jak-pracujeme#zasady');
+  assert.equal(MOVED_SECTIONS.en['what-we-dont-do'], '/en/how-we-work#principles');
   for (const lang of ['cs', 'en']) {
     for (const target of Object.values(MOVED_SECTIONS[lang])) {
       const [path, id] = target.split('#');

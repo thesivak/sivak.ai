@@ -11,18 +11,20 @@ interface Props {
   lead: string;
   /** The buttons (they open the enquiry dialog), the first one filled; default: the site-wide call to action */
   actions?: Cta[];
+  /** The home page's compact closing band on solid navy ink */
+  ink?: boolean;
 }
-const { lang, id, title, lead } = Astro.props;
+const { lang, id, title, lead, ink = false } = Astro.props;
 const t = getSite(lang);
 const [main, ...more] = Astro.props.actions ?? [t.nav.cta];
 ---
-<section class="band contact" id={id} aria-labelledby={`${id}-title`}>
+<section class:list={["band contact", ink && "band-ink contact-ink"]} id={id} aria-labelledby={`${id}-title`}>
   <div class="wrap contact-grid">
     <div>
       <h2 class="h2" id={`${id}-title`}>{title}</h2>
       <p class="lead">{lead}</p>
       <div class="actions">
-        <EnquiryButton label={main.label} area={main.area} place={id} />
+        <EnquiryButton label={main.label} area={main.area} place={id} class={ink ? "btn btn-paper" : "btn"} />
         {more.map((action) => <EnquiryButton label={action.label} area={action.area} place={id} class="link" />)}
       </div>
     </div>

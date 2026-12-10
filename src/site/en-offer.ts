@@ -39,20 +39,6 @@ export const LADDER: Step[] = [
 ];
 export const LADDER_LEAD = "Four phases. At the end of each one, you decide whether to continue. No payback, no build.";
 
-/** What we don't do: four things you cannot buy from us. */
-export const NOT_DOING_ID = "what-we-dont-do";
-export const NOT_DOING = {
-  kind: "points",
-  title: "What we don't do",
-  lead: "Four things you cannot buy from us. They tell you what to expect.",
-  items: [
-    { title: "We don't build without payback", text: "If the estimate doesn't add up, we tell you and the project doesn't start. Better to learn it from one page than after months of work." },
-    { title: "We don't leave you with a prototype", text: "A demo that only works in a presentation saves no work. We take the agent into operation and keep looking after it." },
-    { title: "We don't skip security", text: "An agent doesn't reach your data until we have tried to misuse it ourselves. Not even when you're in a hurry." },
-    { title: "We don't sell tools instead of results", text: "You don't get a licence or a platform to roll out yourself. You get finished work that can be measured." },
-  ],
-} satisfies Block;
-
 /** The three industries of the AI page's "AI by industry" section; their pages are in Czech only, so no links. */
 export const INDUSTRIES: IndexItem[] = [
   {
@@ -96,8 +82,8 @@ export const HOME_STARTERS: IndexItem[] = [
   },
 ];
 
-/** An illustrative scenario: the tasks a team of AI agents can take on at a software company and how it is set
-    up. Not a description of a specific project or a claim about a deployment; the pages say so. No operating figures. */
+/** A model scenario: the tasks a team of AI agents can take on at a software company and how it is set
+    up. Not a description of a specific project or a claim about a deployment. No operating figures. */
 export const CASE = {
   columns: ["Agent", "What it does", "How it is set up"] as [string, string, string],
   agents: [
@@ -203,15 +189,3 @@ export const PROCESS: Step[] = [
   { title: "Handover and operation", text: "We hand over the deliverables and the agreed documentation. If we agree, we keep running and developing the system, or retest after the fixes." },
 ];
 
-/** Who is responsible for what on a project: the way we work, not a headcount or a team. The home page and /en/how-we-work. */
-export const ROLES = {
-  id: "who-does-what",
-  title: "Who is responsible for what",
-  lead: "This is how the work on a project is divided, not how many of us there are. Who takes each role on your project, we agree at the start.",
-  items: [
-    { title: "Project lead", text: "Your contact throughout. Keeps track of scope, deadlines and changes, and prepares the decision at the end of each phase." },
-    { title: "Design and development", text: "Designs the solution and its connections to your systems, and builds it. Every code change is reviewed, and a person deploys it." },
-    { title: "Security review", text: "Tests what we have built before it reaches live data. On a standalone review, agrees the scope and explains the findings to management and IT." },
-    { title: "Operation", text: "After launch, monitors, updates and adjusts what we run. What happens when something goes wrong, and whom to call, is agreed up front in the contract." },
-  ],
-};

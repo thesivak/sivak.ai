@@ -60,6 +60,8 @@ const GTAG_SNIPPET = `
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
+    {/* Script is running: reveal targets may start hidden (they are visible without it) */}
+    <script is:inline>document.documentElement.classList.add("js")</script>
     <script is:inline set:html={consentHeadSnippet()} />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     {preloadFonts.map((font) => <link rel="preload" href={`/fonts/${font}.woff2`} as="font" crossorigin="" type="font/woff2" />)}

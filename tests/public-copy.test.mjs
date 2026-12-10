@@ -168,16 +168,22 @@ test("the enquiry dialog and the contact block name no one in their own text and
   }
 });
 
-test("sample deliverables are labelled as illustrations, never as a client's real output", () => {
-  for (const [site, label] of [[cs, "Ilustrační ukázka"], [en, "Illustrative example"]]) {
-    // Every sheet is drawn by Sheet.astro with this note next to its caption
-    assert.equal(site.shared.sample, label);
+test("sample deliverables say what they are in their caption, with no \"illustrative\" disclaimer anywhere", () => {
+  // Mirek, December 2026: "get rid of all ilustrační wording, everybody understands that it's illustrative".
+  // Only a section id kept for links in circulation (#illustrative-scenario) may still contain the word.
+  const visible = (value) => JSON.stringify(value).replace(/"id":"illustrative-scenario"/gu, "");
+  for (const value of [cs, en, pages, pagesEn]) assert.doesNotMatch(visible(value), /ilustra|illustrat/iu);
+  for (const file of ["src/components/site/Home.astro", "src/components/site/HeroConsole.astro", "src/components/site/Sheet.astro"]) {
+    assert.doesNotMatch(read(file).replace(/\/\/.*$|\{\/\*[\s\S]*?\*\/\}/gmu, ""), /ilustra|illustrat/iu, file);
+  }
+  for (const site of [cs, en]) {
+    assert.ok(!("sample" in site.shared) && !("photo" in site.shared));
     for (const service of site.services) assert.match(service.sheet.caption, site === cs ? /^Ukázka/u : /^Example/u, service.path);
   }
   for (const page of [...Object.values(pages), ...Object.values(pagesEn)]) {
     if (page.sheet) assert.match(page.sheet.caption, /^(?:Ukázka|Example)/u, page.path);
   }
-  assert.match(read("src/components/site/Sheet.astro"), /<figcaption>\{sheet\.caption\}<span>\{note\}<\/span><\/figcaption>/u);
+  assert.match(read("src/components/site/Sheet.astro"), /<figcaption>\{sheet\.caption\}<\/figcaption>/u);
 });
 
 test("metadata names Mirek Sivák exactly so, and the about page's description does", () => {

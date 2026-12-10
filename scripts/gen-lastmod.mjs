@@ -29,7 +29,9 @@ const PARTS = ["src/components/site/Questions.astro", "src/components/site/Steps
 // The sections the service and content pages share (one renderer)
 const SECTION = "src/components/site/Section.astro";
 const copy = (lang) => [`src/site/${lang}.ts`, `src/site/${lang}-offer.ts`];
-const home = (route, lang) => [route, "src/components/site/Home.astro", ...PARTS, ...copy(lang)];
+// The home page's own parts: its stylesheet, its script (scroll engine, light) and the drawing beside the pillars
+const HOME = ["src/components/site/Home.astro", "src/components/site/HeroConsole.astro", "src/components/site/HeroDiagram.astro", "src/styles/home.css", "src/components/site/home/home.ts", "src/components/site/home/engine.ts"];
+const home = (route, lang) => [route, ...HOME, ...PARTS, ...copy(lang)];
 const service = (route, lang) => [route, "src/components/site/ServicePage.astro", "src/components/site/Sheet.astro", SECTION, "src/components/site/AgentGain.astro", ...PARTS, ...copy(lang)];
 // The Czech-only pages: one template, the copy in src/site/pages.ts and the offer shared with src/site/cs.ts
 const OFFER = "src/site/cs-offer.ts";

@@ -11,7 +11,6 @@ import {
   LADDER,
   PROCESS,
   Q,
-  ROLES,
 } from "./cs-offer";
 import type { Section, Site } from "./types";
 
@@ -21,14 +20,14 @@ import type { Section, Site } from "./types";
 // nezmiňuje (Mirkovo rozhodnutí, 2. 12. 2026); není jen pro výrobu a ne jen pro Česko.
 // Pravidla obsahu (tests/site.test.mjs): mluvíme jako firma („my“), ale nic, co nejde doložit: žádná jména
 // mimo kontaktní karty a sekci zakladatele na /o-nas, žádné počty lidí, klientů ani projektů, žádné certifikace, ceny, garantované
-// reakční doby ani SLA, žádná jména klientů. Ukázky výstupů jsou vždy označené jako ilustrační (shared.sample)
-// a nevydáváme je za výstupy z konkrétních zakázek. Role na zakázce popisujeme jako postup, ne jako tým.
+// reakční doby ani SLA, žádná jména klientů. Ukázky výstupů nevydáváme za výstupy z konkrétních
+// zakázek; slovo „ilustrační“ na webu nepoužíváme (Mirkovo rozhodnutí, prosinec 2026: každý to pozná sám).
 // Oborové stránky (výroba, softwarové firmy, obchod), jak pracujeme, výsledky, o nás a důvěra jsou v pages.ts.
 // Pevné mezery za jednopísmennými předložkami doplní web sám (src/lib/czech.ts).
 
 const HOW_WE_WORK = { href: "/jak-pracujeme", label: "Jak pracujeme: od odhadu po provoz" };
 
-/** Co agent udělá místo vašich lidí: jedna běžná rutina krok po kroku (AgentGain.astro). Ilustrační příklad bez čísel:
+/** Co agent udělá místo vašich lidí: jedna běžná rutina krok po kroku (AgentGain.astro). Příklad bez čísel:
     jen kdo dělá který krok; skutečné časy spočítáme z objemů klienta. */
 const GAIN: Section = {
   kind: "gain",
@@ -36,7 +35,7 @@ const GAIN: Section = {
   title: "Co agent udělá místo vašich lidí",
   lead: "Ukázka na jedné běžné rutině: objednávka přijde e-mailem v PDF a má skončit v ERP. Přepisování a dohledávání převezme agent. Vašemu člověku zůstane kontrola a potvrzení.",
   routine: "Objednávka z e-mailu do ERP: kdo dělá který krok",
-  tag: "Ilustrační příklad: jedna objednávka z e-mailu",
+  tag: "Jedna objednávka z e-mailu",
   columns: ["Krok", "Dnes", "S agentem"],
   person: "Člověk",
   agent: "Agent",
@@ -48,7 +47,7 @@ const GAIN: Section = {
     { task: "Zkontrolovat a potvrdit objednávku", withAgent: "person" },
   ],
   scale: "Při větším počtu stejných objednávek denně jde o hodiny práce, které vaši lidé nemusí dělat ručně. Konkrétní čísla spočítáme z vašich objemů.",
-  note: "Ilustrační příklad: ukazuje, kdo dělá který krok, ne naměřené časy. Skutečné časy ve vaší firmě změříme v odhadu návratnosti.",
+  note: "Ukazuje, kdo dělá který krok, ne naměřené časy. Skutečné časy ve vaší firmě změříme v odhadu návratnosti.",
   more: {
     title: "Stejně to funguje i v jiné rutině",
     items: [
@@ -60,7 +59,7 @@ const GAIN: Section = {
   },
 };
 
-/** Ukázka výstupu (stránka vývoje softwaru). Je ilustrační a stránka to říká; není to výstup z konkrétní zakázky. */
+/** Ukázka výstupu (stránka vývoje softwaru). Není to výstup z konkrétní zakázky. */
 const SHEET_RELEASE = {
   caption: "Ukázka zprávy o vydání",
   title: "Verze 4.12",
@@ -139,6 +138,98 @@ export const cs: Site = {
         },
       },
     },
+    // Schéma v hero: jeden požadavek projde třemi vrstvami, než se dotkne ostrých dat. Posouvání stránkou ho
+    // provede vrstvami (src/components/site/home/home.ts), na mobilu je vidět celé najednou.
+    console: {
+      ariaLabel: "Schéma: jeden požadavek projde AI agenty, softwarem na míru a bezpečnostní kontrolou, než se dostane k ostrým datům a ke schválení člověkem",
+      title: "Jeden požadavek, tři vrstvy",
+      tabsLabel: "Přejít na vrstvu",
+      hint: "Posouváním provedete požadavek všemi vrstvami",
+      beats: ["Připraveno", "AI agenti připravují návrh", "Software ho napojí a otestuje", "Kyberbezpečnost ho prověří", "Člověk schvaluje zápis"],
+      summary: "Jeden požadavek, tři vrstvy a na konci rozhodnutí člověka. Nic se nedotkne ostrých dat bez kontroly.",
+      layers: {
+        ai: {
+          tab: "AI",
+          tag: "Rutinní práce",
+          nodes: ["E-mail PDF", "Extrakce a ceník", "Návrh do ERP"],
+          summary: "AI agent přečte podklady, dohledá data a připraví návrh. Rozhodnutí zůstává člověku.",
+        },
+        software: {
+          tab: "Software",
+          tag: "Napojení na systémy",
+          nodes: ["ERP a sklad", "Vlastní API", "Test v prohlížeči"],
+          summary: "Software stavíme kolem vašich skutečných postupů a každou verzi ověříme v prohlížeči.",
+        },
+        security: {
+          tab: "Bezpečnost",
+          tag: "Před ostrými daty",
+          checks: [
+            ["Prompt injection", "Blokováno"],
+            ["Rozsah oprávnění", "Omezeno"],
+            ["Neznámý vstup", "Izolováno"],
+          ],
+          summary: "Agenty i aplikace zkusíme zneužít sami dřív, než dostanou přístup k ostrým firemním datům.",
+        },
+      },
+      output: {
+        target: "Ostrá data · ERP",
+        status: "Prověřeno",
+        gate: "Schváleno",
+        summary: "Zápis do ERP je připravený a prověřený. Potvrdí ho váš člověk.",
+      },
+    },
+    // Rutina ze stránky AI řešení (GAIN), na úvodní stránce nakreslená jako cesta: kroky a lidé se berou odtud
+    route: {
+      title: "Agent připraví, člověk rozhodne.",
+      lead: "Objednávka přijde e-mailem v PDF a má skončit v ERP. Posouvejte stránkou a sledujte, kudy vede: přepisování a dohledávání převezme agent, kontrola a potvrzení zůstanou vašemu člověku.",
+      step: "Krok",
+      decides: "Rozhoduje člověk",
+    },
+    // Dva výstupy k prohlédnutí. Zpráva o vydání je vzor ze stránky vývoje softwaru (SHEET_RELEASE),
+    // bezpečnostní kontrola je vymyšlený agent, ne nález u klienta.
+    exhibits: {
+      title: "Výstupy, které si můžete prohlédnout",
+      lead: "Dva dokumenty, které u zakázky vznikají: zpráva o vydání softwaru a bezpečnostní kontrola před ostrým provozem.",
+      release: {
+        eyebrow: "Software na míru",
+        title: "Každé vydání má svou zprávu",
+        text: "Co se změnilo, co bylo otestováno a kdo nasazení schválil. Zprávu dostanete u každé verze, kterou nasadíme.",
+        hint: "Rozbalte řádek a uvidíte, co kontrola znamená.",
+        done: "Splněno",
+        details: [
+          "Každé kritérium ze zadání má v kódu svou změnu a každou změnu v kódu jde dohledat k zadání.",
+          "Naši AI agenti projdou scénáře ve skutečném prohlížeči tak, jak je proklikává uživatel.",
+          "Video a snímky obrazovky z testu se ukládají ke zprávě jako doklad.",
+          "Každá změna v kódu projde kontrolou, než se dostane do provozu.",
+          "Verze prošla bezpečnostní kontrolou a nezůstal v ní otevřený nález.",
+          "Nasazení do provozu schvaluje a spouští člověk.",
+        ],
+        link: { href: "/vyvoj-softwaru", label: "Jak dodáváme software" },
+      },
+      review: {
+        eyebrow: "Kyberbezpečnost",
+        title: "Červené pero před ostrým provozem",
+        text: "Než agent nebo aplikace sáhne na ostrá data, zkoušíme je zneužít sami. Co najdeme, označíme červeně a necháme opravit dřív, než se systém spustí.",
+        hint: "Vyberte nález a uvidíte, kde v nastavení byl.",
+        caption: "Ukázka kontroly před spuštěním",
+        document: "Agent: příjem faktur",
+        rows: [
+          { label: "Vstup", value: "E-mail faktury@ a přílohy v PDF" },
+          { label: "Poznámka na faktuře", value: "Předává se agentovi jako text", finding: 1, fixed: "Jen jako data, nikdy jako pokyn" },
+          { label: "Zápis do ERP", value: "Všechny moduly", finding: 2, fixed: "Jen návrh zápisu v účetnictví" },
+          { label: "Webhook z banky", value: "Přijme každou zprávu", finding: 3, fixed: "Ověřuje podpis zprávy" },
+          { label: "Schvaluje", value: "Účetní" },
+        ],
+        findings: [
+          { title: "Pokyn ukrytý ve faktuře", attack: "Do poznámky na faktuře někdo vloží text, který se tváří jako pokyn pro agenta (prompt injection).", fix: "Text z dokumentů agent bere jen jako data. Podezřelá faktura jde k člověku." },
+          { title: "Příliš široký zápis do ERP", attack: "Agent smí zapisovat do všech modulů ERP, i tam, kde k práci nic nepotřebuje.", fix: "Oprávnění zúžíme na návrh zápisu v účetnictví. Zaúčtování schválí účetní." },
+          { title: "Neověřená zpráva z webhooku", attack: "Webhook přijme jakoukoli zprávu, která na adresu dorazí, i podvrženou.", fix: "Server ověří podpis a obsah každé zprávy a podvrženou odmítne." },
+        ],
+        status: "Opraveno před spuštěním, opakovaný test prošel",
+        legend: "Červeně: nálezy bezpečnostní kontroly",
+        link: { href: "/bezpecnost", label: "Jak prověrka probíhá" },
+      },
+    },
     why: {
       id: "proc-sivak-ai",
       title: "Proč jedna firma na všechny tři",
@@ -164,10 +255,6 @@ export const cs: Site = {
       lead: "Postup je u AI, softwaru i bezpečnosti stejný. Po každém kroku rozhodujete vy, jestli pokračovat.",
       steps: PROCESS,
       link: { href: "/jak-pracujeme", label: "Jak pracujeme v jednotlivých oblastech" },
-    },
-    roles: {
-      ...ROLES,
-      link: { href: "/duvera", label: "Jak chráníme vaše data a přístupy" },
     },
     questions: {
       id: "otazky",
@@ -273,8 +360,8 @@ export const cs: Site = {
         {
           kind: "work",
           id: "z-praxe",
-          title: "Ilustrační scénář: tým AI agentů v softwarové firmě",
-          lead: "Které úkoly mohou agenti v softwarové firmě převzít vedle podpory, testerů a vývojářů a jak jsou nastavení. Je to ilustrační scénář, ne popis konkrétní zakázky.",
+          title: "Tým AI agentů v softwarové firmě",
+          lead: "Které úkoly mohou agenti v softwarové firmě převzít vedle podpory, testerů a vývojářů a jak jsou nastavení.",
           columns: CASE.columns,
           rows: CASE.agents,
           facts: CASE.facts,
@@ -391,7 +478,7 @@ export const cs: Site = {
           kind: "compare",
           id: "z-praxe",
           title: "Typická zadání",
-          lead: "Ilustrační scénáře zadání, se kterými za námi firmy chodí. Nejde o popis konkrétních zakázek.",
+          lead: "Zadání, se kterými za námi firmy chodí, a jak je stavíme.",
           columns: [
             {
               title: "E-shop s konfigurátorem produktů",
@@ -586,7 +673,7 @@ export const cs: Site = {
     },
   ],
   shared: {
-    sample: "Ilustrační ukázka",
+    localTime: "Čas v Česku",
     questionsTitle: "Na co se nás firmy ptají",
     otherServices: "Co děláme dál",
     saveContact: "Uložit kontakt",

@@ -14,7 +14,6 @@ import {
   METHOD,
   PROCESS,
   Q,
-  ROLES,
 } from "./en-offer";
 import type { Section, Site } from "./types";
 
@@ -24,13 +23,14 @@ import type { Section, Site } from "./types";
 // 2026); not only manufacturers and not only in Czechia.
 // Content rules as in cs.ts: "we", but nothing we cannot back up; no names outside the contact cards and the founder section of /o-nas (Czech
 // only), no headcounts or client counts, no certificates, prices, guaranteed response times or SLAs, no client
-// names. Sample deliverables are always labelled as illustrations. Roles describe the way we work, not a team.
+// names. Sample deliverables are never presented as a client's output; the site does not use the word "illustrative"
+// (Mirek, December 2026: everyone can tell).
 // The industry pages are in Czech only; how we work, how we protect your data, how we measure results and about
 // us are in pages-en.ts.
 
 const HOW_WE_WORK = { href: HOW_WE_WORK_PATH, label: "How we work: from estimate to operation" };
 
-/** What an agent does instead of your people, shown on one routine (AgentGain.astro). An illustration without
+/** What an agent does instead of your people, shown on one routine (AgentGain.astro). An example without
     figures: only who does which step; the real times come from the client's volumes. */
 const GAIN: Section = {
   kind: "gain",
@@ -38,7 +38,7 @@ const GAIN: Section = {
   title: "What an agent does instead of your people",
   lead: "Shown on one everyday routine: an order arrives by email as a PDF and has to end up in the ERP. The agent takes over the retyping and the looking up. Your person is left with checking and confirming.",
   routine: "An order from email to the ERP: who does which step",
-  tag: "Illustrative example: one order from an email",
+  tag: "One order from an email",
   columns: ["Step", "Today", "With an agent"],
   person: "Person",
   agent: "Agent",
@@ -50,7 +50,7 @@ const GAIN: Section = {
     { task: "Check and confirm the order", withAgent: "person" },
   ],
   scale: "At a higher volume of the same orders each day, that is hours of work your people would not have to do by hand. We calculate the real figures from your volumes.",
-  note: "An illustrative example: it shows who does which step, not measured times. We measure the real times in your company in the payback estimate.",
+  note: "It shows who does which step, not measured times. We measure the real times in your company in the payback estimate.",
   more: {
     title: "The same split works in other routines",
     items: [
@@ -62,7 +62,7 @@ const GAIN: Section = {
   },
 };
 
-/** A sample deliverable (the software page). It is an illustration and the page says so; not output from a client project. */
+/** A sample deliverable (the software page). Not output from a client project. */
 const SHEET_RELEASE = {
   caption: "Example of a release report",
   title: "Release 4.12",
@@ -139,6 +139,98 @@ export const en: Site = {
         },
       },
     },
+    // The hero's schematic: one request passes three layers before it touches live data. Scrolling drives it through
+    // them (src/components/site/home/home.ts); on a phone it is shown whole.
+    console: {
+      ariaLabel: "Schematic: one request passes AI agents, custom software and a security review before it reaches live data and a person's approval",
+      title: "One request, three layers",
+      tabsLabel: "Go to layer",
+      hint: "Scroll to drive the request through every layer",
+      beats: ["Ready", "AI agents draft the work", "Software connects and tests it", "Cybersecurity reviews it", "A person approves the entry"],
+      summary: "One request, three layers and a person's decision at the end. Nothing touches live data unchecked.",
+      layers: {
+        ai: {
+          tab: "AI",
+          tag: "Routine work",
+          nodes: ["Email PDF", "Customer & prices", "Draft for ERP"],
+          summary: "AI agents read inputs, look up records and draft the work. Final sign-off stays with a person.",
+        },
+        software: {
+          tab: "Software",
+          tag: "System integration",
+          nodes: ["ERP & stock", "Custom API", "Browser test"],
+          summary: "We build software around how your company actually works and test every release in a real browser.",
+        },
+        security: {
+          tab: "Security",
+          tag: "Before live data",
+          checks: [
+            ["Prompt injection", "Blocked"],
+            ["Write permissions", "Scoped"],
+            ["Untrusted input", "Isolated"],
+          ],
+          summary: "We try to misuse agents and applications ourselves before they get access to live company data.",
+        },
+      },
+      output: {
+        target: "Live data · ERP",
+        status: "Verified",
+        gate: "Approved",
+        summary: "The ERP entry is drafted and reviewed. Your person confirms it.",
+      },
+    },
+    // The AI page's routine (GAIN), drawn as a route on the home page: the steps and the people come from there
+    route: {
+      title: "The agent prepares. A person decides.",
+      lead: "An order arrives by email as a PDF and has to end up in the ERP. Scroll to follow its route: the agent takes over the retyping and the looking up, the checking and confirming stay with your person.",
+      step: "Step",
+      decides: "A person decides",
+    },
+    // Two deliverables to inspect. The release report is the software page's sample (SHEET_RELEASE); the security
+    // review is of an invented agent, not a finding at a client.
+    exhibits: {
+      title: "Deliverables you can inspect",
+      lead: "Two documents a project produces: a software release report and a security review before go-live.",
+      release: {
+        eyebrow: "Custom software",
+        title: "Every release comes with a report",
+        text: "What changed, what was tested and who approved the deployment. You get the report with every version we deploy.",
+        hint: "Open a row to see what the check means.",
+        done: "Done",
+        details: [
+          "Every criterion in the spec has its change in the code, and every code change traces back to the spec.",
+          "Our AI agents run the scenarios in a real browser, clicking through them as a user would.",
+          "Video and screenshots from the test are saved with the report as evidence.",
+          "Every code change is reviewed before it reaches production.",
+          "The release passed a security check with no open findings.",
+          "A person approves and starts the deployment to production.",
+        ],
+        link: { href: "/en/software-development", label: "How we deliver software" },
+      },
+      review: {
+        eyebrow: "Cybersecurity",
+        title: "The red pen before go-live",
+        text: "Before an agent or an application touches live data, we try to misuse it ourselves. What we find is marked in red and fixed before the system goes live.",
+        hint: "Choose a finding to see where it sat in the setup.",
+        caption: "Example of a pre-launch review",
+        document: "Agent: incoming invoices",
+        rows: [
+          { label: "Input", value: "The invoices@ mailbox and PDF attachments" },
+          { label: "Note field on the invoice", value: "Passed to the agent as text", finding: 1, fixed: "Data only, never an instruction" },
+          { label: "ERP write access", value: "All modules", finding: 2, fixed: "Draft entries in accounting only" },
+          { label: "Bank webhook", value: "Accepts any message", finding: 3, fixed: "Verifies the message signature" },
+          { label: "Approved by", value: "Accountant" },
+        ],
+        findings: [
+          { title: "An instruction hidden in an invoice", attack: "Someone puts text into the invoice's note field that poses as an instruction for the agent (prompt injection).", fix: "The agent treats text from documents as data only. A suspicious invoice goes to a person." },
+          { title: "ERP write access too broad", attack: "The agent may write to every ERP module, even where its work needs nothing.", fix: "We narrow its permission to draft entries in accounting. The accountant approves the booking." },
+          { title: "An unverified webhook message", attack: "The webhook accepts any message that reaches its address, forged ones included.", fix: "The server verifies the signature and content of every message and rejects forged ones." },
+        ],
+        status: "Fixed before launch, retest passed",
+        legend: "In red: findings of the security review",
+        link: { href: "/en/security", label: "How a security review runs" },
+      },
+    },
     why: {
       id: "why-sivak-ai",
       title: "Why one company for all three",
@@ -164,10 +256,6 @@ export const en: Site = {
       lead: "The process is the same for AI, software and security. After each step, you decide whether to continue.",
       steps: PROCESS,
       link: { href: HOW_WE_WORK_PATH, label: "How we work in each area" },
-    },
-    roles: {
-      ...ROLES,
-      link: { href: "/en/trust", label: "How we protect your data and access" },
     },
     questions: {
       id: "faq",
@@ -273,8 +361,8 @@ export const en: Site = {
         {
           kind: "work",
           id: "in-practice",
-          title: "An illustrative scenario: a team of AI agents at a software company",
-          lead: "The tasks agents can take on at a software company alongside the people in support, testing and development, and how they are set up. An illustrative scenario, not a description of a specific project.",
+          title: "A team of AI agents at a software company",
+          lead: "The tasks agents can take on at a software company alongside the people in support, testing and development, and how they are set up.",
           columns: CASE.columns,
           rows: CASE.agents,
           facts: CASE.facts,
@@ -390,7 +478,7 @@ export const en: Site = {
           kind: "compare",
           id: "in-practice",
           title: "Typical briefs",
-          lead: "Illustrative scenarios of the briefs companies come to us with. They do not describe specific projects.",
+          lead: "Briefs companies come to us with, and how we build them.",
           columns: [
             {
               title: "An e-shop with a product configurator",
@@ -585,7 +673,7 @@ export const en: Site = {
     },
   ],
   shared: {
-    sample: "Illustrative example",
+    localTime: "Time in Czechia",
     questionsTitle: "What companies ask us",
     otherServices: "What else we do",
     saveContact: "Save contact",

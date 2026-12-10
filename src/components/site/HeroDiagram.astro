@@ -1,5 +1,6 @@
 ---
-// Beside the hero text: "Průchod, drawn on paper". The three pillars as equal line glyphs (an AI agent, custom
+// Beside the three pillars on the home page (it stood beside the hero text until the documentary hero):
+// "Průchod, drawn on paper". The three pillars as equal line glyphs (an AI agent, custom
 // software as code brackets, cybersecurity as a shield), each with its name, and three equal hairlines leading
 // into the sivak.ai mark: the same MARK path as the header logo, solid ink, nothing redrawn. Each hairline ends
 // on the mark's left edge (local x = 0, between y = 21 and 252), at an upper, a middle and a lower height.
@@ -139,6 +140,8 @@ const LANES = [
     .hd-wide .hd-glyph :is(rect, circle, path) { stroke-dasharray: 100; animation: hd-draw 1.1s cubic-bezier(.45, 0, .25, 1) 0s 1 both; }
     .hd-wide .hd-line { stroke-dasharray: 100; animation: hd-draw 1.3s cubic-bezier(.45, 0, .25, 1) .9s 1 both; }
     .hd-wide .hd-mark { animation: hd-ink 1.5s ease-in-out 1.9s 1 both; }
+    /* On the home page the drawing sits below the fold: it waits until it is seen (the reveal adds .is-in) */
+    :global(.js [data-reveal]:not(.is-in)) .hd-wide :is(.hd-glyph :is(rect, circle, path), .hd-line, .hd-mark) { animation-play-state: paused; }
   }
 
   @keyframes hd-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }

@@ -1,5 +1,5 @@
 import { MIREK_LINKEDIN_URL, privacyPolicyPath } from "../lib/site";
-import { CTA_DIAGNOSTICS, CTA_ENQUIRY, CTA_ESTIMATE, DEPLOYMENT, HOW_WE_WORK_PATH, INDUSTRIES, METHOD, NOT_DOING, NOT_DOING_ID, PROCESS, Q, ROLES } from "./en-offer";
+import { CTA_DIAGNOSTICS, CTA_ENQUIRY, CTA_ESTIMATE, DEPLOYMENT, HOW_WE_WORK_PATH, INDUSTRIES, METHOD, PROCESS, Q } from "./en-offer";
 import type { Page } from "./types";
 
 // The content pages that also exist in English, by the same key as their Czech twin in pages.ts
@@ -63,7 +63,6 @@ export const pagesEn = {
           },
         ],
       },
-      { kind: "points", ...ROLES },
       {
         kind: "index",
         id: "phases",
@@ -96,14 +95,16 @@ export const pagesEn = {
         kind: "points",
         id: "principles",
         title: "Principles we keep to",
+        lead: "Six rules that tell you what to expect from us—and what you cannot buy here.",
         items: [
-          { title: "No payback, no build", text: "We calculate the payback before we start. If it doesn't add up, we tell you and we don't build." },
-          { title: "Scope up front", text: "Each phase has an agreed scope and deliverable. You know what you get before you decide." },
+          { title: "No payback, no build", text: "If the estimate doesn't add up, we tell you and the project doesn't start. Better to learn it from one page than after months of work." },
+          { title: "Scope and deliverable up front", text: "Each phase has an agreed scope and deliverable. You know what you get before deciding on the next step." },
           { title: "The agent prepares, a person decides", text: "Your person approves the important steps. Every action of the agent is recorded." },
-          { title: "What we build, we test ourselves", text: "We test the security of what we build before we let it near your data." },
+          { title: "We don't skip security", text: "We try to misuse what we build before it ever reaches your data. Not even when you're in a hurry." },
+          { title: "We don't leave you with a prototype", text: "A demo that only works in a presentation saves no work. We take the solution into operation and keep looking after it." },
+          { title: "We don't sell tools instead of results", text: "You don't get a licence or a platform to roll out yourself. You get finished work that can be measured." },
         ],
       },
-      { ...NOT_DOING, id: NOT_DOING_ID },
       {
         kind: "questions",
         id: "faq",
@@ -244,11 +245,11 @@ export const pagesEn = {
       {
         kind: "prose",
         id: "illustrative-scenario",
-        title: "An illustrative scenario: a team of AI agents at a software company",
+        title: "A team of AI agents at a software company",
         text: [
-          "The tasks agents can take on alongside the people in support, testing and development, and how they are set up, are shown as an illustrative scenario on the AI solutions page. Here we describe how we measure the result on every project.",
+          "The tasks agents can take on alongside the people in support, testing and development, and how they are set up, are shown on the AI solutions page. Here we describe how we measure the result on every project.",
         ],
-        link: { href: "/en/ai-solutions#in-practice", label: "The illustrative scenario on the AI solutions page" },
+        link: { href: "/en/ai-solutions#in-practice", label: "The AI agent team on the AI solutions page" },
       },
       {
         kind: "points",

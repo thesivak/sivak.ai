@@ -6,12 +6,9 @@ import {
   DEPLOYMENT,
   INDUSTRIES,
   METHOD,
-  NOT_DOING,
-  NOT_DOING_ID,
   OFFERS,
   PROCESS,
   Q,
-  ROLES,
   STARTERS,
 } from "./cs-offer";
 import type { Page, Section } from "./types";
@@ -391,7 +388,6 @@ export const pages = {
           },
         ],
       },
-      { kind: "points", ...ROLES },
       {
         kind: "index",
         id: "faze",
@@ -424,14 +420,16 @@ export const pages = {
         kind: "points",
         id: "zasady",
         title: "Zásady, kterých se držíme",
+        lead: "Šest pravidel, podle kterých poznáte, co od nás čekat – a co u nás nekoupíte.",
         items: [
-          { title: "Bez návratnosti nestavíme", text: "Návratnost spočítáme dřív, než začneme. Když nevychází, řekneme vám to a nestavíme." },
-          { title: "Rozsah předem", text: "Každá fáze má dohodnutý rozsah a výstup. Víte, co dostanete, dřív než se rozhodnete." },
+          { title: "Bez návratnosti nestavíme", text: "Když odhad nevyjde, řekneme vám to a projekt nezačneme. Je lepší to vědět z jedné stránky než po měsících práce." },
+          { title: "Rozsah a výstup předem", text: "Každá fáze má dohodnutý rozsah a výstup. Víte, co dostanete, dřív než se rozhodnete pro další krok." },
           { title: "Agent připraví, člověk rozhodne", text: "Důležité kroky schvaluje váš člověk. Každá akce agenta je zaznamenaná." },
-          { title: "Co postavíme, sami prověříme", text: "Co postavíme, bezpečnostně prověříme dřív, než to pustíme k vašim datům." },
+          { title: "Nepřeskakujeme bezpečnost", text: "Co postavíme, sami se pokusíme zneužít dřív, než to pustíme k vašim datům. Ani když spěcháte." },
+          { title: "Nenecháme vás s prototypem", text: "Ukázka, která funguje jen na prezentaci, žádnou práci neušetří. Řešení dovedeme do provozu a staráme se o něj dál." },
+          { title: "Neprodáváme nástroje místo výsledku", text: "Nedostanete licenci ani platformu, kterou si máte zavést sami. Dostanete odvedenou práci, která se dá změřit." },
         ],
       },
-      { ...NOT_DOING, id: NOT_DOING_ID },
       {
         kind: "questions",
         id: "otazky",
@@ -482,11 +480,11 @@ export const pages = {
       {
         kind: "prose",
         id: "softwarova-firma",
-        title: "Ilustrační scénář: tým AI agentů v softwarové firmě",
+        title: "Tým AI agentů v softwarové firmě",
         text: [
-          "Jaké úlohy mohou agenti převzít vedle lidí z podpory, testování a vývoje a jak jsou nastavení, ukazujeme jako ilustrační scénář na stránce AI řešení. Tady popisujeme, jak u každého projektu měříme výsledek.",
+          "Jaké úlohy mohou agenti převzít vedle lidí z podpory, testování a vývoje a jak jsou nastavení, ukazujeme na stránce AI řešení. Tady popisujeme, jak u každého projektu měříme výsledek.",
         ],
-        link: { href: "/ai-reseni#z-praxe", label: "Ilustrační scénář na stránce AI řešení" },
+        link: { href: "/ai-reseni#z-praxe", label: "Tým AI agentů na stránce AI řešení" },
       },
       {
         kind: "points",
